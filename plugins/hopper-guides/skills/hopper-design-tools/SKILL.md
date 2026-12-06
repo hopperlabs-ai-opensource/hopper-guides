@@ -29,9 +29,9 @@ These are on the Hopper Guides connector. If it is not connected, read the guide
 - `get_guide` with `id: design-tools`: read the guide as it is now. Do this first.
 - `check_tools`: Check a list of tools and list what an agent would get wrong, tool by tool. Needs `tools`. Gives back `ready`, `tools_checked`, `findings`, `next`.
 
-- Connector for this guide only: https://app.guides.hopperlabs.ai/api/mcp/design-tools
+- Connector for this guide only: https://app.makeaguide.guides.hopperlabs.ai/api/mcp/design-tools
 - Connector for every guide: https://app.guides.hopperlabs.ai/api/mcp
-- The guide as plain text: https://guides.hopperlabs.ai/guides/design-tools.md
+- The guide as plain text: https://app.makeaguide.guides.hopperlabs.ai/guides/design-tools.md
 
 ## Always
 

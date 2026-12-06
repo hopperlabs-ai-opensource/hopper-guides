@@ -2,7 +2,7 @@
 
 Six guides on making your product usable by AI agents, each with its skill, and one connector with the tools that check your work.
 
-The guides are at https://guides.hopperlabs.ai. This repository is how an agent gets them: 6 skills and one connector, as one plugin.
+The guides are at https://app.makeaguide.guides.hopperlabs.ai. This repository is how an agent gets them: 6 skills and one connector, as one plugin.
 
 ## Claude Code
 
@@ -28,11 +28,11 @@ Copy a folder from `plugins/hopper-guides/skills/` to `.claude/skills/` (Claude 
 
 ## What is in it
 
-- `hopper-add-a-connector`: https://guides.hopperlabs.ai/guides/add-a-connector
-- `hopper-design-tools`: https://guides.hopperlabs.ai/guides/design-tools
-- `hopper-graph-a-subject`: https://guides.hopperlabs.ai/guides/graph-a-subject
-- `hopper-make-a-guide`: https://guides.hopperlabs.ai/guides/make-a-guide
-- `hopper-test-agents`: https://guides.hopperlabs.ai/guides/test-agents
-- `hopper-write-a-skill`: https://guides.hopperlabs.ai/guides/write-a-skill
+- `hopper-add-a-connector`: https://app.makeaguide.guides.hopperlabs.ai/guides/add-a-connector
+- `hopper-design-tools`: https://app.makeaguide.guides.hopperlabs.ai/guides/design-tools
+- `hopper-graph-a-subject`: https://app.makeaguide.guides.hopperlabs.ai/guides/graph-a-subject
+- `hopper-makeaguide`: https://app.makeaguide.guides.hopperlabs.ai/guides/makeaguide
+- `hopper-test-agents`: https://app.makeaguide.guides.hopperlabs.ai/guides/test-agents
+- `hopper-write-a-skill`: https://app.makeaguide.guides.hopperlabs.ai/guides/write-a-skill
 
 This folder is written from the guides by their own build. Do not edit it here; changes are overwritten.

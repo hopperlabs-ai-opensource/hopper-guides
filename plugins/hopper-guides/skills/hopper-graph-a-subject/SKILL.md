@@ -29,9 +29,9 @@ These are on the Hopper Guides connector. If it is not connected, read the guide
 - `get_guide` with `id: graph-a-subject`: read the guide as it is now. Do this first.
 - `build_subject_graph`: Build a graph from a subject's sources, words and rules, list its gaps and return a mind map. Needs `subject`, `sources`, `words`, `rules`. Gives back `ready`, `counts`, `nodes`, `links`, `gaps`, `mind_map`, `next`.
 
-- Connector for this guide only: https://app.guides.hopperlabs.ai/api/mcp/graph-a-subject
+- Connector for this guide only: https://app.makeaguide.guides.hopperlabs.ai/api/mcp/graph-a-subject
 - Connector for every guide: https://app.guides.hopperlabs.ai/api/mcp
-- The guide as plain text: https://guides.hopperlabs.ai/guides/graph-a-subject.md
+- The guide as plain text: https://app.makeaguide.guides.hopperlabs.ai/guides/graph-a-subject.md
 
 ## Always
 

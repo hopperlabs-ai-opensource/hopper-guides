@@ -29,9 +29,9 @@ These are on the Hopper Guides connector. If it is not connected, read the guide
 - `get_guide` with `id: add-a-connector`: read the guide as it is now. Do this first.
 - `connector_setup`: Check a connector's name and address, and give the line each client needs to add it. Needs `name`, `url`. Gives back `ready`, `findings`, `clients`, `try`, `next`.
 
-- Connector for this guide only: https://app.guides.hopperlabs.ai/api/mcp/add-a-connector
+- Connector for this guide only: https://app.makeaguide.guides.hopperlabs.ai/api/mcp/add-a-connector
 - Connector for every guide: https://app.guides.hopperlabs.ai/api/mcp
-- The guide as plain text: https://guides.hopperlabs.ai/guides/add-a-connector.md
+- The guide as plain text: https://app.makeaguide.guides.hopperlabs.ai/guides/add-a-connector.md
 
 ## Always
 
