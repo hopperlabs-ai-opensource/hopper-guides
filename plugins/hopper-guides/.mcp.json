@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hopper-guides": {
+      "type": "http",
+      "url": "https://app.guides.hopperlabs.ai/api/mcp"
+    }
+  }
+}
