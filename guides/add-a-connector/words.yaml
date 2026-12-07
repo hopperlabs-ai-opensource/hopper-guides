@@ -1,0 +1,41 @@
+- id: mcp
+  term: Model Context Protocol
+  definition: The shared rules by which a client asks a server what tools it has and calls them, so one server works with many agents.
+  aliases: [MCP]
+  also: [server, client, connector]
+  sources: [mcp-changelog, mcp-tools]
+- id: server
+  term: Server
+  definition: The program you run that answers a client's requests, by listing your tools and doing the work when one is called.
+  also: [client, tool, connector]
+  sources: [sdk-web-standard]
+- id: client
+  term: Client
+  definition: The program an agent runs in, such as Claude Code, the ChatGPT app or Gemini CLI, which connects to your server and calls its tools.
+  also: [server, agent]
+- id: address
+  term: Address
+  definition: The web address of your server, starting with https, that a person gives to a client to add your connector, such as https://example.com/mcp.
+  aliases: [URL, endpoint]
+  also: [server, connector]
+- id: sign-in
+  term: Sign-in
+  definition: The step where a person proves who they are before a server answers, which a public server that only reads may leave out.
+  aliases: [authorization, authentication, login]
+  also: [server]
+  sources: [claude-custom-connector, codex-mcp]
+- id: registry
+  term: Registry
+  definition: A public list of servers, each with a description and an address, that people and programs search to find one.
+  also: [server, address]
+  sources: [mcp-registry-remote-servers, mcp-registry-quickstart]
+- id: streamable-http
+  term: Streamable HTTP
+  definition: The way a client talks to a server over the web in the Model Context Protocol, where each message is one request sent to the server's one address.
+  aliases: [HTTP transport]
+  also: [mcp, address]
+  sources: [sdk-web-standard, sdk-http]
+- id: header
+  term: Header
+  definition: A named line sent along with a web request, such as Origin, which says which site the request came from.
+  also: [address]

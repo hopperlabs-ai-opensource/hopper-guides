@@ -1,0 +1,42 @@
+{
+  "position": 4,
+  "atlas": {
+    "activities": [
+      {
+        "id": "agents",
+        "label": "Make it work with agents"
+      }
+    ],
+    "journeys": [
+      {
+        "id": "make-a-guide",
+        "label": "Make a guide",
+        "step": 4
+      }
+    ],
+    "audience": [
+      "Developer"
+    ],
+    "inputs": [
+      {
+        "id": "tool-list",
+        "label": "A short list of tools with inputs and outputs"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "connector",
+        "label": "A connector agents use"
+      },
+      {
+        "id": "setup-lines",
+        "label": "The setup line for each client"
+      }
+    ]
+  },
+  "subject": "Part 3 of Make a guide",
+  "app": {
+    "kind": "reader",
+    "projectKey": "add-a-connector-app"
+  }
+}

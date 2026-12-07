@@ -1,0 +1,14 @@
+# A worked example: a skill whose name matches its folder, whose description says what it does and when, and whose
+# one linked file is in the folder.
+id: check-skill
+task_id: check-skill
+inputs:
+  folder: review-contracts
+  skill_md: "---\nname: review-contracts\ndescription: Checks a contract for missing clauses and unusual terms. Use when someone shares a contract or asks whether one is safe to sign.\n---\n# Review a contract\n\n1. Read the whole contract.\n2. Compare it with [the clause list](references/clauses.md).\n"
+  files: [references/clauses.md]
+expected:
+  fields: [ready, name, description_characters, body_lines, findings, places, next]
+  values: {ready: true, name: review-contracts, findings: [], body_lines: 4}
+  assertions:
+    - {path: "/places", operator: some_object_contains, value: {path: ".agents/skills/review-contracts/SKILL.md"}}
+execution: {status: passed}

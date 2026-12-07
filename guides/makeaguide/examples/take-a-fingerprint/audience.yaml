@@ -1,0 +1,9 @@
+people:
+  - id: author
+    who: Someone writing a guide who cites a page
+    why: They want to know later whether the page has changed
+agents:
+  - id: claude-code
+    stance: include
+    why: Reads the page and runs the command in a shell
+    needs: [shell, network]

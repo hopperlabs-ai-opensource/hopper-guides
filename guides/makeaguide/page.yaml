@@ -1,0 +1,57 @@
+# How the page shows this guide. The Guide Kit does not read this file.
+position: 1
+colour: violet
+gets: A page people read, and a connector, a skill and a playbook their agents use
+makes: {label: "makeaguide/", note: "one folder"}
+from:
+  - Something you know how to do
+  - The sources you trust
+to:
+  - {label: A page, note: for people}
+  - {label: A plain-text copy, note: for any agent}
+  - {label: A connector, note: tools an agent calls}
+  - {label: A skill, note: an agent installs it}
+  - {label: A playbook, note: the steps an agent follows}
+  - {label: A score, note: with the guide and without it}
+steps:
+  - chapter: job
+    does: Say who the guide is for, the one job they finish, and what they hold at the end.
+    show: {path: guides/makeaguide/guide.yaml, after: "job:", lines: 2}
+  - chapter: size
+    does: Choose note, guide or track, written as a decision a program can check.
+    run: "node src/cli.ts check path/to/your-guide/decisions/size.s0"
+    show: {path: guides/makeaguide/decisions/size.s0, after: "system GuideSize", lines: 12}
+  - chapter: sources
+    does: List where each sentence comes from, with the date you read it and a fingerprint of what you read.
+    run: "bun run guide sources"
+    show: {path: guides/makeaguide/sources.yaml, after: "\"id\": \"playbook-schema\"", lines: 15}
+    more: [graph-a-subject]
+  - chapter: claims
+    does: Write every fact as a claim, with the passage it rests on and the dates it holds.
+    show: {path: guides/makeaguide/claims.yaml, after: "- id: lead-answer-sixty-words", lines: 6}
+  - chapter: rails
+    does: Say what an agent always does, never does and may choose, each with the check that holds it.
+    show: {path: guides/makeaguide/rails.yaml, after: "never:", lines: 6}
+  - chapter: steps
+    does: Write each step as a chapter for people and a playbook step for agents, from one folder.
+    show: {path: guides/makeaguide/playbook.json, after: "\"step\": \"sources\"", lines: 13}
+    more: [graph-a-subject]
+  - chapter: tasks
+    does: Name each thing an agent can do with the guide, the facts it needs and the fields it gives back.
+    show: {path: guides/makeaguide/tasks.yaml, after: "- id: check-folder", lines: 12}
+    more: [design-tools]
+  - chapter: traps
+    does: Write down the mistakes that have been made, and keep one small, real example.
+    show: {path: guides/makeaguide/traps.yaml, after: "- id: page-bytes-vary", lines: 6}
+  - chapter: prove
+    does: Run the tests with real agents in clean sheets, with the guide and without it, and publish what happened.
+    run: "bun run guide check makeaguide"
+    show: {path: guides/makeaguide/evals.yaml, after: "- id: with-and-without", lines: 10}
+    more: [add-a-connector, write-a-skill, test-agents]
+keep:
+  - One folder that holds everything the guide says and where it came from
+  - A page at its own address, with a plain-text copy beside it
+  - A connector, a skill and a playbook made from the same files
+  - Claims with their dates, and rails with the checks that hold them
+  - A count of which agents did the job right, with the guide and without it
+words: [guide, guide-folder, step, source, fingerprint, claim, rail, freedom, playbook, decision, trap, size, edition, clean-sheet, task, tool, test, check, connector, skill, plain-text-copy, agent]

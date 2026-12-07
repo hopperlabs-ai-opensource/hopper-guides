@@ -1,0 +1,22 @@
+# A worked example: one tool with a plain name, a title, a three-sentence description, a described input and a hint.
+id: check-tools
+task_id: check-tools
+inputs:
+  tools:
+    - name: search_notes
+      title: Search notes
+      description: Find notes that match a question in plain words. Use it when someone asks what was written about a subject. Returns the best matches, each with a note_id to read it in full.
+      inputSchema:
+        type: object
+        properties:
+          query: {type: string, description: "What to look for, such as budget meeting."}
+        required: [query]
+      outputSchema:
+        type: object
+        properties:
+          notes: {type: array}
+      annotations: {readOnlyHint: true}
+expected:
+  fields: [ready, tools_checked, findings, next]
+  values: {ready: true, tools_checked: 1, findings: []}
+execution: {status: passed}

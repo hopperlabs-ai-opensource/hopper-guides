@@ -1,0 +1,28 @@
+schema_version: hopperlabs.guide-kit.v1
+id: write-a-skill
+title: Write a skill
+description: Turn a job you keep explaining to an agent into one skill folder that Claude, Codex and Gemini load when that job comes up.
+audiences:
+  - Someone who wants an agent to do a job their way every time
+status: published
+reviewer: null
+last_reviewed: "2026-12-06"
+review_scope: Written from the primary pages listed as sources, read on 2026-12-06, and from this site's own files. No outside reviewer.
+not_attested_reason:
+  reviewer: No named reviewer outside the team that wrote it.
+owner:
+  repository: hopperlabs-ai-public-site/hopperlabs-experience-guides
+  team: Hopper Guides
+cadence:
+  days: 30
+  policy: Reviewed every 30 days, and whenever a file or command it shows changes.
+chapters:
+  - {id: job, title: Pick one job, path: chapters/job.md}
+  - {id: describe, title: Say when to use it, path: chapters/describe.md}
+  - {id: name, title: Name the folder, path: chapters/name.md}
+  - {id: body, title: Write what it does not know, path: chapters/body.md}
+  - {id: files, title: Move detail into files, path: chapters/files.md}
+  - {id: tools, title: Name the tools to call, path: chapters/tools.md}
+  - {id: place, title: Put it where agents look, path: chapters/place.md}
+  - {id: check, title: Check the skill, path: chapters/check.md}
+  - {id: share, title: Share it as a plugin, path: chapters/share.md}

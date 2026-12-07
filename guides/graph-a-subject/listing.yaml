@@ -1,0 +1,47 @@
+{
+  "position": 2,
+  "atlas": {
+    "activities": [
+      {
+        "id": "publish",
+        "label": "Publish what you know"
+      }
+    ],
+    "journeys": [
+      {
+        "id": "make-a-guide",
+        "label": "Make a guide",
+        "step": 2
+      }
+    ],
+    "audience": [
+      "Writer",
+      "Product team"
+    ],
+    "inputs": [
+      {
+        "id": "subject-notes",
+        "label": "What you know about the subject"
+      },
+      {
+        "id": "sources",
+        "label": "The sources you trust"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "subject-graph",
+        "label": "Sources, words and rules that link"
+      },
+      {
+        "id": "gap-list",
+        "label": "A list of what is missing"
+      }
+    ]
+  },
+  "subject": "Part 1 of Make a guide",
+  "app": {
+    "kind": "reader",
+    "projectKey": "graph-a-subject-app"
+  }
+}

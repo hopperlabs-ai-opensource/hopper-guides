@@ -1,0 +1,23 @@
+Hopper Guides, open edition
+Copyright 2026 HopperLabs
+
+The guides in this repository (guides/) and the skills made from them (plugins/*/skills/) are by HopperLabs and are
+licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+The legal text is in LICENSE; a summary is at https://creativecommons.org/licenses/by/4.0/.
+
+The plugin and marketplace manifests, the connector settings, the README files, skills.lock.json and manifest.json are
+under the same licence. There is no other code in this repository.
+
+Giving credit (section 3(a) of the licence). When you share a guide or a skill, or something adapted from one, say:
+
+  "<the guide's title>" by HopperLabs, https://<id>.guides.hopperlabs.ai/, licensed under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/).
+
+Say whether you changed it, and keep the licence's disclaimer with it.
+
+The material is provided as-is, without warranties; see section 5 of the licence.
+
+Not covered by this licence:
+- Text quoted from the sources a guide cites stays under its owners' terms; each guide's sources.yaml names them.
+- The HopperLabs and Hopper Guides names and marks: the licence grants no trademark rights (section 2(b)(2)), and no
+  permission to suggest that HopperLabs made, sponsors or endorses a changed version (section 2(a)(6)).

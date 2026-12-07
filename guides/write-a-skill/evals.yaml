@@ -1,0 +1,52 @@
+- id: find-guide
+  kind: agent-task
+  prompt: "I keep explaining the same job to my agent. Is there a guide here on writing a skill for it? Give me its id."
+  expected:
+    tool: search
+    assertions:
+      - {path: "/items", operator: some_object_contains, value: {guide_id: write-a-skill}}
+- id: read-steps
+  kind: agent-task
+  prompt: "Open the guide on writing a skill and list its steps in order."
+  expected:
+    tool: get_guide
+    arguments: {id: write-a-skill}
+    assertions:
+      - {path: "/id", operator: equals, value: write-a-skill}
+      - {path: "/steps", operator: nonempty}
+- id: define-marketplace
+  kind: agent-task
+  prompt: "What does this site mean by a marketplace?"
+  expected:
+    tool: define_word
+    arguments: {word: marketplace}
+    assertions:
+      - {path: "/id", operator: equals, value: marketplace}
+      - {path: "/definition", operator: nonempty}
+- id: ready-skill
+  kind: agent-task
+  prompt: "Is my skill ready to share? The folder is called weekly-report. SKILL.md starts with front matter between two lines of three hyphens, holding 'name: weekly-report' and 'description: Writes the weekly report from the team notes. Use when someone asks for the weekly report or a status update.' Under the front matter the body is one line: 'Start with risks, then list what shipped.' There are no other files."
+  expected:
+    tool: check_skill
+    arguments: {folder: weekly-report}
+    assertions:
+      - {path: "/ready", operator: equals, value: true}
+      - {path: "/name", operator: equals, value: weekly-report}
+- id: name-not-folder
+  kind: agent-task
+  prompt: "Check this skill for me. The folder is called reports. SKILL.md starts with front matter between two lines of three hyphens, holding 'name: weekly-report' and 'description: Writes the weekly report from the team notes. Use when someone asks for the weekly report.' Under the front matter the body is one line: 'Start with risks, then list what shipped.' What do I need to fix?"
+  expected:
+    tool: check_skill
+    arguments: {folder: reports}
+    assertions:
+      - {path: "/ready", operator: equals, value: false}
+      - {path: "/findings", operator: some_object_contains, value: {rule: name_folder}}
+- id: first-person-description
+  kind: agent-task
+  prompt: "Will agents pick up this skill? The folder is called weekly-report. SKILL.md starts with front matter between two lines of three hyphens, holding 'name: weekly-report' and 'description: I can help you write reports.' Under the front matter the body is one line: 'Start with risks, then list what shipped.'"
+  expected:
+    tool: check_skill
+    arguments: {folder: weekly-report}
+    assertions:
+      - {path: "/ready", operator: equals, value: false}
+      - {path: "/findings", operator: some_object_contains, value: {rule: description_person}}

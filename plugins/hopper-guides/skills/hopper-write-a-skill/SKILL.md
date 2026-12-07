@@ -29,9 +29,9 @@ These are on the Hopper Guides connector. If it is not connected, read the guide
 - `get_guide` with `id: write-a-skill`: read the guide as it is now. Do this first.
 - `check_skill`: Check a skill folder against the limits agents hold it to, and list what to fix. Needs `folder`, `skill_md`. Gives back `ready`, `name`, `description_characters`, `body_lines`, `findings`, `places`, `next`.
 
-- Connector for this guide only: https://app.makeaguide.guides.hopperlabs.ai/api/mcp/write-a-skill
+- Connector for this guide only: https://app.guides.hopperlabs.ai/api/mcp/write-a-skill
 - Connector for every guide: https://app.guides.hopperlabs.ai/api/mcp
-- The guide as plain text: https://app.makeaguide.guides.hopperlabs.ai/guides/write-a-skill.md
+- The guide as plain text: https://write-a-skill.guides.hopperlabs.ai/index.md
 
 ## Always
 

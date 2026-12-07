@@ -1,0 +1,150 @@
+- id: cc-by-share-adapt
+  text: "Under CC BY 4.0 anyone may share and adapt the material, even commercially, as long as they give credit."
+  step: job
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-by-4-deed, locator: "html:L513-L518", quote_sha256: 7bcc9793ef4b5e0a9d5cda280cc40bf5241c614d7ad352ac71cb5b20927ed1db}
+    - {source: cc-by-4-deed, locator: "html:L528-L530", quote_sha256: ce4f0baa2b4fa14cbcd85f0b76285cb06beabde6fb2b155858269931a2e3368b}
+- id: system0-typed-decision
+  text: "A System 0 decision names typed inputs and works out its outputs."
+  step: size
+  valid_from: "2026-09-27"
+  valid_to: null
+  cites:
+    - {source: system0-readme, locator: "md:L3", quote_sha256: 195c8a854699cdaf9924b1b98a538e7faf3656fce4c68a0ab66fea24abb23a79}
+    - {source: system0-readme, locator: "md:L44-L50", quote_sha256: 819ee86ad532168ec96644fd5026434dee0b7ed27eb9f5b67a7e1e09139a3d65}
+- id: system0-runs-no-code
+  text: "System 0's checker never runs code you wrote, and no AI model is needed to check or run a decision."
+  step: size
+  valid_from: "2026-09-27"
+  valid_to: null
+  cites:
+    - {source: system0-readme, locator: "md:L23", quote_sha256: aea36fef63b3b1f74fbbbc33ba103bc0624a4958f5ebb40fd66b0f549a9ffa8e}
+- id: system0-not-published
+  text: "System 0 is not a published package yet."
+  step: size
+  valid_from: "2026-09-27"
+  valid_to: null
+  cites:
+    - {source: system0-readme, locator: "md:L27", quote_sha256: 4a753192ed453461761b4d13f2589c6b0ee0079bdffa72f0d1358c8f67ee4b0f}
+- id: skill-under-5000-tokens
+  text: "The Agent Skills specification recommends keeping a skill's instructions under 5000 tokens."
+  step: size
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: agent-skills-specification, locator: "md:L248", quote_sha256: f2f923166a428df0bc83a637c4375afb1f75586e8ab89c783edc4309027da319}
+- id: sources-command
+  text: "In this repository, bun run guide sources reads every source that has no fingerprint yet and writes its date and fingerprint into sources.yaml."
+  step: sources
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guides-site-cli, locator: "mjs:L3", quote_sha256: c83c35b4fdbd4144b6e92bdaea0170979340dd433091ecc76d0ee66cf5fc05b5}
+- id: playbook-cites-a-quote
+  text: "The Playbook graph cites a passage by its page, the headings above it, the exact quote and why it matters."
+  step: claims
+  valid_from: "2026-09-27"
+  valid_to: null
+  cites:
+    - {source: playbook-schema, locator: "json:L814-L819", quote_sha256: 2a18afe69fe76a6c2fb1b0385e99de7cfdb7a3f64c4bb2af2835a2292622badb}
+- id: freedom-by-fragility
+  text: "Anthropic's advice for skills is exact instructions where there is only one safe way forward, and general direction where many paths lead to success."
+  step: rails
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-skill-best-practices, locator: "md:L131-L132", quote_sha256: 2960644370bd13b3af04295505836c7e923bda9c852c352f46db4d29d91c7e5e}
+- id: lead-answer-sixty-words
+  text: "The kit's check holds the answer under each question to 60 words."
+  step: steps
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guide-kit-checks, locator: "mjs:L56", quote_sha256: dea580989add66ac6ca77640906595b9fb8a40ebf90df047ccf09e5355d344d6}
+- id: playbook-step-fields
+  text: "Every step in the Playbook graph's shape has an id, a title, a kind and an instruction."
+  step: steps
+  valid_from: "2026-09-27"
+  valid_to: null
+  cites:
+    - {source: playbook-schema, locator: "json:L752-L757", quote_sha256: fc852e646a074cc73b1ad876f14ef9c35fbba7574e81461cdb2ca3d593cf2a49}
+- id: one-word-one-meaning
+  text: "This site will not build when two guides give one word two meanings."
+  step: steps
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guides-site-library, locator: "ts:L156-L157", quote_sha256: c010f6e0b61545be2775d62a3adfcecf92aa6fb53683d831f410ae7c7342e0df}
+- id: describe-tools-to-a-new-hire
+  text: "Anthropic's advice is to describe a tool the way you would to a new hire, and to state its inputs and outputs clearly."
+  step: tasks
+  valid_from: "2025-09-11"
+  valid_to: null
+  cites:
+    - {source: writing-tools-for-agents, locator: "html:B71203-B71604", quote_sha256: e373eb866971a4501c58e396822ff032b7bacca9f5aa5c162e5120d02fc7039f}
+- id: mcp-tool-name-and-schema
+  text: "In the Model Context Protocol, every tool has a unique name and a JSON Schema for the parameters it expects."
+  step: tasks
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-tools, locator: "md:L289", quote_sha256: d0123cbed26cc6330a366b8e53905ff0a435f6c4e3ab35d8539b234fbf0b8f3a}
+    - {source: mcp-tools, locator: "md:L293", quote_sha256: 9d40e4ee7ed905f2b52238cccdfaac2ac4feb6eeccf2a35a60b3652c04a98c5e}
+- id: playbook-trap-shape
+  text: "The Playbook graph keeps a trap with a title, the symptom, the cause and the remedy."
+  step: traps
+  valid_from: "2026-09-27"
+  valid_to: null
+  cites:
+    - {source: playbook-schema, locator: "json:L910-L919", quote_sha256: f1eaf1a80ec9080f090eee0bfaeb0cff4b97a550dd2e0125f95055149f417ec2}
+- id: high-score-is-not-help
+  text: "A high score alone does not show the guide helped, because the agent might do as well without it."
+  step: prove
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-plugin-evals, locator: "md:L50", quote_sha256: 073f7cf5537156a0724933fbea8a82fa5409ab6daa296d93c6f7c02a86870a1b}
+- id: site-runs-start-empty
+  text: "Every agent run on this site starts in an empty folder with only the connectors its way allows."
+  step: prove
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guides-agent-runs, locator: "ts:L2", quote_sha256: d04379f6b9ed520c694b06e1cfbffe6276669fdc72dc8b53de85ce2c0343cfd1}
+- id: plugin-runs-start-fresh
+  text: "Claude Code's own plugin tests start each run fresh and isolated."
+  step: prove
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-plugin-evals, locator: "md:L40", quote_sha256: c824930980ecdd0c7b20c30dc0e910c0ec566dfa54b58e0d6ddd7b1b0c9b38f6}
+- id: five-tests-at-least
+  text: "The kit's check asks for at least five tests."
+  step: prove
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guide-kit-checks, locator: "mjs:L101", quote_sha256: c2c436a218e7e478ba41126389b791b299137a52be49c082497be43094652f46}
+- id: site-writes-every-copy
+  text: "Before every build, the site writes each guide's plain-text copy, the list for agents, the connector's data and the skill from the folder, so none of them is written by hand."
+  step: prove
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guides-prepare-site, locator: "mjs:L1-L3", quote_sha256: 8f7235233296acdb52afcafe8829a9c1bdca0417a7a10f4087638a0006f441d2}
+- id: md-copy-at-same-address
+  text: "The llms.txt proposal suggests a plain-text copy of a page at the page's address with .md added."
+  step: prove
+  valid_from: "2024-09-03"
+  valid_to: null
+  cites:
+    - {source: llms-txt, locator: "md:L28", quote_sha256: 031bb21aaf762d3a6b7f2e6c51d34c2fcae1ec1573f06b1af9a1939aa4ebfdab}
+- id: book-edition-needs-a-change
+  text: "The free book edition made from a guide folder refuses a later edition with no sentence on what changed."
+  step: prove
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-readme, locator: "md:L11", quote_sha256: 1ce271c6437cd5f2b191abfb517bf796f51113ab27bd48c8b8ecee1489a5852a}

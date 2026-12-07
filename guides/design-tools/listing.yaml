@@ -1,0 +1,39 @@
+{
+  "position": 3,
+  "atlas": {
+    "activities": [
+      {
+        "id": "agents",
+        "label": "Make it work with agents"
+      }
+    ],
+    "journeys": [
+      {
+        "id": "make-a-guide",
+        "label": "Make a guide",
+        "step": 3
+      }
+    ],
+    "audience": [
+      "Developer",
+      "Product team"
+    ],
+    "inputs": [
+      {
+        "id": "questions",
+        "label": "What people ask your product"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "tool-list",
+        "label": "A short list of tools with inputs and outputs"
+      }
+    ]
+  },
+  "subject": "Part 2 of Make a guide",
+  "app": {
+    "kind": "reader",
+    "projectKey": "design-tools-app"
+  }
+}

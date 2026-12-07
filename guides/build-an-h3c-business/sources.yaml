@@ -1,0 +1,80 @@
+[
+  {
+    "id": "prosource-home",
+    "title": "HopperLabs ProSource, self-hostable commercial kits and architecture",
+    "publisher": "prosource.hopperlabs.ai",
+    "url": "https://prosource.hopperlabs.ai/",
+    "type": "documentation",
+    "final_url": "https://prosource.hopperlabs.ai/",
+    "retrieved_at": "2026-12-07T05:30:33.004Z",
+    "sha256": "1124ffbaf940222cd4359156ae6bcc69a6ab2fd98787be0ed0e6449ace747c87",
+    "content_type": "text/html",
+    "byte_length": 45443,
+    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
+  },
+  {
+    "id": "opensource-home",
+    "title": "HopperLabs Open Source, Apache-2.0 local-first software",
+    "publisher": "opensource.hopperlabs.ai",
+    "url": "https://opensource.hopperlabs.ai/",
+    "type": "documentation",
+    "final_url": "https://opensource.hopperlabs.ai/",
+    "retrieved_at": "2026-12-07T05:30:33.004Z",
+    "sha256": "e864b0ab7c45394e253ba5f70f25784e9e0b179cc77f067f76242ab0872ebef2",
+    "content_type": "text/html",
+    "byte_length": 44904,
+    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
+  },
+  {
+    "id": "clerk-docs",
+    "title": "Clerk documentation, authentication and billing",
+    "publisher": "clerk.com",
+    "url": "https://clerk.com/docs",
+    "type": "documentation",
+    "final_url": "https://clerk.com/docs",
+    "retrieved_at": "2026-12-07T05:30:33.220Z",
+    "sha256": "2afdad33647111563d78af84b410c53153c60c34793b25fdc709e2820c06e272",
+    "content_type": "text/html",
+    "byte_length": 1060227,
+    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
+  },
+  {
+    "id": "convex-docs",
+    "title": "Convex documentation, reactive backend",
+    "publisher": "docs.convex.dev",
+    "url": "https://docs.convex.dev/",
+    "type": "documentation",
+    "final_url": "https://docs.convex.dev/",
+    "retrieved_at": "2026-12-07T05:30:33.195Z",
+    "sha256": "a09c6aa7d10c930e572447039cfa8eec5edd399008c2b960073d6fc47db666b8",
+    "content_type": "text/html",
+    "byte_length": 4117,
+    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
+  },
+  {
+    "id": "cloudflare-workers",
+    "title": "Cloudflare Workers documentation",
+    "publisher": "developers.cloudflare.com",
+    "url": "https://developers.cloudflare.com/workers/",
+    "type": "documentation",
+    "final_url": "https://developers.cloudflare.com/workers/",
+    "retrieved_at": "2026-12-07T05:30:33.004Z",
+    "sha256": "fb966e75a9d0f9199b7dcf3feaccb22b2f0b76711880b7bbb1606c25f76406fb",
+    "content_type": "text/html",
+    "byte_length": 214722,
+    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
+  },
+  {
+    "id": "mcp-tools",
+    "title": "Model Context Protocol specification 2026-07-28, tools",
+    "publisher": "modelcontextprotocol.io",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md",
+    "type": "specification",
+    "final_url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md",
+    "retrieved_at": "2026-12-07T05:30:33.195Z",
+    "sha256": "e4fcffe263254cb7cc6b95854436091a541e77ea88cd53431ab26f9e2429f9b7",
+    "content_type": "text/markdown",
+    "byte_length": 25089,
+    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
+  }
+]

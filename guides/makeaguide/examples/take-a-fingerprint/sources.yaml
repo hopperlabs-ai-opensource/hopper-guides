@@ -1,0 +1,15 @@
+[
+  {
+    "id": "llms-txt",
+    "title": "The /llms.txt file",
+    "publisher": "llmstxt.org",
+    "url": "https://llmstxt.org/index.md",
+    "type": "proposal",
+    "final_url": "https://llmstxt.org/index.md",
+    "retrieved_at": "2026-12-06T10:32:53.768Z",
+    "sha256": "d89ead25c4192b3f3a2a09e858df0c3f121bf616cb130cb070100201b9c7aa56",
+    "content_type": "text/markdown",
+    "byte_length": 14097,
+    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
+  }
+]

@@ -1,0 +1,24 @@
+- id: one-per-function
+  question: Should I make one tool for each function my product has?
+  answer: No. Anthropic's article calls tools that only wrap existing functions a common error. Start from what people ask, and make a few tools that each finish a request, even when that takes several of your functions.
+  chapter_id: jobs
+- id: how-many-tools
+  question: How many tools is too many?
+  answer: There is no hard limit. OpenAI suggests fewer than 20 available at the start of a turn, and calls that a soft suggestion. Anthropic's article says more tools do not always lead to better outcomes. Offer as few as finish the requests people make.
+  chapter_id: few
+- id: name-length
+  question: How long can a tool name be?
+  answer: The Model Context Protocol specification says 1 to 128 characters. Claude's connector directory allows 64 or fewer. Write to 64 and you meet both. Use only letters, digits, underscore, hyphen and dot.
+  chapter_id: names
+- id: description-length
+  question: How long should a tool description be?
+  answer: Claude's documentation says at least three to four sentences, more if the tool is complex. Put what matters most first. For a tool it loads at the start, Claude Code keeps 4,096 characters of the description.
+  chapter_id: describe
+- id: return-identifiers
+  question: Should a tool return identifiers?
+  answer: Yes, the ones the next call needs, each with a readable name beside it. Anthropic's article warns against low-level identifiers on their own. Claude's documentation and OpenAI's page both say to return stable identifiers for follow-up calls.
+  chapter_id: outputs
+- id: hints-safe
+  question: Do hints make a tool safe?
+  answer: No. A hint tells an agent's app what a call can change, and the specification says not to rely on hints from a connector you do not trust. With no hints, a tool is taken to change things and to be destructive. Set them, and make the tool itself refuse what it must not do.
+  chapter_id: hints

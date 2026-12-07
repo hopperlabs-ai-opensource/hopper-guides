@@ -1,0 +1,32 @@
+- id: read-guide
+  description: Read Give your product a connector, its steps, words and sources
+  inputs:
+    schema:
+      type: object
+      properties:
+        id: {const: add-a-connector}
+      required: [id]
+      additionalProperties: false
+  output_fields: [id, title, steps, words, sources, review_scope]
+  target:
+    kind: read
+    tool: get_guide
+    arguments: {id: add-a-connector}
+- id: connector-setup
+  description: Check a connector's name and address, and give the line each client needs to add it
+  inputs:
+    schema:
+      type: object
+      properties:
+        name:
+          type: string
+          description: The short name people will add the connector under, in lowercase letters, digits and hyphens, such as notes.
+        url:
+          type: string
+          description: The server's full public address, starting with https, such as https://example.com/mcp.
+      required: [name, url]
+      additionalProperties: false
+  output_fields: [ready, findings, clients, try, next]
+  target:
+    kind: generic
+    tool: connector_setup

@@ -1,0 +1,91 @@
+- id: guide
+  term: Guide
+  definition: A job someone finishes, written as numbered steps, with the sources, tasks and tests that make it usable by a person and by an agent.
+- id: guide-folder
+  term: Guide folder
+  definition: The one folder that holds a guide. The page, the plain-text copy, the connector's answers and the skill are all made from it.
+  also: [guide]
+- id: step
+  term: Step
+  definition: One thing the reader does, in its own file, titled with an instruction of a few words.
+  also: [guide]
+- id: source
+  term: Source
+  definition: A page or file a reader can open to check a claim, kept with its address, the date it was read and its fingerprint.
+  also: [fingerprint]
+- id: fingerprint
+  term: Fingerprint
+  definition: A short code worked out from the exact bytes of a page or file (a SHA-256 hash). If one byte changes, the code changes.
+  aliases: [hash, SHA-256, digest]
+  also: [source]
+- id: task
+  term: Task
+  definition: Something an agent can do with a guide beyond reading it, declared with the tool that does it, the facts it needs and the fields it gives back.
+  also: [tool]
+- id: tool
+  term: Tool
+  definition: One named thing an agent can ask a connector to do, with the facts it needs described well enough for the agent to supply them.
+  also: [connector, task]
+- id: test
+  term: Test
+  definition: A request in a person's words, the tool an agent should reach for, and facts that must be true of the result.
+  also: [task]
+- id: check
+  term: Check
+  definition: The command that reads a guide folder and lists what is missing, file by file. A guide is ready when it lists nothing.
+  also: [guide-folder]
+- id: connector
+  term: Connector
+  definition: An address an agent connects to that offers tools, using the Model Context Protocol (MCP). Often called an MCP server.
+  aliases: [MCP server]
+  also: [tool]
+- id: skill
+  term: Skill
+  definition: A folder with a SKILL.md file that tells an agent when and how to do one kind of work. The agent loads it only when the work comes up.
+- id: plain-text-copy
+  term: Plain-text copy
+  definition: The same page as Markdown, at the same address ending in .md, so an agent reads the words without the page around them.
+  aliases: [Markdown copy, Markdown twin]
+  also: [guide]
+- id: agent
+  term: Agent
+  definition: A program that uses an AI model to do a job for someone, reading pages and calling tools as it goes. Claude, ChatGPT, Codex and Gemini are agents.
+  also: [tool]
+- id: size
+  term: Size
+  definition: How much a guide holds. A note answers on one screen, a guide has steps an agent can follow and check, and a track is several guides done in order.
+  also: [guide]
+- id: claim
+  term: Claim
+  definition: One sentence in a guide that is true or false, kept with the passage it rests on and the dates it holds from and to.
+  also: [source, rule]
+- id: rail
+  term: Rail
+  definition: Something an agent always does, or never does, while it follows a guide, written with why it matters and the check that holds it.
+  aliases: [guardrail]
+  also: [freedom, check]
+- id: freedom
+  term: Freedom
+  definition: Something a guide leaves to the agent's own judgment, such as the words it uses, written down so the agent knows where it may choose.
+  also: [rail]
+- id: playbook
+  term: Playbook
+  definition: The agent's version of a guide. It has the same steps in the same order, each with what to do, the command to run and how to tell it worked.
+  also: [step, decision]
+- id: decision
+  term: Decision
+  definition: A step where the job forks, written as a short System 0 file with typed inputs and outputs, so it gives the same answer every time.
+  also: [playbook, step]
+- id: trap
+  term: Trap
+  definition: A mistake that is easy to make at a step and has been made, written with what you see, why it happens and how to put it right.
+  also: [step]
+- id: edition
+  term: Edition
+  definition: One published version of a guide, with its number, its date and one sentence on what changed.
+  also: [guide]
+- id: clean-sheet
+  term: Clean sheet
+  definition: A run that starts in a new empty folder, with only the connectors its test allows and none of your own settings, so nothing left over can help or hurt it.
+  aliases: [clean run]
+  also: [test, run]

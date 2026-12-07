@@ -1,0 +1,66 @@
+- id: step-is-a-guide
+  title: A step that is really its own guide
+  symptom: One chapter grows past the others, needs sources and tests of its own, and its title wants an "and".
+  cause: The job was named wider than one thing a person finishes.
+  remedy: Make that step its own guide, link to it from links in guide.yaml with kind needs and why, and keep one short step here that points to it.
+  step: size
+- id: fingerprint-by-hand
+  title: A fingerprint typed by hand
+  symptom: sources.yaml holds a fingerprint that no read of the page gives, or the same fingerprint for two different pages.
+  cause: It was copied from another entry or written from memory instead of taken from the bytes.
+  remedy: Delete the fingerprint and the read date, then run bun run guide sources to read the page again.
+  step: sources
+- id: uncommitted-source
+  title: A source that is not committed
+  symptom: A source names a file in a working folder, with no commit, or with a commit that was never pushed.
+  cause: The file was read where it was being written, before it was committed.
+  remedy: Commit and push the file, then cite its repository, commit, path and the fingerprint of the file at that commit. Until then, leave out the sentences that rest on it.
+  step: sources
+- id: page-bytes-vary
+  title: A page that sends different bytes to different readers
+  symptom: Two reads of the same page on the same day give two fingerprints, though nothing a person sees has changed.
+  cause: The page is built for browsers and differs by who asks and when; the words are the same, the bytes are not.
+  remedy: Cite the page's Markdown copy when it has one. When it has none, keep the bytes the fingerprint was taken from, and read the page again before you decide a claim is stale.
+  step: sources
+- id: prose-says-more
+  title: The prose says more than the claims
+  symptom: A chapter states a fact that no claim in claims.yaml covers; the check reports prose-vs-claims.
+  cause: The sentence was written from what the author knew, or edited after its claim was written.
+  remedy: Find the passage it rests on and add a claim that cites it, or rewrite the sentence as an instruction, or take it out.
+  step: claims
+- id: quote-from-memory
+  title: A quote from memory
+  symptom: A cite's quote_sha256 matches no passage in the source as it was read.
+  cause: The words were remembered or tidied, not copied from the bytes that were read.
+  remedy: Open the source as it was read, copy the exact words at the locator, and take their fingerprint again.
+  step: claims
+- id: claim-with-no-date
+  title: A claim with no date
+  symptom: Nobody can tell whether a claim held when it was written, or whether it holds now.
+  cause: valid_from was left out, or set to the day it was written instead of a date from the source.
+  remedy: Take valid_from from a date in the source, or the source's own date; leave valid_to empty only while the claim still holds.
+  step: claims
+- id: rail-without-check
+  title: A rail with no check
+  symptom: The check reports rails-resolve; the rail names an eval, a decision or a kit check that does not exist.
+  cause: The rail was written as a wish, before anything could hold it.
+  remedy: Write the test, the decision or the check first, then name it in the rail.
+  step: rails
+- id: agent-asked-for-secret
+  title: An agent asked for a secret
+  symptom: A step tells the agent to ask the reader for a password, key or token, or to paste one into a file or a chat.
+  cause: The job needs access, and the step was written as if whoever follows it holds the key.
+  remedy: Name the access the step needs and let the person's own tools supply it at the moment it is used. The guide never asks for it.
+  step: rails
+- id: faces-drift
+  title: The chapter and the playbook step drift apart
+  symptom: The check reports playbook-steps; the steps' ids or order differ from the chapters'.
+  cause: A chapter was added, renamed or moved, and playbook.json was not.
+  remedy: Change both in the same edit. One playbook step per chapter, with the same id, in the same order.
+  step: steps
+- id: passes-without-guide
+  title: A test that passes without the guide
+  symptom: A baseline test scores the same with the guide and without it.
+  cause: The agent already knew the answer, so the test measures the agent, not the guide.
+  remedy: Keep the test as a guard, and add one the agent gets wrong without the guide.
+  step: prove

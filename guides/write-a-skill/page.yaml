@@ -1,0 +1,46 @@
+# How the page shows this guide. The Guide Kit does not read this file.
+position: 5
+colour: green
+gets: A skill folder that Claude, Codex and Gemini load when the job comes up
+makes: {label: "A skill folder", note: "one SKILL.md inside"}
+from:
+  - A job you keep explaining to an agent
+  - The steps you want followed
+to:
+  - {label: A SKILL.md file, note: what to do and how}
+  - {label: A description, note: it makes the skill load}
+  - {label: A place in each agent, note: "Claude, Codex and Gemini"}
+  - {label: A clean check, note: nothing left to fix}
+steps:
+  - chapter: job
+    does: Choose one job you keep explaining, and write down how people ask for it.
+  - chapter: describe
+    does: Write one description that says what the skill does and when to use it, in the third person.
+    show: {path: guides/makeaguide/skill/voice.md, after: "description:", lines: 1}
+  - chapter: name
+    does: Give the folder a short lowercase name, and write the same name in the file.
+  - chapter: body
+    does: Under the front matter, write only your own steps, format and rules.
+    show: {path: guides/makeaguide/skill/voice.md, after: "## How to help", lines: 7}
+  - chapter: files
+    does: Keep SKILL.md short. Put long detail in files it links to, one level down.
+  - chapter: tools
+    does: Name each connector tool the skill should call, and say what to do without it.
+    show: {path: guides/makeaguide/skill/SKILL.md, after: "## Tools", lines: 6}
+    more: [add-a-connector]
+  - chapter: place
+    does: Copy the folder to where each agent reads skills.
+    show: {path: src/agent-doors.ts, after: "export function skillPlaces", lines: 9}
+  - chapter: check
+    does: "Send the folder's name and the text of SKILL.md to the check, and fix what it finds."
+    show: {path: guides/write-a-skill/tasks.yaml, after: "- id: check-skill", lines: 12}
+    more: [test-agents]
+  - chapter: share
+    does: Wrap the folder in a plugin, so that others install it with one command.
+    run: claude plugin marketplace add ./my-marketplace
+keep:
+  - One skill folder, with a SKILL.md that says what to do and when
+  - A description an agent can match to the job
+  - A copy where each agent looks, or a plugin that puts it there
+  - A check that lists nothing to fix
+words: [skill, skill-folder, skill-file, front-matter, skill-description, token, plugin, marketplace, agent, tool, connector, test]

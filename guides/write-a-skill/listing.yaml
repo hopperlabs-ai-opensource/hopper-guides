@@ -1,0 +1,43 @@
+{
+  "position": 5,
+  "atlas": {
+    "activities": [
+      {
+        "id": "agents",
+        "label": "Make it work with agents"
+      }
+    ],
+    "journeys": [
+      {
+        "id": "make-a-guide",
+        "label": "Make a guide",
+        "step": 5
+      }
+    ],
+    "audience": [
+      "Writer",
+      "Developer"
+    ],
+    "inputs": [
+      {
+        "id": "job",
+        "label": "A job you keep explaining to an agent"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "skill",
+        "label": "A skill agents load"
+      },
+      {
+        "id": "plugin",
+        "label": "A plugin that carries it"
+      }
+    ]
+  },
+  "subject": "Part 4 of Make a guide",
+  "app": {
+    "kind": "reader",
+    "projectKey": "write-a-skill-app"
+  }
+}

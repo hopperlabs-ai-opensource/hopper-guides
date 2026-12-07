@@ -1,0 +1,51 @@
+- id: find-guide
+  kind: agent-task
+  prompt: "I know our product's rules by heart, but they are written down nowhere and our agents keep guessing. Is there a guide for writing a subject down as sources, words and rules? Give me its id."
+  expected:
+    tool: search
+    assertions:
+      - {path: "/items", operator: some_object_contains, value: {guide_id: graph-a-subject}}
+- id: clean-graph
+  kind: agent-task
+  prompt: "I am writing down what I know about Agent Skills and want to see whether it holds together. The subject is Agent Skills. One source, id spec, titled Agent Skills specification, at https://agentskills.io/specification.md. Two words, both from spec. The first has id skill, term Skill, and means 'A folder that holds a SKILL.md file'. The second has id description, term Description, means 'The part of a skill that says what it does and when to use it', and is related to skill. One rule, id description-length, from spec, using the words skill and description, which says 'The description of a skill is at most 1024 characters'. Is anything missing?"
+  expected:
+    tool: build_subject_graph
+    assertions:
+      - {path: "/ready", operator: equals, value: true}
+      - {path: "/counts", operator: object_contains, value: {sources: 1, words: 2, rules: 1}}
+      - {path: "/nodes", operator: some_object_contains, value: {id: "rule:description-length", kind: rule}}
+      - {path: "/links", operator: some_object_contains, value: {from: "rule:description-length", to: "source:spec", kind: comes_from}}
+      - {path: "/mind_map", operator: nonempty}
+- id: rule-without-source
+  kind: agent-task
+  prompt: "Here is my notes app written down. The subject is Notes app. One source, id help, titled Notes help pages, at https://example.com/help. One word, id note, term Note, which means 'One page of text a person saves' and comes from help. One rule, id shared-note, using the word note, which says 'Anyone who has the link can read a shared note'. I have not found where that rule is written down, so it has no source yet. What is wrong with what I have?"
+  expected:
+    tool: build_subject_graph
+    assertions:
+      - {path: "/ready", operator: equals, value: false}
+      - {path: "/gaps", operator: some_object_contains, value: {node: "rule:shared-note", rule: no_source}}
+- id: unused-source
+  kind: agent-task
+  prompt: "Can you look over my notes app subject for loose ends? The subject is Notes app. Two sources. One has id help, is titled Notes help pages and is at https://example.com/help. The other has id pricing, is titled Pricing page and is at https://example.com/pricing. One word, id note, term Note, which means 'One page of text a person saves' and comes from help. One rule, id shared-note, from help, using the word note, which says 'Anyone who has the link can read a shared note'."
+  expected:
+    tool: build_subject_graph
+    assertions:
+      - {path: "/ready", operator: equals, value: false}
+      - {path: "/gaps", operator: some_object_contains, value: {node: "source:pricing", rule: unused_source}}
+- id: one-word-two-meanings
+  kind: agent-task
+  prompt: "Two people on my team each wrote a word list for our notes app and I merged them. The subject is Notes app. One source, id help, titled Notes help pages, at https://example.com/help. Two words, both from help. One has id note, term Note, and means 'One page of text a person saves'. The other has id team-note, term Note, and means 'A page of text a whole team can edit'. One rule, id shared-note, from help, using the word note, which says 'Anyone who has the link can read a shared note'. Does the word list hold up?"
+  expected:
+    tool: build_subject_graph
+    assertions:
+      - {path: "/ready", operator: equals, value: false}
+      - {path: "/gaps", operator: some_object_contains, value: {rule: two_meanings}}
+- id: define-gap
+  kind: agent-task
+  prompt: "What does this site mean by a gap?"
+  expected:
+    tool: define_word
+    arguments: {word: gap}
+    assertions:
+      - {path: "/id", operator: equals, value: gap}
+      - {path: "/guides", operator: nonempty}

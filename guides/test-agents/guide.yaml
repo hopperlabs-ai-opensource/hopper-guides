@@ -1,0 +1,28 @@
+schema_version: hopperlabs.guide-kit.v1
+id: test-agents
+title: Test which agent does best
+description: Run your own tasks with each agent, set up each way, and end with a scoreboard that says which one does them right.
+audiences:
+  - Someone who has a connector or a skill and wants to know which agent, set up which way, uses it correctly
+status: published
+reviewer: null
+last_reviewed: "2026-12-06"
+review_scope: Written from the primary pages listed as sources, read on 2026-12-06, and from this site's own files. No outside reviewer.
+not_attested_reason:
+  reviewer: No named reviewer outside the team that wrote it.
+owner:
+  repository: hopperlabs-ai-public-site/hopperlabs-experience-guides
+  team: Hopper Guides
+cadence:
+  days: 30
+  policy: Reviewed every 30 days, and whenever a file or command it shows changes.
+chapters:
+  - {id: tasks, title: Write real tasks, path: chapters/tasks.md}
+  - {id: answers, title: Say what must be true, path: chapters/answers.md}
+  - {id: ways, title: Choose what to compare, path: chapters/ways.md}
+  - {id: clean, title: Start every run clean, path: chapters/clean.md}
+  - {id: run, title: Run without a person, path: chapters/run.md}
+  - {id: record, title: Record every call, path: chapters/record.md}
+  - {id: grade, title: Grade the result, path: chapters/grade.md}
+  - {id: read, title: Read the transcripts, path: chapters/read.md}
+  - {id: board, title: Publish the scoreboard, path: chapters/board.md}

@@ -1,0 +1,42 @@
+- id: h3c
+  term: H3C
+  definition: Hopper combined with Clerk, Convex, and Cloudflare, alongside Vercel and Stripe, as one coherent operating stack that replaces brittle SaaS glue.
+  also: [hopperworks, integration-platform, prosource]
+  sources: [prosource-home, clerk-docs]
+- id: hopperworks
+  term: HopperWorks
+  definition: The unified operating desk where MarketGraph product-market-fit signals become structured backlog items and human-approved commercial changes.
+  also: [marketgraph, flywheel, kpi]
+  sources: [prosource-home]
+- id: marketgraph
+  term: MarketGraph
+  definition: The cohort and product-market-fit telemetry plane that surfaces adoption, pricing friction, and conversion opportunities into HopperWorks.
+  aliases: [MarketGraph PMF]
+  also: [hopperworks, flywheel, kpi]
+  sources: [prosource-home]
+- id: integration-platform
+  term: Integration Platform
+  definition: The universal observation and human-confirmed mutation bus connecting local 127.0.0.1 Hopper apps, cloud services, and AI agents.
+  also: [h3c, custody-boundary]
+  sources: [prosource-home, mcp-tools]
+- id: flywheel
+  term: Flywheel
+  definition: The closed loop from Product Development through MarketGraph PMF, HopperWorks, and H3C plus HopperBot execution back into audited KPIs.
+  also: [marketgraph, hopperworks, kpi]
+  sources: [prosource-home]
+- id: kpi
+  term: KPI
+  definition: A measured business outcome—such as retention, conversion, margin floor, or weekly credit burn—used to verify each flywheel cycle.
+  aliases: [Key Performance Indicator]
+  also: [flywheel, marketgraph]
+  sources: [prosource-home]
+- id: prosource
+  term: ProSource
+  definition: HopperLabs' commercial source kits and self-hosting deployments unlocked starting at the $200/mo Premium Business Builder tier and included in Ultra and Enterprise.
+  also: [h3c, custody-boundary]
+  sources: [prosource-home]
+- id: custody-boundary
+  term: Custody boundary
+  definition: The separation keeping raw API keys and OAuth tokens on 127.0.0.1 or a private thin runner while Convex stores only credential-free state.
+  also: [integration-platform, h3c]
+  sources: [convex-docs, cloudflare-workers]

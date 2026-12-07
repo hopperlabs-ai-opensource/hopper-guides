@@ -1,0 +1,43 @@
+# How the page shows this guide. The Guide Kit does not read this file.
+position: 6
+colour: pink
+gets: "A scoreboard that says which agent, set up which way, does your tasks right"
+makes: {label: "Your tests", note: "run by every agent"}
+from:
+  - A connector or a skill
+  - Five or more things people really ask
+to:
+  - {label: Tasks, note: each with an answer you can check}
+  - {label: Runs, note: one for each agent and way}
+  - {label: Grades, note: one for each run}
+  - {label: A scoreboard, note: who did it right}
+steps:
+  - chapter: tasks
+    does: "Collect five or more requests people really make, in their own words."
+    show: {path: guides/makeaguide/evals.yaml, after: "- id: find-guide", lines: 3}
+  - chapter: answers
+    does: "Beside each task, name the tool you expect and the facts that must hold in the result."
+    show: {path: guides/makeaguide/evals.yaml, after: "- id: read-steps", lines: 9}
+  - chapter: ways
+    does: "Pick the agents and the ways to compare, and change one thing between any two."
+  - chapter: clean
+    does: "Give every run an empty folder and only the connectors its way allows."
+  - chapter: run
+    does: "Start each agent from a command, with the task as its request and nobody typing."
+    run: 'claude -p "Which notes mention the lease?" --mcp-config notes.json --strict-mcp-config --output-format json'
+  - chapter: record
+    does: "Save what each run printed, then list every tool call with what it was given and what came back."
+    show: {path: guides/test-agents/tasks.yaml, after: "calls:", lines: 11}
+  - chapter: grade
+    does: "Hold each run against what you said must be true. The path it took does not count."
+    show: {path: guides/test-agents/evals.yaml, after: "- id: wrong-answer", lines: 9}
+  - chapter: read
+    does: "Open every failure and some passes, and find what the agent did before it went wrong."
+  - chapter: board
+    does: "Show passed out of run for every agent and way, failures included, with the date and versions."
+keep:
+  - "Tests in people's own words, with some held out"
+  - A transcript and a grade for every run
+  - "A scoreboard by agent and way, failures included"
+  - The commands that run it all again after a change
+words: [run, way, transcript, grader, scoreboard, tool-call, held-out-test, test, tool, agent, connector, skill, plugin]

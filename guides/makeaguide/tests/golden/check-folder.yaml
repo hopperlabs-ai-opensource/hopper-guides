@@ -1,0 +1,13 @@
+# A worked example: a folder that holds only the start of guide.yaml is not ready, and is told what to add.
+id: check-folder
+task_id: check-folder
+inputs:
+  files:
+    guide.yaml: "id: tea\ntitle: Make tea\n"
+expected:
+  fields: [ready, findings, next]
+  values: {ready: false, files_checked: 1}
+  assertions:
+    - {path: "/findings", operator: some_object_contains, value: {file: guide.yaml}}
+    - {path: "/findings", operator: some_object_contains, value: {file: skill/voice.md}}
+execution: {status: passed}

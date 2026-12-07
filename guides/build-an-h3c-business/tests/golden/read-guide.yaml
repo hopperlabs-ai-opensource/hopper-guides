@@ -1,0 +1,8 @@
+# A worked example: read the Build an H3C business guide through the connector.
+id: read-guide
+task_id: read-guide
+inputs: {id: build-an-h3c-business}
+expected:
+  fields: [id, title, steps, words, sources, review_scope]
+  values: {id: build-an-h3c-business}
+execution: {status: passed}

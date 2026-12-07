@@ -1,0 +1,40 @@
+# How the page shows this guide. The Guide Kit does not read this file.
+position: 2
+colour: teal
+gets: Your subject as sources, words and rules that link to each other, and a picture of it
+makes: {label: "A graph", note: "three lists that link"}
+from:
+  - A subject you know
+  - The pages and files it rests on
+to:
+  - {label: A sources list, note: where each claim comes from}
+  - {label: A word list, note: one meaning each}
+  - {label: A rules list, note: one fact each}
+  - {label: A picture, note: a mind map}
+  - {label: A list of gaps, note: what to fix next}
+steps:
+  - chapter: sources
+    does: List the pages and files your subject rests on, each with a short id, a title and its address.
+    show: {path: guides/graph-a-subject/sources.yaml, after: "\"id\": \"agent-skills-specification\"", lines: 5}
+  - chapter: words
+    does: Give each word a newcomer would have to look up one sentence, and keep it to one meaning.
+    show: {path: guides/graph-a-subject/words.yaml, after: "- id: rule", lines: 4}
+  - chapter: rules
+    does: Write each fact as one sentence that is true or false.
+  - chapter: link
+    does: Put on every rule and every word the id of the source it comes from.
+    show: {path: guides/graph-a-subject/words.yaml, after: "- id: mind-map", lines: 6}
+  - chapter: gaps
+    does: Send the three lists to the tool. It lists each rule with no source and each source nothing uses.
+  - chapter: picture
+    does: Open the mind map text the tool returns in any Mermaid viewer.
+  - chapter: use
+    does: Make your pages, your connector and your agents read the same lists.
+    show: {path: connector/src/tools/shared.ts, after: "export const defineWord", lines: 4}
+    run: "curl https://guides.hopperlabs.ai/words.md"
+keep:
+  - A sources list where every entry is used
+  - A word list with one meaning for each word
+  - A rules list where every rule names its source
+  - A mind map made from the lists, never by hand
+words: [graph, thing, link, source, term, rule, gap, mind-map, tool, connector, agent]

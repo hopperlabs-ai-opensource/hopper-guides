@@ -1,0 +1,21 @@
+# A worked example: the agent searched, the search gave a result, and the result holds what the test asks for.
+id: score-run
+task_id: score-run
+inputs:
+  expected:
+    tool: search
+    arguments: {query: lease}
+    assertions:
+      - {path: "/items", operator: nonempty}
+  calls:
+    - tool: mcp__notes__search
+      arguments: {query: lease, limit: 5}
+      result: {items: [{id: "note:12", title: Lease renewal}]}
+  seconds: 9
+expected:
+  fields: [passed, checks, calls, tool_errors, seconds, next]
+  values: {passed: true, calls: 1, tool_errors: 0, seconds: 9}
+  assertions:
+    - {path: "/checks", operator: some_object_contains, value: {check: correct_tool, passed: true}}
+    - {path: "/checks", operator: some_object_contains, value: {check: assertion_1, passed: true}}
+execution: {status: passed}

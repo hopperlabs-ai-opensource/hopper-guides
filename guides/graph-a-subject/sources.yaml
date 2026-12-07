@@ -1,0 +1,54 @@
+[
+  {
+    "id": "agent-skills-specification",
+    "title": "Agent Skills specification",
+    "publisher": "agentskills.io",
+    "url": "https://agentskills.io/specification.md",
+    "type": "specification",
+    "final_url": "https://agentskills.io/specification.md",
+    "retrieved_at": "2026-12-06T10:32:53.790Z",
+    "sha256": "bf4137a702014f82a022de532e597c5f92ea86fb53fe29ea27bee3bbc1d19738",
+    "content_type": "text/markdown",
+    "byte_length": 7685,
+    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
+  },
+  {
+    "id": "llms-txt",
+    "title": "The /llms.txt file",
+    "publisher": "llmstxt.org",
+    "url": "https://llmstxt.org/index.md",
+    "type": "proposal",
+    "final_url": "https://llmstxt.org/index.md",
+    "retrieved_at": "2026-12-06T10:32:53.768Z",
+    "sha256": "d89ead25c4192b3f3a2a09e858df0c3f121bf616cb130cb070100201b9c7aa56",
+    "content_type": "text/markdown",
+    "byte_length": 14097,
+    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
+  },
+  {
+    "id": "llms-txt-changes",
+    "title": "The /llms.txt file, changes",
+    "publisher": "llmstxt.org",
+    "url": "https://llmstxt.org/changes.md",
+    "type": "changelog",
+    "final_url": "https://llmstxt.org/changes.md",
+    "retrieved_at": "2026-12-06T10:32:53.774Z",
+    "sha256": "c88e9d266205b139bc7cf00bd6b58bffdd56bbc31714dcbcbdbca378a2232d87",
+    "content_type": "text/markdown",
+    "byte_length": 3439,
+    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
+  },
+  {
+    "id": "mermaid-mindmap",
+    "title": "Mindmap",
+    "publisher": "Mermaid",
+    "url": "https://mermaid.js.org/syntax/mindmap.html",
+    "type": "documentation",
+    "final_url": "https://mermaid.js.org/syntax/mindmap.html",
+    "retrieved_at": "2026-12-06T10:32:13.473Z",
+    "sha256": "879f9872217579cfc941a41909844644b6f7b4109af8bbad5849cfc5e82783cf",
+    "content_type": "text/html",
+    "byte_length": 138676,
+    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
+  }
+]

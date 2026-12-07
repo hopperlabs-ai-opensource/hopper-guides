@@ -1,0 +1,32 @@
+{
+  "position": 1,
+  "atlas": {
+    "activities": [{"id": "publish", "label": "Publish what you know"}, {"id": "agents", "label": "Make it work with agents"}],
+    "journeys": [{"id": "make-a-guide", "label": "Make a guide", "step": 1}],
+    "audience": ["Product team", "Developer", "Writer"],
+    "inputs": [{"id": "subject-notes", "label": "What you know about the subject"}, {"id": "sources", "label": "The sources you trust"}],
+    "outputs": [{"id": "guide-page", "label": "A page people read"}, {"id": "connector", "label": "A connector agents use"}, {"id": "skill", "label": "A skill agents load"}]
+  },
+  "subject": "Guides for people and agents",
+  "sourcesTitle": "Sources",
+  "sourcesIntro": "Each step cites the specifications and vendor documentation it follows. The figures below are from this guide's own agent runs.",
+  "example": {
+    "label": "Worked example · this guide, tested",
+    "title": "Which agent uses the guide best?",
+    "facts": [
+      ["Tests an agent should pass", "35"],
+      ["Runs, three per test and way", "630"],
+      ["Claude Code, every tool", "89 of 105"],
+      ["Codex, one guide's tools", "77 of 105"],
+      ["Either agent, only the address", "6 of 105 at most"]
+    ],
+    "note": "Claude Code ran Claude Sonnet 5.5; Codex ran GPT-6.2 Sol. Same tests, word for word, graded by the same code."
+  },
+  "about": {
+    "title": "About this guide",
+    "text": "HopperLabs wrote it while building these guides. Each step ends in something you keep: the page, the words it defines, the connector, the skill, and a scoreboard of which agent does the job right."
+  },
+  "app": {"kind": "native", "path": "/"},
+  "pages": {"entry": "/"},
+  "agents": {"endpointPath": "/api/mcp"}
+}

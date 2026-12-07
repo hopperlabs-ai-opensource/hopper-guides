@@ -1,0 +1,32 @@
+- id: run
+  term: Run
+  definition: One agent doing one test once, set up one way, from the request to the last thing it prints.
+  also: [way, transcript]
+- id: way
+  term: Way
+  definition: One setup for giving an agent your product, such as the connector added, only an address pasted into the request, or nothing.
+  also: [run, connector]
+- id: transcript
+  term: Transcript
+  definition: Everything one run printed, kept in a file, so you can read what the agent did and in what order.
+  also: [run, tool-call]
+- id: grader
+  term: Grader
+  definition: The part that holds one run against what its test says must be true and answers passed or not.
+  also: [test, run]
+  sources: [demystifying-evals]
+- id: scoreboard
+  term: Scoreboard
+  definition: A table with a row for each agent and a column for each way, where each cell says how many runs passed out of how many were run.
+  also: [run, way]
+- id: tool-call
+  term: Tool call
+  definition: One use of a tool by an agent, kept as the tool's name, the facts it was given and what came back.
+  aliases: [call]
+  also: [tool, transcript]
+- id: held-out-test
+  term: Held-out test
+  definition: A test you set aside and do not look at while you fix things, so a pass on it shows the fix works beyond the tests you were reading.
+  aliases: [held-out set]
+  also: [test]
+  sources: [writing-tools]

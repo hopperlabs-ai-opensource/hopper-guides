@@ -30,9 +30,9 @@ These are on the Hopper Guides connector. If it is not connected, read the guide
 - `get_guide` with `id: test-agents`: read the guide as it is now. Do this first.
 - `score_run`: Grade one recorded run against what its test says must be true, and name each thing that failed. Needs `expected`, `calls`. Gives back `passed`, `checks`, `calls`, `tool_errors`, `seconds`, `next`.
 
-- Connector for this guide only: https://app.makeaguide.guides.hopperlabs.ai/api/mcp/test-agents
+- Connector for this guide only: https://app.guides.hopperlabs.ai/api/mcp/test-agents
 - Connector for every guide: https://app.guides.hopperlabs.ai/api/mcp
-- The guide as plain text: https://app.makeaguide.guides.hopperlabs.ai/guides/test-agents.md
+- The guide as plain text: https://test-agents.guides.hopperlabs.ai/index.md
 
 ## Always
 

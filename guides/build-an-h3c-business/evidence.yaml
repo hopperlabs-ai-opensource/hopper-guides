@@ -1,0 +1,23 @@
+# Made by scripts/prove.ts --pin. What this guide is published on: its worked examples, run through the connector's own tools.
+{
+  "schema_version": "hopperlabs.guide-publication-evidence.v1",
+  "tasks": {
+    "read-guide": {
+      "surfaces": {}
+    },
+    "h3c-readiness-check": {
+      "surfaces": {}
+    }
+  },
+  "receipts": [
+    {
+      "owner": {
+        "repository": "hopperlabs-ai-public-site/hopperlabs-experience-guides",
+        "revision": "43a14176c5ad153cf7c2e455a22409ca4d5d3ce5",
+        "path": "hopperlabs-experience-guides-site/receipts/build-an-h3c-business/golden.json"
+      },
+      "store": "build-an-h3c-business/golden.json",
+      "sha256": "2e95ec2a12b90ad314452038dfd05b0bc3e849a482c78dc73f4ae5c70618578a"
+    }
+  ]
+}

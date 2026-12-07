@@ -1,0 +1,24 @@
+- id: no-database
+  question: Do I need a graph database?
+  answer: No. Three lists in text files are enough. They hold your sources, your words and your rules, and each entry has an id. A link is an id that one list names from another. Anything that reads the lists can follow the links.
+  chapter_id: link
+- id: word-or-rule
+  question: What is the difference between a word and a rule?
+  answer: A word says what something means. A rule says something that is true of it. "Description" is a word. "The description of a skill is at most 1024 characters" is a rule that uses that word.
+  chapter_id: rules
+- id: unofficial-source
+  question: Can a source be something other than an official standard?
+  answer: Yes, if the claim really comes from it. Say what kind of page it is. The page that describes llms.txt is a proposal by one author, not a standard from a standards body, and it is still the source for what an llms.txt file holds.
+  chapter_id: sources
+- id: two-sources
+  question: Can a rule have more than one source?
+  answer: Yes. Put the id of each source on the rule. If two sources disagree, do not blend them into one sentence. Decide which one you follow, and keep only that source on the rule.
+  chapter_id: link
+- id: see-the-picture
+  question: What do I need to see the mind map?
+  answer: Any Mermaid viewer. The tool returns the mind map as indented text, which is how Mermaid writes one. Paste the text into the viewer and it draws the picture.
+  chapter_id: picture
+- id: agents-use-it
+  question: How does an agent use my graph?
+  answer: It reads the same lists you do. Put the words and rules behind a connector tool or in a skill, and the agent answers with the sentence you wrote. On this site the define_word tool reads the list the Words page shows.
+  chapter_id: use

@@ -1,0 +1,24 @@
+- id: who-for
+  question: Do I need to be a programmer to make a guide?
+  answer: No. A guide folder is text files. You need to know the job well and be willing to write each step as a question and its answer. A task that works something out needs a tool, and someone has to write that tool.
+  chapter_id: job
+- id: how-many-steps
+  question: How many steps should a guide have?
+  answer: As many as the job has, usually five to nine. Past nine, one of the steps is a job of its own and deserves its own guide.
+  chapter_id: size
+- id: why-fingerprint
+  question: Why keep a fingerprint of every source?
+  answer: So you know when a source has changed. The fingerprint is worked out from the exact bytes you read. When the page changes the fingerprint stops matching, and the guide is read again.
+  chapter_id: sources
+- id: page-or-connector
+  question: Should an agent read the page or use the connector?
+  answer: Either. Paste the address and the agent reads the plain-text copy. Add the connector and it can also search every guide and run their tasks. Both come from the same folder, so they say the same thing.
+  chapter_id: prove
+- id: what-is-ready
+  question: When is a guide ready to publish?
+  answer: When the check lists nothing. Publishing shows it to people; the count from real agents is what says it works, and that count is shown whatever it is.
+  chapter_id: prove
+- id: change-later
+  question: What happens when I change a guide later?
+  answer: Change the folder and publish again. The page, the plain-text copy, the connector's answers and the skill are made together from the same files, so none is left behind.
+  chapter_id: prove

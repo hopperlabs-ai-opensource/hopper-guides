@@ -1,0 +1,24 @@
+- id: who-for
+  question: Do I need to write code to make a skill?
+  answer: No. A skill is a folder with one text file, SKILL.md. It holds a name, a description and your instructions in plain words. Scripts are optional, for the parts of a job you want run the same way every time.
+  chapter_id: job
+- id: skill-or-connector
+  question: What is the difference between a skill and a connector?
+  answer: A skill is instructions an agent loads when a job comes up. A connector is an address that offers tools an agent calls. A skill can name a connector's tools, so the agent knows which to call and when.
+  chapter_id: tools
+- id: one-folder-all
+  question: Does one skill work in Claude, Codex and Gemini?
+  answer: The SKILL.md is the same. The place differs. Codex and Gemini CLI both read .agents/skills/<name>/SKILL.md. Claude Code reads .claude/skills/<name>/SKILL.md. The Claude apps take the folder as a ZIP file.
+  chapter_id: place
+- id: not-loading
+  question: Why does my skill not load when I ask for the job?
+  answer: Look at the description first. It is all the agent reads before it decides. Say what the skill does and when to use it, with the words people use to ask. Then check that the folder is in a place that agent reads, and that its name matches the name in the file.
+  chapter_id: describe
+- id: how-long
+  question: How long can a skill be?
+  answer: The description is at most 1024 characters. Keep the body of SKILL.md under 500 lines, and the specification recommends under 5000 tokens. Longer detail goes in files that SKILL.md links to, one level down.
+  chapter_id: body
+- id: commands-run
+  question: Were the plugin commands on this page run?
+  answer: The Claude Code and Codex commands come from each program's own help text, read on 2026-12-06 with Claude Code 2.1.337 and codex-cli 0.174.0. Gemini CLI was not installed where this page was written, so what it says about extensions comes from Gemini CLI's documentation and was not run.
+  chapter_id: share

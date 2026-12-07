@@ -1,0 +1,34 @@
+- id: skill-folder
+  term: Skill folder
+  definition: The folder that holds one skill, with a SKILL.md file and any files it links to, named with the skill's name.
+  also: [skill, skill-file]
+  sources: [agent-skills-specification]
+- id: skill-file
+  term: Skill file
+  definition: The file named SKILL.md at the top of a skill folder, with front matter first and the instructions under it.
+  aliases: [SKILL.md]
+  also: [front-matter, skill-folder]
+  sources: [agent-skills-specification]
+- id: front-matter
+  term: Front matter
+  definition: The lines between two rows of three hyphens at the very top of a file, where a skill file keeps its name and description.
+  aliases: [frontmatter, YAML front matter]
+  also: [skill-file, skill-description]
+  sources: [agent-skills-specification]
+- id: skill-description
+  term: Description
+  definition: The line in a skill file's front matter that says what the skill does and when to use it, which an agent reads to decide whether to load the skill.
+  aliases: [skill description]
+  also: [front-matter, skill]
+  sources: [agent-skills-specification, claude-skill-best-practices]
+- id: plugin
+  term: Plugin
+  definition: A folder that carries skills, and sometimes connectors and commands, so that someone installs them together with one command.
+  aliases: [extension]
+  also: [marketplace, skill]
+  sources: [claude-code-plugin-manifest, gemini-cli-extensions]
+- id: marketplace
+  term: Marketplace
+  definition: A list of plugins kept in one file, which someone adds once and then installs any plugin on it by name.
+  also: [plugin]
+  sources: [claude-code-create-marketplace]

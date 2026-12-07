@@ -1,0 +1,37 @@
+# How the page shows this guide. The Guide Kit does not read this file.
+position: 7
+colour: teal
+gets: A governed H3C business running on HopperWorks, MarketGraph PMF, KPIs, and Integration Platform
+makes: {label: "An H3C stack", note: "one closed loop"}
+from:
+  - A product or local Hopper app you want to commercialize
+  - Clerk, Convex, Cloudflare, Vercel, and Stripe accounts
+to:
+  - {label: Unified auth & billing, note: Clerk + Stripe entitlements}
+  - {label: Credential-free state, note: Convex + 127.0.0.1 secrets}
+  - {label: Edge & web sites, note: Cloudflare + Vercel with strict CSP}
+  - {label: Closed flywheel, note: MarketGraph PMF -> HopperWorks -> KPIs}
+steps:
+  - chapter: stack
+    does: Pick your H3C ladder tier from Free ($0) through Premium ($200 ProSource Entry) and Ultra ($500).
+    show: {path: guides/build-an-h3c-business/guide.yaml, after: "id: build-an-h3c-business", lines: 5}
+  - chapter: identity
+    does: Wire Clerk passkeys, Organizations, and Clerk Billing alongside Stripe one-time purchases, checking features not plan names.
+  - chapter: state
+    does: Deploy Convex reactive state and keep raw provider OAuth tokens strictly on 127.0.0.1 or your VPC.
+  - chapter: edge
+    does: Package static Cloudflare Assets and Vercel web hubs with strict headers and SHA-256 site markers.
+  - chapter: integration
+    does: Connect local apps and cloud workflows through Integration Platform with read-first observation and human approval gates.
+  - chapter: flywheel
+    does: Route MarketGraph PMF signals into HopperWorks so human-approved briefs guide H3C and HopperBot execution.
+  - chapter: kpis
+    does: Verify every deployment, measure KPI outcomes, and check readiness with the H3C readiness tool.
+    show: {path: connector/src/tools/h3c-readiness.ts, after: "export const h3cReadinessCheckTool = tool({", lines: 8}
+    run: "bun run check && bun run brand"
+keep:
+  - One H3C stack across Hopper, Clerk, Convex, Cloudflare, Vercel, and Stripe
+  - Strict local custody for raw secrets on 127.0.0.1
+  - Human-approved commercial mutations inside HopperWorks
+  - Audited KPI telemetry feeding the next product cycle
+words: [h3c, hopperworks, marketgraph, integration-platform, flywheel, kpi, prosource, custody-boundary]

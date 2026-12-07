@@ -1,0 +1,46 @@
+# How the page shows this guide. The Guide Kit does not read this file.
+position: 4
+colour: blue
+gets: One address that Claude, ChatGPT, Codex and Gemini can all add, with tools that do your product's jobs
+makes: {label: "A connector", note: "one address"}
+from:
+  - A product with something worth asking for
+  - Somewhere to host one HTTPS endpoint
+to:
+  - {label: A server, note: it offers your tools}
+  - {label: An address, note: the same one for every client}
+  - {label: A line for each client, note: paste it and the connector is added}
+  - {label: A listing, note: where agents look}
+steps:
+  - chapter: jobs
+    does: Write down the few things people ask your product for. Each one becomes a tool.
+    more: [design-tools]
+  - chapter: server
+    does: One file makes a server that answers the Model Context Protocol at one address.
+    show: {path: connector/src/hub.ts, after: "The HTTP face of one connector", lines: 7}
+  - chapter: tool
+    does: Give each job a name, a description, its inputs and a function that does the work.
+    show: {path: connector/src/tools/shared.ts, after: "export const listGuides = tool({", lines: 10}
+    more: [design-tools]
+  - chapter: errors
+    does: When a call goes wrong, return words the agent can act on and mark the result as an error.
+    show: {path: connector/src/tools/shared.ts, after: "const unknownGuide", lines: 1}
+  - chapter: host
+    does: Run the server where anyone can reach it, at an address that starts with https.
+    show: {path: connector/server.ts, after: "const { host } = new URL(request.url)", lines: 3}
+  - chapter: try
+    does: Send one request that asks for the list of tools, and read what comes back.
+    run: "curl -s -X POST https://example.com/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}'"
+  - chapter: clients
+    does: Give the same address to each client, in the way that client wants it.
+    show: {path: src/agent-doors.ts, after: "id: 'claude-code'", lines: 3}
+    more: [test-agents]
+  - chapter: find
+    does: Write the address where people and agents look, on your own site, in your list for agents and in the registry.
+    show: {path: src/agent-copies.ts, after: "'## Connectors',", lines: 6}
+keep:
+  - One server that offers your product's jobs as tools
+  - One public address that every client adds
+  - The line each client needs, ready to paste
+  - A listing where people and agents find it
+words: [connector, tool, agent, mcp, server, client, address, streamable-http, sign-in, registry, header]

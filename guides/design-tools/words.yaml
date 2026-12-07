@@ -1,0 +1,39 @@
+- id: tool-description
+  term: Tool description
+  definition: The few sentences attached to a tool that tell an agent what it does and when to use it, which the agent reads to choose between tools.
+  also: [tool]
+  sources: [claude-define-tools]
+- id: input
+  term: Input
+  definition: One fact a tool needs from the agent to do its work, with a name, a type and a sentence that says what to put in it.
+  aliases: [parameter, argument]
+  also: [tool, schema]
+- id: output
+  term: Output
+  definition: What a tool gives back after a call, as named fields the agent can read and pass to the next call.
+  aliases: [result]
+  also: [tool, schema]
+- id: hint
+  term: Hint
+  definition: A true-or-false field on a tool that says what a call can change, such as whether it only reads, which an agent's app may use but cannot rely on.
+  aliases: [annotation, tool annotation]
+  also: [tool]
+  sources: [mcp-schema]
+- id: finding
+  term: Finding
+  definition: One thing a check found wrong, with where it is, the rule it breaks and what to change.
+  also: [check]
+- id: identifier
+  term: Identifier
+  definition: A short code that names exactly one thing, such as one note, which a later call uses to point at that thing.
+  aliases: [id, ID]
+  also: [output]
+- id: schema
+  term: Schema
+  definition: A description of the shape of some data that lists each field, its type and whether it is required, written in a format called JSON Schema.
+  aliases: [JSON Schema]
+  also: [input, output]
+  sources: [mcp-tools]
+- id: token
+  term: Token
+  definition: The unit an AI model counts text in, so a longer text is more tokens.

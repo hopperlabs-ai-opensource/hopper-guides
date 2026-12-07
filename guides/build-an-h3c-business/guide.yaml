@@ -1,0 +1,26 @@
+schema_version: hopperlabs.guide-kit.v1
+id: build-an-h3c-business
+title: Build an H3C business
+description: Set up and operate an H3C business using HopperWorks, MarketGraph PMF, KPIs, and Integration Platform across Clerk, Convex, Cloudflare, Vercel, and Stripe.
+audiences:
+  - Founders, product builders, and operators replacing DIY SaaS glue with a governed H3C company
+status: published
+reviewer: null
+last_reviewed: "2026-12-06"
+review_scope: Written from the primary pages listed as sources, read on 2026-12-06, and from this repository's files and HopperLabs H3C tier policy. No outside reviewer.
+not_attested_reason:
+  reviewer: No named reviewer outside the team that wrote it.
+owner:
+  repository: hopperlabs-ai-public-site/hopperlabs-experience-guides
+  team: Hopper Guides
+cadence:
+  days: 30
+  policy: Reviewed every 30 days, and whenever a file, tier policy, or readiness check it shows changes.
+chapters:
+  - {id: stack, title: Choose your H3C tier, path: chapters/stack.md}
+  - {id: identity, title: Wire Clerk identity and billing, path: chapters/identity.md}
+  - {id: state, title: Deploy Convex control state, path: chapters/state.md}
+  - {id: edge, title: Host on Cloudflare and Vercel, path: chapters/edge.md}
+  - {id: integration, title: Connect Integration Platform, path: chapters/integration.md}
+  - {id: flywheel, title: Run HopperWorks and MarketGraph PMF, path: chapters/flywheel.md}
+  - {id: kpis, title: Track KPIs and govern changes, path: chapters/kpis.md}

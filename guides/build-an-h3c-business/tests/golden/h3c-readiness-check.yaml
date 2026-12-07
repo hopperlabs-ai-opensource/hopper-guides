@@ -1,0 +1,22 @@
+# A worked example: verify readiness for the $200/mo Premium (Business Builder — ProSource Entry) tier.
+id: h3c-readiness-check
+task_id: h3c-readiness-check
+inputs:
+  tier: premium
+  clerk_configured: true
+  convex_configured: true
+  cloudflare_configured: true
+  stripe_configured: true
+  integration_platform_ready: true
+  marketgraph_pmf_enabled: true
+  kpi_telemetry_enabled: true
+expected:
+  fields: [ready, tier, tier_summary, weekly_credits, workforce_mode, flywheel_loop, findings, next]
+  values:
+    ready: true
+    weekly_credits: "15,000 credits/wk"
+    workforce_mode: "H3C Business Builder Helper Bot"
+    findings: []
+  assertions:
+    - {path: "/flywheel_loop", operator: nonempty}
+execution: {status: passed}

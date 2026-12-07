@@ -1,0 +1,28 @@
+schema_version: hopperlabs.guide-kit.v1
+id: design-tools
+title: Design tools an agent uses well
+description: End up with a short list of tools, each with a name, a description, inputs and outputs, that an agent picks correctly and fills in correctly.
+audiences:
+  - Someone about to give an agent tools, through a connector or any other way of calling tools
+status: published
+reviewer: null
+last_reviewed: "2026-12-06"
+review_scope: Written from the primary pages listed as sources, read 2026-12-06, and from this site's own files. No outside reviewer.
+not_attested_reason:
+  reviewer: No named reviewer outside the team that wrote it.
+owner:
+  repository: hopperlabs-ai-public-site/hopperlabs-experience-guides
+  team: Hopper Guides
+cadence:
+  days: 30
+  policy: Reviewed every 30 days, and whenever a file or command it shows changes.
+chapters:
+  - {id: jobs, title: Start from what people ask, path: chapters/jobs.md}
+  - {id: few, title: Keep the list short, path: chapters/few.md}
+  - {id: names, title: Name each tool plainly, path: chapters/names.md}
+  - {id: describe, title: Describe it for a newcomer, path: chapters/describe.md}
+  - {id: inputs, title: Make wrong input hard, path: chapters/inputs.md}
+  - {id: outputs, title: Return what comes next, path: chapters/outputs.md}
+  - {id: errors, title: Make errors say what to do, path: chapters/errors.md}
+  - {id: hints, title: Say what each tool changes, path: chapters/hints.md}
+  - {id: check, title: Check the list, path: chapters/check.md}

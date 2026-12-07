@@ -1,0 +1,65 @@
+- id: read-guide
+  description: Read Turn a subject into a graph, its steps, words and sources
+  inputs:
+    schema:
+      type: object
+      properties:
+        id: {const: graph-a-subject}
+      required: [id]
+      additionalProperties: false
+  output_fields: [id, title, steps, words, sources, review_scope]
+  target:
+    kind: read
+    tool: get_guide
+    arguments: {id: graph-a-subject}
+- id: build-graph
+  description: Build a graph from a subject's sources, words and rules, list its gaps and return a mind map
+  inputs:
+    schema:
+      type: object
+      properties:
+        subject:
+          type: string
+          description: The name of the subject, such as Agent Skills or Notes app. It becomes the middle of the mind map.
+        sources:
+          type: array
+          description: The pages and files the subject rests on.
+          items:
+            type: object
+            properties:
+              id: {type: string, description: "A short id that words and rules use to name this source, such as spec."}
+              title: {type: string, description: The title of the page or file.}
+              url: {type: string, description: The address of the page, when it has one.}
+            required: [id, title]
+            additionalProperties: false
+        words:
+          type: array
+          description: The words the subject uses, each with one meaning.
+          items:
+            type: object
+            properties:
+              id: {type: string, description: "A short id that rules and other words use to name this word, such as description."}
+              term: {type: string, description: The word or phrase as people write it.}
+              definition: {type: string, description: One sentence that says what the word means in this subject.}
+              sources: {type: array, items: {type: string}, description: The ids of the sources the meaning comes from.}
+              also: {type: array, items: {type: string}, description: The ids of other words that help explain this one.}
+            required: [id, term, definition]
+            additionalProperties: false
+        rules:
+          type: array
+          description: The rules. Each is one sentence about the subject that is true or false.
+          items:
+            type: object
+            properties:
+              id: {type: string, description: "A short id for the rule, such as description-length."}
+              says: {type: string, description: The rule itself, as one sentence.}
+              sources: {type: array, items: {type: string}, description: The ids of the sources the rule comes from.}
+              words: {type: array, items: {type: string}, description: The ids of the words the rule uses.}
+            required: [id, says]
+            additionalProperties: false
+      required: [subject, sources, words, rules]
+      additionalProperties: false
+  output_fields: [ready, counts, nodes, links, gaps, mind_map, next]
+  target:
+    kind: generic
+    tool: build_subject_graph

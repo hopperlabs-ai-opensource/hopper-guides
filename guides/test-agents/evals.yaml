@@ -1,0 +1,51 @@
+- id: find-guide
+  kind: agent-task
+  prompt: "I built a connector for my product. How do I find out which agent uses it best? Is there a guide for that? Give me its id."
+  expected:
+    tool: search
+    assertions:
+      - {path: "/items", operator: some_object_contains, value: {guide_id: test-agents}}
+- id: read-steps
+  kind: agent-task
+  prompt: "Open the guide on testing which agent does best and list its steps in order."
+  expected:
+    tool: get_guide
+    arguments: {id: test-agents}
+    assertions:
+      - {path: "/id", operator: equals, value: test-agents}
+      - {path: "/steps", operator: nonempty}
+- id: right-first-time
+  kind: agent-task
+  prompt: "Did this run pass? The test expects the tool search, given query set to lease, and says the items list in the result must not be empty. The agent made one call, mcp__notes__search with query lease. It got back items holding one note with id n1. There were no errors. The run took 4 seconds."
+  expected:
+    tool: score_run
+    assertions:
+      - {path: "/passed", operator: equals, value: true}
+      - {path: "/calls", operator: equals, value: 1}
+      - {path: "/tool_errors", operator: equals, value: 0}
+- id: long-way-round
+  kind: agent-task
+  prompt: "Grade this run for me. The test expects the tool search and says the items list in the result must not be empty. The agent made two calls. First mcp_notes_list_tags with nothing given, which failed with the error 'tags are not ready'. Then mcp_notes_search with query lease, which gave back items holding one note with id n1."
+  expected:
+    tool: score_run
+    assertions:
+      - {path: "/passed", operator: equals, value: true}
+      - {path: "/calls", operator: equals, value: 2}
+      - {path: "/tool_errors", operator: equals, value: 1}
+- id: wrong-tool
+  kind: agent-task
+  prompt: "I expected my agent to use the tool search for this request. It made one call, mcp__notes__list_tags with nothing given, and got back tags holding lease and rent. Did the run pass?"
+  expected:
+    tool: score_run
+    assertions:
+      - {path: "/passed", operator: equals, value: false}
+      - {path: "/checks", operator: some_object_contains, value: {check: correct_tool, passed: false}}
+- id: wrong-answer
+  kind: agent-task
+  prompt: "Grade this run. The test expects the tool search and says the items list in the result must not be empty. The agent called mcp__notes__search with query lease and got back an empty items list. Did it pass, and if not, why?"
+  expected:
+    tool: score_run
+    assertions:
+      - {path: "/passed", operator: equals, value: false}
+      - {path: "/checks", operator: some_object_contains, value: {check: correct_tool, passed: true}}
+      - {path: "/checks", operator: some_object_contains, value: {check: assertion_1, passed: false}}

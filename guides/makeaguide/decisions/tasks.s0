@@ -1,0 +1,10 @@
+// Does a task need a new tool? Serves the playbook step "tasks".
+system TaskTool version "1.0.0";
+enum Tool { "read-guide", "existing-tool", "new-tool", "no-task" };
+input only_reads: Bool;           // the task is reading the guide itself
+input existing_tool_fits: Bool;   // a tool the connector has does it with the facts the task holds
+input result_checkable: Bool;     // what comes back is a fact that is so or not
+let chosen: Tool = if(only_reads, variant("Tool", "read-guide"), if(existing_tool_fits, variant("Tool", "existing-tool"), if(result_checkable, variant("Tool", "new-tool"), variant("Tool", "no-task"))));
+let build_one: Bool = eq(chosen, variant("Tool", "new-tool"));
+output tool = chosen;
+output new_tool = build_one;

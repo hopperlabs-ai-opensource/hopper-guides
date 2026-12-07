@@ -1,0 +1,8 @@
+# A worked example: read this guide through the connector.
+id: read-guide
+task_id: read-guide
+inputs: {id: add-a-connector}
+expected:
+  fields: [id, title, steps, words, sources, review_scope]
+  values: {id: add-a-connector}
+execution: {status: passed}

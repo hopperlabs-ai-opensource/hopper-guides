@@ -1,0 +1,24 @@
+schema_version: hopperlabs.guide-kit.v2
+id: take-a-fingerprint
+title: Take a page's fingerprint
+description: Read a page you cite once, and keep its address, the moment you read it and the SHA-256 of the bytes that came back.
+size: note
+job: Take the fingerprint of a page you cite.
+outcome: The page's address, the moment it was read and the SHA-256 of its bytes, kept together in sources.yaml.
+visibility: public
+licence: CC-BY-4.0
+edition: {number: 1, date: "2026-12-07", changes: "First edition."}
+audiences:
+  - Someone writing a guide who cites a page
+status: draft
+reviewer: null
+not_attested_reason:
+  reviewer: A worked example inside Make a guide; nobody outside the team reviewed it.
+owner:
+  repository: hopperlabs-ai-public-site/hopperlabs-experience-guides
+  team: Hopper Guides
+cadence:
+  days: 30
+  policy: Reviewed with Make a guide.
+chapters:
+  - {id: fingerprint, title: Take the fingerprint, path: chapters/fingerprint.md}

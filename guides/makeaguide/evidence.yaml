@@ -1,0 +1,23 @@
+# Made by scripts/prove.ts --pin. What this guide is published on: its worked examples, run through the connector's own tools.
+{
+  "schema_version": "hopperlabs.guide-publication-evidence.v1",
+  "tasks": {
+    "read-guide": {
+      "surfaces": {}
+    },
+    "check-folder": {
+      "surfaces": {}
+    }
+  },
+  "receipts": [
+    {
+      "owner": {
+        "repository": "hopperlabs-ai-public-site/hopperlabs-experience-guides",
+        "revision": "00212b5a2a15612582e81b686d41678097658695",
+        "path": "hopperlabs-experience-guides-site/receipts/makeaguide/golden.json"
+      },
+      "store": "makeaguide/golden.json",
+      "sha256": "483724dbbd821a8afba14cdbeb28b40233f3e9795dcece2b7a7aca6a318cc28a"
+    }
+  ]
+}

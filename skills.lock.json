@@ -1,19 +1,20 @@
 {
   "schemaVersion": "hopperlabs.guide-plugin-lock.v1",
-  "site": "https://app.makeaguide.guides.hopperlabs.ai",
+  "site": "https://makeaguide.guides.hopperlabs.ai",
   "version": "0.1.0",
   "files": {
     ".agents/plugins/marketplace.json": "5ac1871de49aa3e777c3a22cbc2d957bddeb4e62aba6297724427c468a7c809e",
     ".claude-plugin/marketplace.json": "5ac1871de49aa3e777c3a22cbc2d957bddeb4e62aba6297724427c468a7c809e",
-    "LICENSE": "8529a99a958941678c851316c5f32e7d5fe33bf2747358d801247e4b9fcf1f1e",
-    "plugins/hopper-guides/.claude-plugin/plugin.json": "fbf081721f13babdf2520151c342ab827d50639b2c8cd6e36d2f507a21cb6d96",
+    "LICENSE": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+    "plugins/hopper-guides/.claude-plugin/plugin.json": "5233ff9800005a78ed8bc4aae47af84781e2f6e173ea01243ff187cae6b5c422",
     "plugins/hopper-guides/.mcp.json": "7f6f42f95e8c915dc34d12be3e5d9afd6a15e48c2cd3ca556f63c5122fd99055",
-    "plugins/hopper-guides/skills/hopper-add-a-connector/SKILL.md": "076cc9665d3225deb1395aadb76a8bd7ec3975b477e5f040bb8d160ea53d58c7",
-    "plugins/hopper-guides/skills/hopper-design-tools/SKILL.md": "f936809003c64a4d0ad19898364f43b254b8c12e386b35935184b5e3c6760084",
-    "plugins/hopper-guides/skills/hopper-graph-a-subject/SKILL.md": "00c621027e1138fe9d3f17f94e6502740d495c3ae46abab0abbf72c5f9136370",
-    "plugins/hopper-guides/skills/hopper-makeaguide/SKILL.md": "5b1dbd7eb38ce927f9e1b83172dedf66c7e073bcc116795c62f5faafb742938c",
-    "plugins/hopper-guides/skills/hopper-test-agents/SKILL.md": "60e81107912a9b88275785dc6bb24a2c5a72fc283465503ce2ea90f555700cc2",
-    "plugins/hopper-guides/skills/hopper-write-a-skill/SKILL.md": "3e47127a3acd4c6758f9afc6963ece7bdcfc623edcca46dff88631ea875ee006",
-    "README.md": "b02881a6e5e01843827ac078668d69edcfa6610c1d4b9fc69de2db1408f74666"
+    "plugins/hopper-guides/skills/hopper-add-a-connector/SKILL.md": "efb18cbf632bc80f4194ec6278c5c8e53473813e506ef506461f291dd4b4564d",
+    "plugins/hopper-guides/skills/hopper-build-an-h3c-business/SKILL.md": "999b5809022b8dbc8155ad0d6c56cc7ce0379d18759e7ecb6c7f63c18e12ab24",
+    "plugins/hopper-guides/skills/hopper-design-tools/SKILL.md": "e5d247fc9c154213aaf72f2adb0499134a6e3c8bcbb8e3d96f32207e8a2603c6",
+    "plugins/hopper-guides/skills/hopper-graph-a-subject/SKILL.md": "31a593d74f6c3ef32ec1cb74e6b7094690dfb0fb3b6e4c49d370ee08fafeabb4",
+    "plugins/hopper-guides/skills/hopper-makeaguide/SKILL.md": "7ab553bf93692e7dff46d8b1230acec5e74634f3b0caf1952dd6b8dc85d18cfb",
+    "plugins/hopper-guides/skills/hopper-test-agents/SKILL.md": "515f9881fd05d2b22bc3e438c869cc443bebf9aae2d087d35769f6dd51d3f5cb",
+    "plugins/hopper-guides/skills/hopper-write-a-skill/SKILL.md": "a44de954c097a9523b26ba416ae2e297ca1b06663582aedc3bb02d222056c611",
+    "README.md": "942b915f268f145669f3e621523fecccd97f0e2b69c06fed1e1f037e75fd547e"
   }
 }

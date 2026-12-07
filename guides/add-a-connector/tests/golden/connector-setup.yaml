@@ -1,0 +1,11 @@
+# A worked example: a connector named notes at a public https address. Every client gets its own line.
+id: connector-setup
+task_id: connector-setup
+inputs: {name: notes, url: "https://example.com/mcp"}
+expected:
+  fields: [ready, findings, clients, try, next]
+  values: {ready: true, findings: []}
+  assertions:
+    - {path: "/clients", operator: some_object_contains, value: {id: claude-code, text: "claude mcp add --transport http notes https://example.com/mcp"}}
+    - {path: "/clients", operator: some_object_contains, value: {id: codex, text: "codex mcp add notes --url https://example.com/mcp"}}
+execution: {status: passed}

@@ -1,0 +1,51 @@
+- id: read-guide
+  description: Read Build an H3C business, its steps, words and sources
+  inputs:
+    schema:
+      type: object
+      properties:
+        id: {const: build-an-h3c-business}
+      required: [id]
+      additionalProperties: false
+  output_fields: [id, title, steps, words, sources, review_scope]
+  target:
+    kind: read
+    tool: get_guide
+    arguments: {id: build-an-h3c-business}
+- id: h3c-readiness-check
+  description: Check an H3C business configuration against the 5-tier ladder and flywheel requirements
+  inputs:
+    schema:
+      type: object
+      properties:
+        tier:
+          type: string
+          enum: [free, pro, premium, ultra, enterprise]
+          description: Target H3C tier (free, pro, premium, ultra, or enterprise).
+        clerk_configured:
+          type: boolean
+          description: True when Clerk auth, Organizations, and Billing are configured.
+        convex_configured:
+          type: boolean
+          description: True when Convex reactive state is deployed.
+        cloudflare_configured:
+          type: boolean
+          description: True when Cloudflare edge delivery and headers are configured.
+        stripe_configured:
+          type: boolean
+          description: True when Stripe commerce settlement is wired.
+        integration_platform_ready:
+          type: boolean
+          description: True when Integration Platform is wired.
+        marketgraph_pmf_enabled:
+          type: boolean
+          description: True when MarketGraph PMF telemetry feeds HopperWorks.
+        kpi_telemetry_enabled:
+          type: boolean
+          description: True when audited KPI telemetry closes the loop.
+      required: [tier]
+      additionalProperties: false
+  output_fields: [ready, tier, tier_summary, weekly_credits, workforce_mode, flywheel_loop, findings, next]
+  target:
+    kind: generic
+    tool: h3c_readiness_check

@@ -1,0 +1,49 @@
+- id: find-guide
+  kind: agent-task
+  prompt: "My agent keeps picking the wrong tool from the list I gave it. Is there a guide about designing tools for an agent? Give me its id."
+  expected:
+    tool: search
+    assertions:
+      - {path: "/items", operator: some_object_contains, value: {guide_id: design-tools}}
+- id: read-steps
+  kind: agent-task
+  prompt: "Open the guide on designing tools an agent uses well and list its steps in order."
+  expected:
+    tool: get_guide
+    arguments: {id: design-tools}
+    assertions:
+      - {path: "/id", operator: equals, value: design-tools}
+      - {path: "/steps", operator: nonempty}
+- id: ready-tool
+  kind: agent-task
+  prompt: "I am about to give an agent this one tool. Is it ready? Name: search_notes. Title: Search notes. Description: 'Find notes whose text matches a question in plain words. Use it when someone asks what a note says or where something was written down. Returns the five best matches with the id and title of each.' Input schema: type object with one property, query, a string described as 'What to look for, in plain words.' Annotations: readOnlyHint true."
+  expected:
+    tool: check_tools
+    assertions:
+      - {path: "/ready", operator: equals, value: true}
+      - {path: "/tools_checked", operator: equals, value: 1}
+- id: thin-tool
+  kind: agent-task
+  prompt: "Check this tool before I ship it. Name: get_user. Title: Get user. Description: 'Gets a user.' Input schema: type object with one property, id, a string with no description. It has no annotations."
+  expected:
+    tool: check_tools
+    assertions:
+      - {path: "/ready", operator: equals, value: false}
+      - {path: "/findings", operator: some_object_contains, value: {tool: get_user, rule: description_short}}
+      - {path: "/findings", operator: some_object_contains, value: {tool: get_user, rule: hint_missing}}
+- id: catch-all-tool
+  kind: agent-task
+  prompt: "Would an agent use this tool well? Name: api_request. Title: API request. Description: 'Send any request to the notes service. Use it for anything the other tools do not cover. Returns whatever the service sends back, as text.' Input schema: type object with two properties, method, a string described as 'The HTTP method, GET or POST.', and path, a string described as 'The path to call, such as /notes.' Annotations: readOnlyHint false and destructiveHint true."
+  expected:
+    tool: check_tools
+    assertions:
+      - {path: "/ready", operator: equals, value: false}
+      - {path: "/findings", operator: some_object_contains, value: {tool: api_request, rule: catch_all}}
+- id: name-with-space
+  kind: agent-task
+  prompt: "Is this tool all right to publish? Name: 'add note' (with a space). Title: Add a note. Description: 'Add one note to the notebook of the person signed in. Use it when someone asks to write something down or save it for later. Returns the id and title of the new note.' Input schema: type object with one property, text, a string described as 'The words of the note.' Annotations: readOnlyHint false and destructiveHint false."
+  expected:
+    tool: check_tools
+    assertions:
+      - {path: "/ready", operator: equals, value: false}
+      - {path: "/findings", operator: some_object_contains, value: {tool: add note, rule: name_form}}

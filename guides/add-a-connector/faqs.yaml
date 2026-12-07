@@ -1,0 +1,24 @@
+- id: one-server
+  question: Do I need a different server for each agent?
+  answer: No. One server at one address. Claude, ChatGPT, Codex and Gemini CLI all add the same address. Only the way you give it to each client differs.
+  chapter_id: clients
+- id: need-sign-in
+  question: Does my connector need sign-in?
+  answer: "Not if it is public and only reads. Claude's apps offer \"No sign-in\" as a choice, and Codex connects to a server without it. Add sign-in before a tool changes something or shows something private."
+  chapter_id: host
+- id: own-computer
+  question: Can I use an address on my own computer?
+  answer: For the curl check, yes. For Claude's apps, no. They connect from Anthropic's servers, not from your computer, so the address must be public.
+  chapter_id: host
+- id: older-clients
+  question: Will older clients still work with my server?
+  answer: "Yes, if you use the official TypeScript package as it comes. Revision 2026-07-28 of the protocol dropped the opening handshake and sessions, but the package still answers clients that send them. Setting `legacy` to `'reject'` turns that off."
+  chapter_id: server
+- id: mcp-json-type
+  question: Why does Claude Code refuse my .mcp.json entry?
+  answer: "Most often the entry has `url` and no `type`. Add a `type` line with the value `http`. Claude Code reads an entry with no `type` as a program to start on your computer, so an address alone is an error."
+  chapter_id: clients
+- id: what-was-run
+  question: Were these commands run for this guide?
+  answer: Not all. The Claude Code and Codex commands were read from each tool's own help text. Gemini CLI was not installed, so its command comes from its documentation and was not run. The steps for the Claude apps, ChatGPT and VS Code also come from their documentation.
+  chapter_id: clients

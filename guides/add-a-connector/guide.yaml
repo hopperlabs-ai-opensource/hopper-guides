@@ -1,0 +1,27 @@
+schema_version: hopperlabs.guide-kit.v1
+id: add-a-connector
+title: Give your product a connector
+description: Put your product at one public address that Claude, ChatGPT, Codex and Gemini can all add, with tools that do your product's jobs.
+audiences:
+  - Someone with a product, such as a site, an API or a body of content, who wants agents to use it
+status: published
+reviewer: null
+last_reviewed: "2026-12-06"
+review_scope: Written from the primary pages listed as sources, read on 2026-12-06, and from this site's own files. No outside reviewer.
+not_attested_reason:
+  reviewer: No named reviewer outside the team that wrote it.
+owner:
+  repository: hopperlabs-ai-public-site/hopperlabs-experience-guides
+  team: Hopper Guides
+cadence:
+  days: 30
+  policy: Reviewed every 30 days, and whenever a file or command it shows changes.
+chapters:
+  - {id: jobs, title: Pick the jobs, path: chapters/jobs.md}
+  - {id: server, title: Write the server, path: chapters/server.md}
+  - {id: tool, title: Add a tool, path: chapters/tool.md}
+  - {id: errors, title: Return fixable errors, path: chapters/errors.md}
+  - {id: host, title: Put it at an address, path: chapters/host.md}
+  - {id: try, title: Ask it for its tools, path: chapters/try.md}
+  - {id: clients, title: Add it to each client, path: chapters/clients.md}
+  - {id: find, title: Help agents find it, path: chapters/find.md}

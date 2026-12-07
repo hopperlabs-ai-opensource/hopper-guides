@@ -1,0 +1,34 @@
+- id: graph
+  term: Graph
+  definition: A subject written as things and the links between them, so anyone can follow a claim to where it comes from.
+  aliases: [knowledge graph, subject graph]
+  also: [thing, link]
+- id: thing
+  term: Thing
+  definition: One entry in a graph, which here is the subject, a source, a term or a rule.
+  aliases: [node]
+  also: [graph, link]
+- id: link
+  term: Link
+  definition: A named connection from one thing in a graph to another, such as a rule that comes from a source.
+  aliases: [edge]
+  also: [thing, graph]
+- id: term
+  term: Term
+  definition: A word or phrase that has one meaning in a subject, kept with one sentence that says what it means.
+  aliases: [defined term, defined word]
+  also: [rule]
+- id: rule
+  term: Rule
+  definition: One sentence about a subject that is true or false and names the source it comes from.
+  also: [source, term]
+- id: gap
+  term: Gap
+  definition: A place where a graph does not hold together, such as a rule that names no source or a source nothing comes from.
+  also: [graph, check]
+- id: mind-map
+  term: Mind map
+  definition: A picture of a subject as a tree, with the subject in the middle and its sources, terms and rules on branches around it.
+  aliases: [mindmap]
+  also: [graph]
+  sources: [mermaid-mindmap]

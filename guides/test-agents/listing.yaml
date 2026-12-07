@@ -1,0 +1,43 @@
+{
+  "position": 6,
+  "atlas": {
+    "activities": [
+      {
+        "id": "agents",
+        "label": "Make it work with agents"
+      }
+    ],
+    "journeys": [
+      {
+        "id": "make-a-guide",
+        "label": "Make a guide",
+        "step": 6
+      }
+    ],
+    "audience": [
+      "Developer",
+      "Product team"
+    ],
+    "inputs": [
+      {
+        "id": "connector",
+        "label": "A connector agents use"
+      },
+      {
+        "id": "tasks",
+        "label": "Real tasks with what must be true"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "scoreboard",
+        "label": "A scoreboard of which agent does it right"
+      }
+    ]
+  },
+  "subject": "Part 5 of Make a guide",
+  "app": {
+    "kind": "reader",
+    "projectKey": "test-agents-app"
+  }
+}

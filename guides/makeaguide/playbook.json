@@ -1,0 +1,170 @@
+{
+ "schemaVersion": "hopper.graphs-playbook.playbook.v1",
+ "playbook": "makeaguide",
+ "version": "1.0.0",
+ "supersedes": null,
+ "title": "Make a guide",
+ "summary": "Turn something a person knows how to do into one guide folder: chapters people read, this playbook agents follow, dated claims with their sources, rails, decisions, traps and tests, proven with real agents in clean sheets with and without the guide.",
+ "kind": "playbook-kind:provisioning",
+ "publishedAt": "2026-12-07T12:00:00Z",
+ "authoredBy": "agent (Claude Opus 5.5), from the Guide spec v2 contract of 2026-12-07 and the guide kit's and this site's own commands",
+ "parameters": [
+  {
+   "name": "guide",
+   "kind": "parameter-kind:identifier",
+   "required": true,
+   "description": "The guide's id: its folder's name under hopperlabs-experience-guides-site/guides/.",
+   "example": "makeaguide"
+  },
+  {
+   "name": "folder",
+   "kind": "parameter-kind:text",
+   "required": true,
+   "description": "The guide folder's absolute path, for commands run from a System 0 checkout.",
+   "example": "/path/to/hopperlabs-experience-guides/hopperlabs-experience-guides-site/guides/makeaguide"
+  },
+  {
+   "name": "records",
+   "kind": "parameter-kind:text",
+   "required": true,
+   "description": "A folder outside the repository where agent runs keep their records and transcripts.",
+   "example": "/path/to/scratch/guide-runs"
+  }
+ ],
+ "preconditions": [
+  {
+   "precondition": "guides-checkout",
+   "description": "A checkout of hopperlabs-ai-public-site/hopperlabs-experience-guides at its root, with its packages installed (bun install --frozen-lockfile). The bun run guide commands run there.",
+   "kind": "check-kind:command",
+   "expected": "a JSON result with one entry per guide folder",
+   "command": "bun run guide check all"
+  },
+  {
+   "precondition": "system0-checkout",
+   "description": "A checkout of hopperlabs-ai-engines/hopper-engines-classifier-decision-compiler, for checking decisions. System 0 is not a published package; node src/cli.ts runs there.",
+   "kind": "check-kind:command",
+   "expected": "exit 0 and the example program's inputs and outputs",
+   "command": "node src/cli.ts check examples/conjunction.s0"
+  }
+ ],
+ "steps": [
+  {
+   "step": "job",
+   "title": "Name the job",
+   "kind": "step-kind:repository",
+   "instruction": "Write audience.yaml: people (who, why, wants, knows) and agents (stance include or exclude, why, needs). Write job, outcome, visibility and licence in guide.yaml. Never record in audience.yaml whether an agent passed.",
+   "verification": {
+    "description": "The job and outcome are one sentence each, and the audience names at least one person.",
+    "kind": "check-kind:command",
+    "expected": "no required or audience finding",
+    "command": "bun run guide check {guide}"
+   }
+  },
+  {
+   "step": "size",
+   "title": "Choose its size",
+   "kind": "step-kind:decision",
+   "instruction": "Decide note, guide or track with decisions/size.s0 from three facts: how many steps the job has, how many of them a person would finish on their own, and whether an agent should follow and check them. Write the answer as size in guide.yaml. When split_one_out is true, make that step its own guide and add it to links with its kind and why. Set budget.",
+   "verification": {
+    "description": "The decision passes System 0's checker, run from its checkout.",
+    "kind": "check-kind:command",
+    "expected": "exit 0, inputs steps, own_jobs and agent_follows, outputs size and split_one_out",
+    "command": "node src/cli.ts check {folder}/decisions/size.s0"
+   },
+   "traps": ["step-is-a-guide"]
+  },
+  {
+   "step": "sources",
+   "title": "Collect your sources",
+   "kind": "step-kind:cli",
+   "instruction": "List each source in sources.yaml before writing: a public page by its address, or a repository file by repository, commit, path and the SHA-256 of the file at that commit. Commit and push a file before citing it. Then let the command read every public source that has no fingerprint yet.",
+   "command": "bun run guide sources",
+   "verification": {
+    "description": "Every source has its read date and fingerprint.",
+    "kind": "check-kind:command",
+    "expected": "no source_receipt finding",
+    "command": "bun run guide check {guide}"
+   },
+   "traps": ["fingerprint-by-hand", "uncommitted-source", "page-bytes-vary"]
+  },
+  {
+   "step": "claims",
+   "title": "Write each fact as a claim",
+   "kind": "step-kind:repository",
+   "instruction": "For every sentence in the chapters that is true or false, write a claim in claims.yaml: text, step, valid_from (a date in the source, or the source's date), valid_to (null while it holds) and cites, each with source, locator and quote_sha256, the SHA-256 of the exact words read at that place. Leave the date it was written to git.",
+   "verification": {
+    "description": "Every chapter that states a fact has claims, and every claim is cited.",
+    "kind": "check-kind:command",
+    "expected": "no claims, claims-cited or prose-vs-claims finding",
+    "command": "bun run guide check {guide}"
+   },
+   "traps": ["prose-says-more", "quote-from-memory", "claim-with-no-date"]
+  },
+  {
+   "step": "rails",
+   "title": "Set the rails",
+   "kind": "step-kind:repository",
+   "instruction": "Write rails.yaml: always and never rails, each with its rule, why, the steps it guards and the check that holds it (kind kit, eval, decision or sandbox, and its ref); and free, what is left to the agent's judgment.",
+   "verification": {
+    "description": "Every always and never rail names a check that exists.",
+    "kind": "check-kind:command",
+    "expected": "no rails or rails-resolve finding",
+    "command": "bun run guide check {guide}"
+   },
+   "traps": ["rail-without-check", "agent-asked-for-secret"]
+  },
+  {
+   "step": "steps",
+   "title": "Write the steps",
+   "kind": "step-kind:repository",
+   "instruction": "Write one chapter per step in chapters/, each heading a question answered first in at most 60 words, and one playbook.json step per chapter with the same id, in the same order. Give a step that is a choice the kind step-kind:decision and a file decisions/<step>.s0. Define every new word in words.yaml.",
+   "verification": {
+    "description": "Chapters answer first, and the playbook has one step per chapter in order.",
+    "kind": "check-kind:command",
+    "expected": "no question, lead_answer, playbook, playbook-steps, decisions or words finding",
+    "command": "bun run guide check {guide}"
+   },
+   "traps": ["faces-drift"]
+  },
+  {
+   "step": "tasks",
+   "title": "Say what an agent can do",
+   "kind": "step-kind:decision",
+   "instruction": "List tasks in tasks.yaml, reading the guide first: each names its tool, the JSON Schema of its inputs and its output fields. For every other task, decide with decisions/tasks.s0 whether it needs a new tool. Add a worked example for each task in tests/golden/.",
+   "verification": {
+    "description": "The decision passes System 0's checker, run from its checkout.",
+    "kind": "check-kind:command",
+    "expected": "exit 0, inputs only_reads, existing_tool_fits and result_checkable, outputs tool and new_tool",
+    "command": "node src/cli.ts check {folder}/decisions/tasks.s0"
+   }
+  },
+  {
+   "step": "traps",
+   "title": "Keep traps and examples",
+   "kind": "step-kind:repository",
+   "instruction": "Write each mistake that has been made in traps.yaml: title, symptom, cause, remedy and the step it belongs to. Keep at least one small, real example in examples/ and list it in examples/index.yaml with its step.",
+   "verification": {
+    "description": "Every trap and example names a step of this guide.",
+    "kind": "check-kind:command",
+    "expected": "no traps or examples finding",
+    "command": "bun run guide check {guide}"
+   }
+  },
+  {
+   "step": "prove",
+   "title": "Prove it in a clean sheet",
+   "kind": "step-kind:cli",
+   "instruction": "Write at least five tests in evals.yaml in a person's words, at least one marked baseline: true and one browser task. Check the folder until it has nothing to say, publish it, then run the tests with real agents, each run in a clean sheet, with the guide and, for a baseline test, without it. Report every result as it happened, failures included; never report a run that did not happen.",
+   "command": "bun scripts/agent-runs.ts --records {records} --guides {guide}",
+   "verification": {
+    "description": "Every test has runs, and the results are shown as they happened.",
+    "kind": "check-kind:human",
+    "expected": "a result per test, agent and way, failures included"
+   },
+   "traps": ["passes-without-guide"]
+  }
+ ],
+ "traps": [],
+ "notes": [],
+ "cites": []
+}

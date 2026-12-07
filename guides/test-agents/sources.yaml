@@ -1,0 +1,110 @@
+[
+  {
+    "id": "writing-tools",
+    "title": "Writing effective tools for AI agents",
+    "url": "https://www.anthropic.com/research/writing-tools-for-agents",
+    "final_url": "https://www.anthropic.com/research/writing-tools-for-agents",
+    "retrieved_at": "2026-12-06T10:32:13.503Z",
+    "sha256": "6299c1baa75efaa605f8f13480941da26eff309c6343e2d891e23f245b51c962",
+    "content_type": "text/html",
+    "byte_length": 236815,
+    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule.",
+    "type": "article"
+  },
+  {
+    "id": "demystifying-evals",
+    "title": "Demystifying evals for AI agents",
+    "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+    "final_url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+    "retrieved_at": "2026-12-06T10:32:13.504Z",
+    "sha256": "1cb49e4cb8a868c554a1f130162865ca6c110db57d4807ae917f40ddbc4dae5b",
+    "content_type": "text/html",
+    "byte_length": 315111,
+    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule.",
+    "type": "article"
+  },
+  {
+    "id": "claude-code-plugin-evals",
+    "title": "Test plugins with evals",
+    "url": "https://code.claude.com/docs/en/plugin-evals.md",
+    "final_url": "https://code.claude.com/docs/en/plugin-evals.md",
+    "retrieved_at": "2026-12-06T10:32:53.796Z",
+    "sha256": "354331813e032fbf965e21a394236ee1e0ae212c5fb744119f05d4b0df6406dd",
+    "content_type": "text/markdown",
+    "byte_length": 66483,
+    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule.",
+    "type": "documentation"
+  },
+  {
+    "id": "claude-code-headless",
+    "title": "Run Claude Code programmatically",
+    "url": "https://code.claude.com/docs/en/headless.md",
+    "final_url": "https://code.claude.com/docs/en/headless.md",
+    "retrieved_at": "2026-12-06T10:32:53.771Z",
+    "sha256": "8ae2bae379081075de911ee56c486ee63c26dadc49255008129381c1ed4234f8",
+    "content_type": "text/markdown",
+    "byte_length": 40041,
+    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule.",
+    "type": "documentation"
+  },
+  {
+    "id": "claude-code-mcp",
+    "title": "Connect Claude Code to tools via MCP",
+    "url": "https://code.claude.com/docs/en/mcp.md",
+    "final_url": "https://code.claude.com/docs/en/mcp.md",
+    "retrieved_at": "2026-12-06T10:32:53.790Z",
+    "sha256": "6c49c6d48f5e5e07051968231c9526958f75428cca8d217b4a4fb5279d90ae1f",
+    "content_type": "text/markdown",
+    "byte_length": 188913,
+    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule.",
+    "type": "documentation"
+  },
+  {
+    "id": "openai-agent-evals",
+    "title": "Evaluate agent workflows",
+    "url": "https://developers.openai.com/api/docs/guides/agent-evals.md",
+    "final_url": "https://developers.openai.com/api/docs/guides/agent-evals.md",
+    "retrieved_at": "2026-12-06T10:32:53.766Z",
+    "sha256": "a668a1f0d4f079275d63a172ec1967a1dc6423b512d7681d3c12827f58765ff3",
+    "content_type": "text/markdown",
+    "byte_length": 1418,
+    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule.",
+    "type": "documentation"
+  },
+  {
+    "id": "codex-non-interactive",
+    "title": "Non-interactive mode",
+    "url": "https://learn.chatgpt.com/docs/non-interactive-mode.md",
+    "final_url": "https://learn.chatgpt.com/docs/non-interactive-mode.md",
+    "retrieved_at": "2026-12-06T10:32:53.738Z",
+    "sha256": "abd065b7e93ac739c6f84d51ff0744a760ea5aadcf50c06d459a3800e20d1877",
+    "content_type": "text/markdown",
+    "byte_length": 15779,
+    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule.",
+    "type": "documentation"
+  },
+  {
+    "id": "gemini-cli-headless",
+    "title": "Headless mode reference",
+    "url": "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/headless.md",
+    "final_url": "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/headless.md",
+    "retrieved_at": "2026-12-06T10:32:53.740Z",
+    "sha256": "42718e00f5acac2ab039091fab282ed9b3d992ae9f49afc64ec7636fbf6fa6ec",
+    "content_type": "text/plain",
+    "byte_length": 1578,
+    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule.",
+    "type": "documentation"
+  },
+  {
+    "id": "gemini-cli-reference",
+    "title": "Gemini CLI cheatsheet",
+    "url": "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/cli-reference.md",
+    "final_url": "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/cli-reference.md",
+    "retrieved_at": "2026-12-06T10:32:53.985Z",
+    "sha256": "ec376db5857fe8dda715ce38575370c33aa03390925b2d7024f0642021525545",
+    "content_type": "text/plain",
+    "byte_length": 16563,
+    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule.",
+    "type": "documentation"
+  }
+]

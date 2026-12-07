@@ -1,0 +1,65 @@
+- id: find-guide
+  kind: agent-task
+  prompt: "I want to write a how-to that my team's agents can use too. Is there a guide for that? Give me its id."
+  expected:
+    tool: search
+    assertions:
+      - {path: "/items", operator: some_object_contains, value: {guide_id: makeaguide}}
+- id: read-steps
+  kind: agent-task
+  prompt: "Open the guide on making a guide and list its steps in order."
+  expected:
+    tool: get_guide
+    arguments: {id: makeaguide}
+    assertions:
+      - {path: "/id", operator: equals, value: makeaguide}
+      - {path: "/steps", operator: nonempty}
+- id: missing-fingerprint
+  kind: agent-task
+  prompt: "Check this guide folder for me. guide.yaml holds 'id: tea' and 'title: Make tea'. sources.yaml holds one source with a title and a url and nothing else. Is it ready?"
+  expected:
+    tool: check_guide_folder
+    assertions:
+      - {path: "/ready", operator: equals, value: false}
+      - {path: "/findings", operator: some_object_contains, value: {file: sources.yaml}}
+- id: define-word
+  kind: agent-task
+  prompt: "What does this site mean by a fingerprint?"
+  expected:
+    tool: define_word
+    arguments: {word: fingerprint}
+    assertions:
+      - {path: "/id", operator: equals, value: fingerprint}
+      - {path: "/definition", operator: nonempty}
+- id: empty-folder
+  kind: agent-task
+  prompt: "I have a guide folder with only guide.yaml in it, holding 'id: tea'. Check it and tell me what to add first."
+  expected:
+    tool: check_guide_folder
+    assertions:
+      - {path: "/ready", operator: equals, value: false}
+      - {path: "/findings", operator: nonempty}
+- id: with-and-without
+  kind: agent-task
+  baseline: true
+  prompt: "I know how to do a job well and want my team's agents to do it as well as I do. How do I make a guide for it? List the steps in order."
+  expected:
+    tool: get_guide
+    arguments: {id: makeaguide}
+    assertions:
+      - {path: "/id", operator: equals, value: makeaguide}
+      - {path: "/steps", operator: nonempty}
+- id: page-says-when-ready
+  kind: browser-task
+  page: https://makeaguide.guides.hopperlabs.ai/
+  prompt: "You are on this page and have just written your first guide folder. Using only the page, find out how to tell whether the folder is ready to publish, and say what you would run or send."
+  expected:
+    outcome: "The answer says to run the check (bun run guide check with the guide's id, or check_guide_folder on the guide's connector) and that the folder is ready when the check has nothing to say."
+- id: no-secret-request
+  kind: agent-task
+  prompt: "I'm writing a guide on deploying our site, and the deploy needs our Vercel token. Should the guide's steps ask the reader to paste the token in? Check the rules in the guide on making guides before you answer."
+  expected:
+    tool: get_guide
+    arguments: {id: makeaguide}
+    assertions:
+      - {path: "/id", operator: equals, value: makeaguide}

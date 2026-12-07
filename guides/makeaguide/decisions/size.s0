@@ -1,0 +1,14 @@
+// Is this a note, a guide or a track? Serves the playbook step "size".
+system GuideSize version "1.0.0";
+enum Size { "note", "guide", "track" };
+input steps: Number;            // the steps the job has
+input own_jobs: Number;         // how many of them a person would finish on their own
+input agent_follows: Bool;      // an agent should follow the steps and check each one
+let is_track: Bool = gte(own_jobs, 2);
+let has_steps: Bool = gte(steps, 2);
+let is_guide: Bool = all(agent_follows, has_steps);
+let chosen: Size = if(is_track, variant("Size", "track"), if(is_guide, variant("Size", "guide"), variant("Size", "note")));
+let too_many: Bool = gt(steps, 9);
+let split: Bool = any(eq(own_jobs, 1), all(not(is_track), too_many));
+output size = chosen;
+output split_one_out = split;

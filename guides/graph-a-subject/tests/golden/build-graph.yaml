@@ -1,0 +1,23 @@
+# A worked example: one source, two words and one rule, every one linked to its source. Nothing is missing.
+id: build-graph
+task_id: build-graph
+inputs:
+  subject: Agent skills
+  sources:
+    - {id: spec, title: Agent Skills specification, url: "https://agentskills.io/specification"}
+  words:
+    - {id: skill-folder, term: Skill folder, definition: A folder that holds a SKILL.md file., sources: [spec]}
+    - {id: description, term: Description, definition: The sentence an agent reads to decide whether to load a skill., sources: [spec], also: [skill-folder]}
+  rules:
+    - {id: description-length, says: A description is at most 1024 characters., sources: [spec], words: [description]}
+expected:
+  fields: [ready, counts, nodes, links, gaps, mind_map, next]
+  values:
+    ready: true
+    gaps: []
+    counts: {sources: 1, words: 2, rules: 1, links: 9}
+  assertions:
+    - {path: "/links", operator: some_object_contains, value: {from: "rule:description-length", to: "source:spec", kind: comes_from}}
+    - {path: "/links", operator: some_object_contains, value: {from: "rule:description-length", to: "word:description", kind: uses}}
+    - {path: "/mind_map", operator: nonempty}
+execution: {status: passed}

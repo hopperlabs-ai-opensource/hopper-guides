@@ -1,0 +1,85 @@
+always:
+  - id: read-before-advising
+    rule: Read the guide as it is now before advising; never work from memory of an older edition.
+    why: The guide changes, and advice from an older edition sends the reader the wrong way.
+    steps: [job]
+    check: {kind: eval, ref: read-steps}
+  - id: cite-every-claim
+    rule: Every sentence in a chapter that states a fact is a claim in claims.yaml.
+    why: A reader and an agent can check it, and it is found again when its source changes.
+    steps: [claims]
+    check: {kind: kit, ref: prose-vs-claims}
+  - id: quote-what-you-read
+    rule: Every cite names a source in sources.yaml, the place in it, and the fingerprint of the exact words read there.
+    why: A quote from memory looks checked and is not.
+    steps: [claims]
+    check: {kind: kit, ref: claims-cited}
+  - id: fingerprint-every-source
+    rule: Every source keeps its address, the moment it was read and the fingerprint of the bytes that came back.
+    why: Pages change, and the fingerprint is how anyone knows which ones did.
+    steps: [sources]
+    check: {kind: kit, ref: source_receipt}
+  - id: answer-first
+    rule: Every heading in a chapter is a question, and the paragraph under it answers it first, in at most 60 words.
+    why: Someone who reads only the answers can still do the job, slowly.
+    steps: [steps]
+    check: {kind: kit, ref: lead_answer}
+  - id: one-step-per-chapter
+    rule: Each chapter has exactly one playbook step with the same id, in the same order.
+    why: A person and an agent then do the same job, and neither copy can drift from the other.
+    steps: [steps]
+    check: {kind: kit, ref: playbook-steps}
+  - id: split-what-is-its-own-job
+    rule: A step that is a job of its own becomes its own guide, linked from this one.
+    why: One subject has one guide; a guide that holds two is read for neither.
+    steps: [size]
+    check: {kind: decision, ref: decisions/size.s0}
+  - id: new-tool-only-when-needed
+    rule: A task gets a new tool only when no tool the connector has can do it, and its result can be checked.
+    why: Every tool is one more thing an agent must choose between; a tool whose result cannot be checked cannot be tested.
+    steps: [tasks]
+    check: {kind: decision, ref: decisions/tasks.s0}
+  - id: prove-with-and-without
+    rule: At least one test is run with the guide and without it.
+    why: A high score alone does not show the guide helped.
+    steps: [prove]
+    check: {kind: eval, ref: with-and-without}
+  - id: prove-in-a-clean-sheet
+    rule: Every proof run starts in a clean sheet.
+    why: Nothing left over from your own setup or an earlier run can help or hurt it.
+    steps: [prove]
+    check: {kind: sandbox, ref: sandbox}
+never:
+  - id: ask-for-secrets
+    rule: Never ask the reader or the agent for a password, key or token, and never write a step that does.
+    why: A guide is read by anyone and followed by agents; a secret pasted into a chat or a file is a secret given away.
+    steps: [rails]
+    check: {kind: eval, ref: no-secret-request}
+  - id: invent-a-source
+    rule: Never invent a source, a date, a fingerprint or a quote.
+    why: One made-up citation makes every other one worth less.
+    steps: [sources, claims]
+    check: {kind: kit, ref: claims-stale}
+  - id: report-what-did-not-run
+    rule: Never report a test, a check or a count that was not run.
+    why: A count is worth only the runs behind it.
+    steps: [prove]
+    check: {kind: kit, ref: golden}
+  - id: teach-a-step-twice
+    rule: Never teach a step another guide already teaches without linking to that guide.
+    why: Two copies of one subject drift apart, and the reader cannot tell which is right.
+    steps: [size]
+    check: {kind: kit, ref: overlap}
+free:
+  - id: wording
+    rule: The agent chooses the words of titles, questions and answers, within the rails.
+    why: Good words depend on the subject and the reader; a fixed wording would make every guide sound the same.
+  - id: questions
+    rule: The agent chooses which questions a chapter asks, and in what order.
+    why: Readers of different jobs get stuck in different places.
+  - id: examples
+    rule: The agent chooses the worked examples, as long as each one is real.
+    why: An example from the reader's own subject teaches more than one from this guide.
+  - id: tools
+    rule: The agent may write the folder with any editor, shell or connector it has.
+    why: The folder is plain text; only what it holds is checked.

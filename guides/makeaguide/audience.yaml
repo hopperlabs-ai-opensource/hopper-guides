@@ -1,0 +1,39 @@
+people:
+  - id: practitioner
+    who: Someone who knows how to do a job well
+    why: They want others, and their agents, to do it as well as they do
+    wants: One folder that becomes a page people read, and a connector, a skill and a playbook agents use
+    knows: The job and where its facts come from; not necessarily programming
+  - id: keeper
+    who: Someone who looks after a guide that is already published
+    why: Sources change and agents change, and they need to know which sentences to read again
+    wants: To see which claims went stale, which rails failed and which tests no longer pass
+    knows: The guide's subject and its folder
+agents:
+  - id: claude-code
+    stance: include
+    why: Writes and checks the folder in a repository, and runs the kit's and System 0's commands
+    needs: [shell, files, mcp]
+  - id: codex
+    stance: include
+    why: Writes and checks the folder in a repository, and runs the kit's and System 0's commands
+    needs: [shell, files, mcp]
+  - id: gemini-cli
+    stance: include
+    why: Works in a repository with a shell and the connector, the way the job needs
+    needs: [shell, files, mcp]
+  - id: cursor
+    stance: include
+    why: Edits the folder in a project and can run its commands and the connector
+    needs: [shell, files, mcp]
+  - id: claude
+    stance: include
+    why: Reads the guide and checks a folder whose files are pasted in, through the connector; it cannot run the kit's commands
+    needs: [mcp]
+  - id: chatgpt
+    stance: include
+    why: Reads the guide and checks a folder whose files are pasted in, through the connector; it cannot run the kit's commands
+    needs: [mcp]
+  - id: webmcp
+    stance: exclude
+    why: The browser tab's tools find a guide and how to connect it; they cannot read, write or check a guide folder

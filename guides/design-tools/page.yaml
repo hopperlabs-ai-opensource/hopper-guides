@@ -1,0 +1,46 @@
+# How the page shows this guide. The Guide Kit does not read this file.
+position: 3
+colour: amber
+gets: A short list of tools an agent picks correctly and fills in correctly
+makes: {label: "Your tools", note: "a short list"}
+from:
+  - What people ask your product to do
+  - "Your product's API or functions"
+to:
+  - {label: A few named tools, note: one for each request}
+  - {label: A description for each, note: what it does and when to use it}
+  - {label: Inputs that are hard to get wrong}
+  - {label: Outputs the next call can use}
+  - {label: A clean check, note: no findings}
+steps:
+  - chapter: jobs
+    does: "Write down what people ask your product to do, and make a tool for each request."
+  - chapter: few
+    does: "Offer as few tools as finish those requests, and leave out any tool that can do anything."
+  - chapter: names
+    does: "Give each tool a verb and a thing for a name, 64 characters or fewer, and a title people can read."
+    show: {path: connector/src/tools/shared.ts, after: "export const listGuides", lines: 3}
+  - chapter: describe
+    does: "Say what the tool does and when to use it, in three to four sentences or more."
+    show: {path: connector/src/tools/check-guide-folder.ts, after: "name: 'check_guide_folder'", lines: 3}
+  - chapter: inputs
+    does: "Name each input for what it holds, describe it, and let the schema refuse values that cannot be right."
+    show: {path: connector/src/tools/shared.ts, after: "detail: z.enum", lines: 1}
+  - chapter: outputs
+    does: "Return names a person would know and the identifier the next call needs, and keep the result small."
+    show: {path: connector/src/tools/shared.ts, after: "output: z.strictObject({ items:", lines: 1}
+  - chapter: errors
+    does: "Send back a message that says what went wrong and what to try next."
+    show: {path: connector/src/tools/shared.ts, after: "const unknownGuide", lines: 1}
+  - chapter: hints
+    does: "Mark each tool as one that only reads or one that changes things."
+    show: {path: connector/src/hub.ts, after: "annotations: {", lines: 1}
+  - chapter: check
+    does: "Send your list to the check and fix every finding it returns."
+    more: [test-agents]
+keep:
+  - A short list of tools, each one for a request people really make
+  - A name, a title and a description an agent can choose by
+  - Inputs and outputs written as schemas, with hints on every tool
+  - A check you can run again whenever the list changes
+words: [tool, tool-description, input, output, schema, identifier, hint, finding, token, agent, connector]

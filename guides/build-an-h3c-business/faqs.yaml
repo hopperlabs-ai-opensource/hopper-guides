@@ -1,0 +1,20 @@
+- id: what-is-h3c
+  question: What does H3C stand for?
+  answer: H3C stands for Hopper plus Clerk, Convex, and Cloudflare, paired with Vercel and Stripe. Hopper runs local-first apps and Integration Platform, Clerk owns identity and recurring billing, Convex runs reactive state, Cloudflare handles Workers, D1, R2, and static edge delivery, Vercel hosts public documentation hubs, and Stripe settles direct purchases.
+  chapter_id: stack
+- id: prosource-tier-entry
+  question: Which tier includes ProSource commercial kits and the H3C Business Builder Helper Bot?
+  answer: ProSource enters at $200/mo Premium (Business Builder — ProSource Entry), which includes full ProSource commercial kits, hosted hard parts, 15,000 credits/wk, the H3C Business Builder Helper Bot, and HopperWorks / PMF / KPIs workbenches. Ultra ($500/mo; $250/mo Founding) adds turnkey CRM, CDP, Contacts, Rewards, Business Ops, the Full 24-Role AI Workforce, 38,000 credits/wk, and time with Eric.
+  chapter_id: stack
+- id: secret-custody
+  question: Do provider API keys or OAuth tokens live inside Convex?
+  answer: No. Raw provider OAuth tokens and API secrets stay strictly on 127.0.0.1 or inside your own VPC thin runner. Convex stores only credential-free state snapshots, run leases, and quota summaries.
+  chapter_id: state
+- id: flywheel-governance
+  question: How do MarketGraph PMF and HopperWorks prevent unverified commercial changes?
+  answer: MarketGraph PMF telemetry feeds structured hypotheses into HopperWorks, where operators or HopperBot propose changes with acceptance criteria. Commercial mutations wait for explicit human approval before executing across H3C, and KPI telemetry verifies the result.
+  chapter_id: flywheel
+- id: enterprise-hosting
+  question: How does Enterprise differ from Ultra?
+  answer: Ultra ($500/mo; $250/mo Founding) gives an individual executive entrepreneur turnkey hosted ops and the Full 24-Role AI Workforce. Enterprise (Custom · Coming Soon) provides a done-for-you dedicated H3C company hosted on your own domain for your entire team.
+  chapter_id: edge

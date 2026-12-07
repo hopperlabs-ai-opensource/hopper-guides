@@ -1,0 +1,52 @@
+{
+  "position": 7,
+  "atlas": {
+    "activities": [
+      {
+        "id": "publish",
+        "label": "Publish what you know"
+      },
+      {
+        "id": "agents",
+        "label": "Make it work with agents"
+      }
+    ],
+    "journeys": [
+      {
+        "id": "build-an-h3c-business",
+        "label": "Build an H3C business",
+        "step": 1
+      }
+    ],
+    "audience": [
+      "Founder",
+      "Operator",
+      "Developer"
+    ],
+    "inputs": [
+      {
+        "id": "product-core",
+        "label": "A local Hopper app or ProSource kit"
+      },
+      {
+        "id": "cloud-accounts",
+        "label": "Clerk, Convex, Cloudflare, Vercel, and Stripe accounts"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "h3c-stack",
+        "label": "A configured H3C commercial stack"
+      },
+      {
+        "id": "flywheel-loop",
+        "label": "A MarketGraph PMF to HopperWorks to KPIs loop"
+      }
+    ]
+  },
+  "subject": "Operating a business on H3C",
+  "app": {
+    "kind": "reader",
+    "projectKey": "build-an-h3c-business-app"
+  }
+}

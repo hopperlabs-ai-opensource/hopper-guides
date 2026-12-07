@@ -1,0 +1,26 @@
+schema_version: hopperlabs.guide-kit.v1
+id: graph-a-subject
+title: Turn a subject into a graph
+description: Write a subject you know as sources, words and rules that link to each other, with a picture of it and a list of what is missing.
+audiences:
+  - Someone who knows a subject, such as a product, a body of rules or a field, and wants people and agents to get the same answers about it
+status: published
+reviewer: null
+last_reviewed: "2026-12-06"
+review_scope: Written from the primary pages listed as sources, read 2026-12-06, and from this site's own files. No outside reviewer.
+not_attested_reason:
+  reviewer: No named reviewer outside the team that wrote it.
+owner:
+  repository: hopperlabs-ai-public-site/hopperlabs-experience-guides
+  team: Hopper Guides
+cadence:
+  days: 30
+  policy: Reviewed every 30 days, and whenever a file or command it shows changes.
+chapters:
+  - {id: sources, title: Collect your sources, path: chapters/sources.md}
+  - {id: words, title: List the words, path: chapters/words.md}
+  - {id: rules, title: Write the rules, path: chapters/rules.md}
+  - {id: link, title: Link each to its source, path: chapters/link.md}
+  - {id: gaps, title: Find the gaps, path: chapters/gaps.md}
+  - {id: picture, title: Draw the picture, path: chapters/picture.md}
+  - {id: use, title: Use it everywhere, path: chapters/use.md}
