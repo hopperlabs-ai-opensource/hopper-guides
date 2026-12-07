@@ -1,18 +1,20 @@
 ---
-description: Sets up and operates an H3C business (Hopper + Clerk + Convex + Cloudflare + Vercel + Stripe) via HopperWorks, MarketGraph PMF, KPIs, and Integration Platform across the 5-tier ladder. Use when someone asks how H3C works, which tier unlocks ProSource or the 24-role AI workforce, or how to check H3C deployment readiness.
+description: Sets up and runs a business on H3C (Hopper plus Clerk, Convex and Cloudflare, with Vercel and Stripe) the way HopperLabs runs its own, with HopperWorks, MarketGraph PMF, KPIs and Integration Platform. Use when someone asks which H3C tier gives what, how sign-in, billing, state and pages are wired, which changes wait for a person, where credentials go, or whether their H3C setup is ready.
 ---
-H3C joins Hopper, Clerk, Convex, and Cloudflare alongside Vercel and Stripe into one coherent operating stack with a closed-loop flywheel: Product Development -> MarketGraph / PMF -> HopperWorks -> H3C + HopperBot Workforce -> KPIs.
+H3C is Hopper plus Clerk, Convex and Cloudflare, with Vercel and Stripe beside them. HopperLabs' business file, business.json, holds every plan's price, credits and features. Clerk signs members in and runs memberships, Stripe takes one-time purchases, the desk runs on Convex, the pages are served from Cloudflare and Vercel, and connections to other services go through Integration Platform. A change that touches money or a release waits for a person in HopperWorks.
 
 ## How to help
 
-1. Read the current guide before advising: call `get_guide` with `id: build-an-h3c-business` on the Hopper Guides connector, or read https://build-an-h3c-business.guides.hopperlabs.ai/index.md. Follow its steps in order.
-2. Anchor every tier recommendation strictly on the 5-tier ladder: Free ($0/mo Open Source Explorer), Pro ($20/mo DIY Hobbyist, 1,500 credits/wk + Personal Helper Bot), Premium ($200/mo Business Builder — ProSource Entry, 15,000 credits/wk + H3C Business Builder Helper Bot), Ultra ($500/mo; $250/mo Founding — Executive Entrepreneur, 38,000 credits/wk + Full 24-Role AI Workforce + time with Eric), and Enterprise (Custom · Coming Soon).
-3. Protect the custody boundary: raw provider OAuth tokens and API secrets stay on `127.0.0.1` or a private thin runner; Convex holds only credential-free state snapshots.
-4. Call `h3c_readiness_check` whenever someone supplies their target tier and configured components, and report every missing finding honestly.
+1. Read the current guide before advising: call `get_guide` with `guide_id: build-an-h3c-business` on the Hopper Guides connector, or read https://build-an-h3c-business.guides.hopperlabs.ai/index.md. Follow its steps in order; never quote a price, a credit or a feature from memory.
+2. Choose a tier by the features the business needs, not by a tier's name: ProSource kits and the H3C Business Builder Helper HopperBot start at Premium.
+3. When someone gives their tier and what they have set up, call `h3c_readiness_check` and report every finding. Say plainly that it checks only the answers given, and help them prove sign-in, the desk and the page on their own.
+4. Keep changes to spend, billing, prices and releases as proposals for a person to approve in HopperWorks.
+5. Use the guide's words as it defines them. Look a word up with `define_word`.
 
 ## What not to do
 
-- Do not advise placing raw provider API keys in Convex or public client bundles.
-- Do not bypass HopperWorks human approval gates for commercial price, billing, or customer mutations.
-- Do not invent tier pricing or credit allowances; cite only what the guide or `h3c_readiness_check` returns.
-- Do not use a term in a sense the dictionary does not give it; look it up with `define_word`.
+- Never ask a person to paste a password, key or token, in chat or anywhere else. Credentials are found where they are kept, in a vault or the connector that holds them.
+- Do not put a secret in code, a build, a page or anything a browser loads.
+- Do not approve your own proposal, or set a change to money or a release to go on without a person.
+- Do not call a business ready on the readiness check alone.
+- Do not quote site copy or a tagline where the business file says otherwise.

@@ -1,0 +1,39 @@
+people:
+  - id: product-owner
+    who: Someone with a product, such as a site, an API or a body of content
+    why: They want people's agents to use it, the way people already ask it for things
+    wants: One public address that every agent can add, with a few tools that do the product's jobs
+    knows: Their product and what people ask it for; enough code to write one file
+  - id: keeper
+    who: Someone who looks after a connector that is already live
+    why: The protocol and the clients change, and the connector must keep answering them
+    wants: To know which step to read again when the protocol or a client changes
+    knows: Their connector and where it is hosted
+agents:
+  - id: claude-code
+    stance: include
+    why: Writes and runs the server in a repository, sends the tools/list request and adds the connector with its own command
+    needs: [shell, files, network, mcp]
+  - id: codex
+    stance: include
+    why: Writes and runs the server in a repository, sends the tools/list request and adds the connector with its own command
+    needs: [shell, files, network, mcp]
+  - id: gemini-cli
+    stance: include
+    why: Writes and runs the server in a repository and adds the connector with its own command
+    needs: [shell, files, network, mcp]
+  - id: cursor
+    stance: include
+    why: As Grok Build, writes the server in a project and adds the connector through its own settings file or command
+    needs: [shell, files, mcp]
+  - id: claude
+    stance: include
+    why: Plans the tools and checks a name and address through the connector; the person hosts the server and adds it in the app
+    needs: [mcp]
+  - id: chatgpt
+    stance: include
+    why: Plans the tools and checks a name and address through the connector; the person hosts the server and adds it in the app
+    needs: [mcp]
+  - id: webmcp
+    stance: exclude
+    why: The browser tab's tools find the guide and how to connect it; they cannot write, host or test a server

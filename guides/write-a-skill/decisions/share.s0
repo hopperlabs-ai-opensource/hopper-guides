@@ -1,0 +1,9 @@
+// Copy the folder where agents look, or wrap it in a plugin? Serves the playbook step "share".
+system SkillShare version "1.0.0";
+enum Way { "copy-folder", "plugin" };
+input beyond_one_repository: Bool;  // people will install it outside the one repository or computer it is in
+input several_skills: Bool;         // it goes out together with other skills
+input with_connector: Bool;         // it goes out together with a connector
+let bundle: Bool = any(beyond_one_repository, several_skills, with_connector);
+let chosen: Way = if(bundle, variant("Way", "plugin"), variant("Way", "copy-folder"));
+output way = chosen;

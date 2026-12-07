@@ -1,0 +1,42 @@
+# How the page shows this guide. The Guide Kit does not read this file.
+position: 9
+colour: violet
+gets: One plugin that carries your skills and connector, installs with one command in Claude Code, Codex and ChatGPT, and updates when you release
+makes: {label: "A plugin", note: "one install, every client"}
+from:
+  - Skills you have written
+  - A connector at its address
+to:
+  - {label: A plugin folder, note: "parts at the plugin root"}
+  - {label: A manifest per client, note: ".claude-plugin/plugin.json, plugin.json"}
+  - {label: A marketplace, note: "for Claude Code and for Codex"}
+  - {label: A version per release, note: "or the commit as the version"}
+  - {label: A with-and-without test, note: what the plugin adds}
+  - {label: A build, note: "every file from its sources"}
+steps:
+  - chapter: decide
+    does: Make a plugin when several parts travel together, or you will share them or release versions. One part alone needs no plugin.
+    show: {path: guides/make-a-plugin/decisions/decide.s0, after: "system MakeAPlugin", lines: 14}
+  - chapter: layout
+    does: Put the manifest in .claude-plugin/ and every part at the plugin root; add a root plugin.json for ChatGPT and Codex.
+    show: {path: guides/make-a-plugin/decisions/layout.s0, after: "system WhichManifests", lines: 11}
+  - chapter: manifest
+    does: Name it in kebab-case, start every path with ./, give each connector a type, and keep every secret out.
+  - chapter: marketplace
+    does: List it with a name and a source from the marketplace root; Codex entries also need a policy and a category.
+  - chapter: version
+    does: Raise the version on every release, or leave it out and let the commit be the version. Never rename it.
+    show: {path: guides/make-a-plugin/decisions/version.s0, after: "system HowToVersion", lines: 11}
+  - chapter: test
+    does: Install it from a local marketplace in a new session, then run the same tasks with and without it.
+  - chapter: build
+    does: Write every file of the plugin with a build from its sources, and never edit the built copy by hand.
+  - chapter: publish
+    does: Push the marketplace to a git repository; submit to each directory separately, because listings do not transfer.
+keep:
+  - A manifest for each kind of client
+  - A marketplace for Claude Code and one for Codex
+  - A version that moves with every release, and a name that never does
+  - A with-and-without test
+  - A build that writes it all
+words: [plugin, marketplace, plugin-manifest, plugin-root, marketplace-root, hook, agent-plugins, skill, connector, mcp, baseline]

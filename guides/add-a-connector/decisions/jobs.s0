@@ -1,0 +1,11 @@
+// Does a request become a tool, and when? Serves the playbook step "jobs".
+system ConnectorJob version "1.0.0";
+enum Keep { "tool-now", "after-sign-in", "leave-out" };
+input people_ask: Bool;        // people already ask the product for it, in their own words
+input needs_product: Bool;     // an agent cannot do it without the product's data or actions
+input changes_things: Bool;    // the tool would change something, not only read
+input has_sign_in: Bool;       // the connector already makes each person sign in
+let wanted: Bool = all(people_ask, needs_product);
+let wait: Bool = all(changes_things, not(has_sign_in));
+let chosen: Keep = if(not(wanted), variant("Keep", "leave-out"), if(wait, variant("Keep", "after-sign-in"), variant("Keep", "tool-now")));
+output keep = chosen;

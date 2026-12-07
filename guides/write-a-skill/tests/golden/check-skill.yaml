@@ -1,5 +1,5 @@
 # A worked example: a skill whose name matches its folder, whose description says what it does and when, and whose
-# one linked file is in the folder.
+# one linked file is in the folder. Codex, Gemini CLI and Grok Build share the .agents/skills places.
 id: check-skill
 task_id: check-skill
 inputs:
@@ -10,5 +10,6 @@ expected:
   fields: [ready, name, description_characters, body_lines, findings, places, next]
   values: {ready: true, name: review-contracts, findings: [], body_lines: 4}
   assertions:
-    - {path: "/places", operator: some_object_contains, value: {path: ".agents/skills/review-contracts/SKILL.md"}}
+    - {path: "/places", operator: some_object_contains, value: {client: "Codex, Gemini CLI and Grok Build's Agents Window, for one project", path: ".agents/skills/review-contracts/SKILL.md"}}
+    - {path: "/places", operator: some_object_contains, value: {client: "Codex, Gemini CLI and Grok Build, for you", path: "~/.agents/skills/review-contracts/SKILL.md"}}
 execution: {status: passed}

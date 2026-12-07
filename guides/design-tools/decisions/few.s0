@@ -1,0 +1,12 @@
+// Does this request get a tool of its own? Serves the playbook step "few".
+system ToolForRequest version "1.0.0";
+enum Choice { "own-tool", "join-another", "leave-out" };
+input people_ask_for_it: Bool;       // someone really makes this request, in their own words
+input passes_any_request: Bool;      // the tool would pass any request through, such as api_request with a method
+input always_follows_another: Bool;  // it is always done right after another tool's work
+input part_of_another_job: Bool;     // another tool already does part of the same job
+input mixes_read_and_write: Bool;    // joining them would put reading and changing in one tool
+let leave: Bool = any(not(people_ask_for_it), passes_any_request);
+let join: Bool = all(any(always_follows_another, part_of_another_job), not(mixes_read_and_write));
+let chosen: Choice = if(leave, variant("Choice", "leave-out"), if(join, variant("Choice", "join-another"), variant("Choice", "own-tool")));
+output choice = chosen;

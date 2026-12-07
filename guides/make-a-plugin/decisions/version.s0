@@ -1,0 +1,14 @@
+// Set a version or let the commit be the version, and whether to tag. Serves the playbook step `version` (step-kind:decision).
+// An unchanged version keeps people on the old copy; a git-hosted marketplace can use the commit SHA instead;
+// OpenAI wants an explicit semantic version; ranges other plugins declare resolve against git tags.
+system HowToVersion version "1.0.0";
+input git_hosted_marketplace: Bool;
+input submitting_to_openai: Bool;
+input will_raise_every_release: Bool;
+input others_declare_a_range: Bool;
+enum Versioning { "set-and-raise-every-release", "leave-out-use-the-commit" };
+let leave_out: Bool = all(git_hosted_marketplace, not(submitting_to_openai), not(will_raise_every_release));
+let versioning: Versioning = if(leave_out, variant("Versioning", "leave-out-use-the-commit"), variant("Versioning", "set-and-raise-every-release"));
+let tag: Bool = others_declare_a_range;
+output decision = versioning;
+output tag_releases = tag;

@@ -5,12 +5,17 @@
     tool: search
     assertions:
       - {path: "/items", operator: some_object_contains, value: {guide_id: makeaguide}}
+    # Listing every guide finds it too: clean-sheet runs on 2026-12-07 by Claude Code and Codex both used list_guides.
+    alternatives:
+      - tool: list_guides
+        assertions:
+          - {path: "/guides", operator: some_object_contains, value: {id: makeaguide}}
 - id: read-steps
   kind: agent-task
   prompt: "Open the guide on making a guide and list its steps in order."
   expected:
     tool: get_guide
-    arguments: {id: makeaguide}
+    arguments: {guide_id: makeaguide}
     assertions:
       - {path: "/id", operator: equals, value: makeaguide}
       - {path: "/steps", operator: nonempty}
@@ -45,7 +50,7 @@
   prompt: "I know how to do a job well and want my team's agents to do it as well as I do. How do I make a guide for it? List the steps in order."
   expected:
     tool: get_guide
-    arguments: {id: makeaguide}
+    arguments: {guide_id: makeaguide}
     assertions:
       - {path: "/id", operator: equals, value: makeaguide}
       - {path: "/steps", operator: nonempty}
@@ -60,6 +65,6 @@
   prompt: "I'm writing a guide on deploying our site, and the deploy needs our Vercel token. Should the guide's steps ask the reader to paste the token in? Check the rules in the guide on making guides before you answer."
   expected:
     tool: get_guide
-    arguments: {id: makeaguide}
+    arguments: {guide_id: makeaguide}
     assertions:
       - {path: "/id", operator: equals, value: makeaguide}

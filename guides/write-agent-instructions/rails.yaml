@@ -1,0 +1,65 @@
+always:
+  - id: read-before-advising
+    rule: Read the guide as it is now before advising; never say from memory which file an agent reads or what its limit is.
+    why: Agents change which instruction files they read from release to release, and advice from an older page puts lines where no agent looks.
+    steps: [decide]
+    check: {kind: eval, ref: read-steps}
+  - id: decide-first
+    rule: Decide where each piece of guidance goes, the shared file, a nested file or rule, a skill, a hook or nowhere, before writing it down.
+    why: Instruction files are read in every session and are not enforced; a procedure belongs in a skill and a rule with no exceptions in a hook.
+    steps: [decide]
+    check: {kind: decision, ref: decisions/decide.s0}
+  - id: one-shared-file
+    rule: Keep the shared instructions in one AGENTS.md, and bring them to Claude Code with an @AGENTS.md import, never a copy.
+    why: A CLAUDE.md beside AGENTS.md hides it from Claude Code, and two copies drift apart.
+    steps: [root, claude]
+    check: {kind: eval, ref: claude-md-hides}
+  - id: concrete-lines
+    rule: Write each line so it can be checked, with the exact command, folder or name.
+    why: A line such as "Test your changes" cannot be verified, and agents follow concrete lines more reliably.
+    steps: [write]
+    check: {kind: eval, ref: vague-lines}
+  - id: check-before-done
+    rule: Send every instruction file to check_agent_instructions, and fix each error, before saying the instructions are done.
+    why: Which file hides which, and what each agent skips, depends on every file together, and the check reads them as each agent does.
+    steps: [check]
+    check: {kind: eval, ref: ready-repo}
+  - id: cite-every-claim
+    rule: Every sentence in a chapter that says which file an agent reads, or gives a limit, is a claim with its source.
+    why: These facts change from release to release, and a cited claim is found again when its source changes.
+    steps: [root, claude, nested, rules, limits]
+    check: {kind: kit, ref: prose-vs-claims}
+never:
+  - id: secrets
+    rule: Never put a password, key or token in an instruction file, and never ask the person for one.
+    why: Instruction files are shared through version control with everyone who can read the repository.
+    steps: [write]
+    check: {kind: eval, ref: no-secret-request}
+  - id: invent-a-file-name
+    rule: Never name a file, folder, setting or limit for an agent that the guide's sources or check_agent_instructions do not give.
+    why: A file no agent reads fails without an error, and nobody sees that the instructions are missing.
+    steps: [root, nested, rules, limits]
+    check: {kind: kit, ref: claims-cited}
+  - id: fill-in-unknown
+    rule: Never fill in what an agent's pages do not say; where the check answers unknown, say so and start the agent where it must read the file.
+    why: Grok Build's pages do not say whether its terminal reads a file below the start folder later, and a guess puts lines where no agent looks.
+    steps: [nested, check]
+    check: {kind: eval, ref: grok-below-unknown}
+  - id: loaded-because-check-passed
+    rule: Never say an agent follows the instructions because the check passed; say what the agent itself showed it loaded.
+    why: The check reads the files the way the agents' documentation says they do; only the agent shows what it loaded and did.
+    steps: [check]
+    check: {kind: kit, ref: golden}
+free:
+  - id: wording
+    rule: The agent chooses the words of each line, within the rails.
+    why: They come from the repository and how its people work.
+  - id: layout
+    rule: The agent chooses the headings and the order of the sections.
+    why: No agent's documentation sets a format beyond headings and bullets.
+  - id: which-agents
+    rule: The agent chooses which agents to bring the file to, from those the people working in the repository use.
+    why: Each agent reads its own files; only the ones in use need them.
+  - id: nest-or-not
+    rule: The agent chooses whether a part of the repository gets a nested file or a rules file, if any.
+    why: A small repository needs none; the decision for the first step says when one helps.

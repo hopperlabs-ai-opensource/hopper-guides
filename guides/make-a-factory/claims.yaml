@@ -1,0 +1,411 @@
+# Every factual sentence in the chapters is one of these claims. A cite's quote is the whole of the lines its
+# locator names (L<a>-L<b>, joined with a newline, no trailing newline) in the source bytes sources.yaml fingerprints;
+# quote_sha256 is the SHA-256 of that text in UTF-8. valid_from: for a repository file, the newest commit date among
+# the quoted lines at the cited commit; for a web page, the date of the revision that was read.
+- id: rule-of-three
+  text: "The rule of three says two similar copies do not need to become one shared thing, but the third should."
+  step: decide
+  valid_from: "2026-11-20"
+  valid_to: null
+  cites:
+    - {source: rule-of-three, locator: "wiki:L4", quote_sha256: dd88ffaa07bd9b4d1ab38d3dd96284ad65a83d3d279fe3782f67beda16f2b7e8}
+- id: rule-of-three-origin
+  text: "The rule of three was popularised by Martin Fowler's book Refactoring and is attributed to Don Roberts."
+  step: decide
+  valid_from: "2026-11-20"
+  valid_to: null
+  cites:
+    - {source: rule-of-three, locator: "wiki:L4", quote_sha256: dd88ffaa07bd9b4d1ab38d3dd96284ad65a83d3d279fe3782f67beda16f2b7e8}
+- id: more-examples-first
+  text: "More examples make the right design easier to see, and generalising too early risks choosing the wrong abstraction."
+  step: decide
+  valid_from: "2026-11-20"
+  valid_to: null
+  cites:
+    - {source: rule-of-three, locator: "wiki:L8", quote_sha256: 51d943a94900d232ec6b1909c0290fbe8e1a6ffa692254c07f0b34a7a52a134c}
+- id: second-consumer-first
+  text: "Hopper's App Factory composes a shared block only when a second consumer's measured run has exercised it."
+  step: decide
+  valid_from: "2026-08-20"
+  valid_to: null
+  cites:
+    - {source: app-factory-graph, locator: "md:L23-L24", quote_sha256: 8069150157840a61670c03912b8df62c1b486908b98932dc6b3f8481e85b6d2b}
+- id: checklist-can-be-enough
+  text: "Hopper's Key Pattern Library says not to use an executable harness when a prose checklist is sufficient and cheaper."
+  step: decide
+  valid_from: "2026-08-12"
+  valid_to: null
+  cites:
+    - {source: pattern-stateful-harness, locator: "json:L8", quote_sha256: e77bcb3e21b994e22665ff755ed0e378876213cfbb9271595572d4b8f151639d}
+- id: factory-removes-cloning-only
+  text: "The Workforce renderer's notes say its factory removes structural cloning, not domain research, provider contracts, scenarios, qualification or professional proof."
+  step: decide
+  valid_from: "2026-08-09"
+  valid_to: null
+  cites:
+    - {source: workforce-map-factory, locator: "md:L64", quote_sha256: 0610d4590425d126d9be241f9f8b96c1ac5cef999f43829e2062809daf02d887}
+- id: scaffold-is-not-an-app
+  text: "Hopper's Factory App says a generated scaffold is not a working application."
+  step: decide
+  valid_from: "2026-09-27"
+  valid_to: null
+  cites:
+    - {source: factory-domain-app-recipe, locator: "md:L53", quote_sha256: 6af9e8ab4e70bd9ec3f21a6f92ed900035e2a88d9e633b3fd55219b00a79d724}
+- id: product-renderer-inputs
+  text: "Hopper's product renderer reads one blueprint and the template incubator.template:hopper-product-v1."
+  step: inputs
+  valid_from: "2026-08-07"
+  valid_to: null
+  cites:
+    - {source: product-renderer, locator: "ts:L40", quote_sha256: c370ff32fb56758ae260ef4be44dcf87070618ccc0a45c6c9aa7a84c9e80fc33}
+    - {source: product-renderer, locator: "ts:L111-L112", quote_sha256: 954d4b3e2ef4162a9623c99e8763253d9a459f3265c70b6b7459f916e6b2b2b0}
+- id: catalog-is-the-genome
+  text: "The Workforce renderer's rules call its role catalog the genome: the single source the renderer compiles from."
+  step: inputs
+  valid_from: "2026-08-16"
+  valid_to: null
+  cites:
+    - {source: workforce-renderer-agents, locator: "md:L8", quote_sha256: e498682ac24c10e8daf5e07389ea8c6e9dbe6c240def419110533272527c07f9}
+- id: guide-kit-reads-a-folder
+  text: "The guide kit reads a guide as a folder: guide.yaml, question-led chapters, FAQs, sources, tasks, evals and goldens."
+  step: inputs
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guide-kit-readme, locator: "md:L3-L4", quote_sha256: 954a57742e5bf6c6fb8ef49686885eb748e0f6109f56ba727deb687e2072fce1}
+- id: guides-pin-archives
+  text: "This site checks every vendored archive it builds with against the SHA-256 written in inputs.json."
+  step: inputs
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guides-verify-inputs, locator: "js:L1-L2", quote_sha256: 61167953030730962f3d36cdabc7390b37add3d6c08158c186b773b092cc3078}
+- id: guides-refuse-a-changed-archive
+  text: "When an archive's bytes differ from its pin, the site's check stops with 'Archive differs from its pin'."
+  step: inputs
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guides-verify-inputs, locator: "js:L17", quote_sha256: be4e9c754b348a76a9f2af7dc13a0098426f80176c102602a154ff8dbf25d46b}
+- id: product-records-input-digests
+  text: "The product renderer records the template's and the blueprint's digests in .hopper-generation.json."
+  step: inputs
+  valid_from: "2026-09-26"
+  valid_to: null
+  cites:
+    - {source: product-renderer, locator: "ts:L180-L181", quote_sha256: 45b1bbc9e1f3d40ed3a74260556ed4e9a35bcf2394cad0f3378c0923c5a6a460}
+    - {source: terms-generation-record, locator: "json:L6-L7", quote_sha256: 7ab5fdfa31bbb106ccd3bf193b9516d0d0431d4754c8cbacf1e876f77923af31}
+- id: role-pack-records-digests
+  text: "Each Workforce role pack records its role-source, selected-map and selected-overlay digests in catalog/factory-source.json."
+  step: inputs
+  valid_from: "2026-08-09"
+  valid_to: null
+  cites:
+    - {source: workforce-map-factory, locator: "md:L52", quote_sha256: d6270fa19c0819bed9646c941c4356fcd18fa51f388ffe3eb9e6a2709e9aec57}
+- id: committed-bytes-only
+  text: "Hopper's shell-app factory reads only committed template bytes; uncommitted edits, installed dependencies and runtime state are not copied."
+  step: inputs
+  valid_from: "2026-10-14"
+  valid_to: null
+  cites:
+    - {source: factory-shell-applications, locator: "md:L42-L44", quote_sha256: d8cb5083a0dccf537366bb059408bb675143174552e90cf377293196f8cd8a02}
+- id: one-role-template
+  text: "The Workforce renderer renders its role products from one template folder, templates/role-product, and its role catalog."
+  step: template
+  valid_from: "2026-08-16"
+  valid_to: null
+  cites:
+    - {source: workforce-render, locator: "ts:L59", quote_sha256: f6ada953677be5ac666019400a6c6ecf6ca7d1e4d4dc831ceda6ce801c8e3a13}
+    - {source: workforce-renderer-agents, locator: "md:L8", quote_sha256: e498682ac24c10e8daf5e07389ea8c6e9dbe6c240def419110533272527c07f9}
+- id: template-placeholder
+  text: "The product template's instructions file starts with the placeholder line '# {{PRODUCT_NAME}} repository instructions'."
+  step: template
+  valid_from: "2026-07-31"
+  valid_to: null
+  cites:
+    - {source: product-template-agents, locator: "md:L1", quote_sha256: 110b11687fa0efa54fc8952ef64b7616bd3b4e7d8aba4c51d9db594d3cd1f63c}
+- id: unresolved-token-refused
+  text: "The product renderer refuses output that still holds a placeholder, with 'Product template contains an unresolved token.'"
+  step: template
+  valid_from: "2026-07-31"
+  valid_to: null
+  cites:
+    - {source: product-renderer, locator: "ts:L495-L498", quote_sha256: 1308c638de46df891b53cdb5a7effbeaa9c10aeded38a67f10b481df4048e7e6}
+- id: cfo-overlay
+  text: "The Workforce renderer copies the files in templates/specialized-overlays/cfo over its CFO product."
+  step: template
+  valid_from: "2026-08-16"
+  valid_to: null
+  cites:
+    - {source: workforce-cfo-overlay, locator: "ts:L34", quote_sha256: e0dcd6216fae0a71ebdcaeba924b2e6c3f80373e2424d26844e4d73eb658c479}
+- id: hooks-removed
+  text: "Git hooks, push gates, local enforcement and the scheduled local check job were removed from Hopper on 2026-11-14 by owner order."
+  step: template
+  valid_from: "2026-11-15"
+  valid_to: null
+  cites:
+    - {source: automation-conventions-agents, locator: "md:L38", quote_sha256: bbc67d6faa821e2f4869fb622b4d651f655a4b8007948ad246639f8e0553ac22}
+- id: renderer-three-carries-no-hooks
+  text: "Version 3.0.0 of the product renderer makes products with no git hook, push gate, gates.json or script that installs or runs one; products made by 2.x may carry them."
+  step: template
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: product-renderer, locator: "ts:L41-L43", quote_sha256: b8ed9c7323596a3fe375b5ae10b8ed38253742ef19e0997542a13cb7ebd212e5}
+- id: terms-record-lists-a-hook
+  text: "The Terms graph, made by product renderer 2.1.0, lists .githooks/pre-commit in its generation record."
+  step: template
+  valid_from: "2026-09-26"
+  valid_to: null
+  cites:
+    - {source: terms-generation-record, locator: "json:L3-L4", quote_sha256: a8b79d6931eff71b4c27df53ebcb05faca24c59a7305dd1480ccf15e688a954b}
+    - {source: terms-generation-record, locator: "json:L11", quote_sha256: a7db973f8842cd20d5a3daf16b609e6c32efef7c8471596a5709e72bc2af08a3}
+- id: reproducible-means-identical
+  text: "Reproducible Builds calls a build reproducible when anyone can recreate bit-by-bit identical copies from the same source code, build environment and build instructions."
+  step: render
+  valid_from: "2019-06-28"
+  valid_to: null
+  cites:
+    - {source: reproducible-builds-definition, locator: "md:L8-L10", quote_sha256: 4ca77b57895dad4cb1a298c7279d7d11c8712c0d12b4382a0b08f778aa916d7c}
+- id: timestamps-break-it-most
+  text: "Reproducible Builds names timestamps as the biggest source of reproducibility issues."
+  step: render
+  valid_from: "2024-08-23"
+  valid_to: null
+  cites:
+    - {source: reproducible-builds-timestamps, locator: "md:L7", quote_sha256: 06bc823651c3a2f76810d4ccb84a14cf78941cd68ef9f4d5ecffbdf749381276}
+- id: keys-sorted-before-digest
+  text: "The product renderer fingerprints a document as canonical JSON, with its keys sorted."
+  step: render
+  valid_from: "2026-07-23"
+  valid_to: null
+  cites:
+    - {source: product-renderer-canonical, locator: "ts:L23-L24", quote_sha256: 4c023c2782e28aa8c6e402b33e170be6f1a63e94c9269adbbaa319f5cad98b3b}
+    - {source: product-renderer-canonical, locator: "ts:L102", quote_sha256: a11b5dcc62143e39a962714fa458d4f64ea0867d7c9f0f1083815cadcb417074}
+- id: template-read-in-order
+  text: "The product renderer reads its template files in sorted order."
+  step: render
+  valid_from: "2026-07-31"
+  valid_to: null
+  cites:
+    - {source: product-renderer, locator: "ts:L461-L462", quote_sha256: d78d116d2782eaca07b4a67a19ae47f376e064344c1b45b792afa30de5151d33}
+- id: ascii-not-locale
+  text: "The Artifact Factory orders what it fingerprints in direct ASCII order and never by the host's locale."
+  step: render
+  valid_from: "2026-08-14"
+  valid_to: null
+  cites:
+    - {source: artifact-factory-readme, locator: "md:L46-L47", quote_sha256: 823ce3bd7a58fa292f450d5d7904daa341c3ad98560af454f34437f371410461}
+- id: date-from-the-source
+  text: "Reproducible Builds advises using a date that belongs to the source, taken from version control or a changelog, rather than the date of the build."
+  step: render
+  valid_from: "2024-08-23"
+  valid_to: null
+  cites:
+    - {source: reproducible-builds-timestamps, locator: "md:L24-L29", quote_sha256: 3d363312f825218460a2b0a6303f92f930127bcb8b6913405bbb24a32ad5eb15}
+- id: fixed-generated-at
+  text: "The Artifact Factory fixes its generated-at date as a constant in its code."
+  step: render
+  valid_from: "2026-08-14"
+  valid_to: null
+  cites:
+    - {source: artifact-factory-core, locator: "ts:L31", quote_sha256: f02544403c616e1d6d18cc0525edf9532ed10b21f67093ceeed8942c1ce0816e}
+- id: byte-identical-test
+  text: "The Business Factory has a test that its output is byte deterministic across independent state roots."
+  step: render
+  valid_from: "2026-08-14"
+  valid_to: null
+  cites:
+    - {source: business-factory-tests, locator: "ts:L33", quote_sha256: 4ee437233a639e9aa72ac83617fa614e98d4c11d70808cbbba167ddba991867f}
+- id: tree-digest-ignores-folder-name
+  text: "The Workforce renderer's tree digest is worked out from sorted paths, modes, byte lengths and file digests, and does not depend on the candidate folder's name."
+  step: render
+  valid_from: "2026-08-09"
+  valid_to: null
+  cites:
+    - {source: workforce-safe-rendering, locator: "md:L18", quote_sha256: a16c096d33e18c2aeff3d3df81acbb8729aff85780aba6a8a98e47078385ebca}
+- id: generation-record-contents
+  text: "The product renderer's generation record names the renderer, its version, the template, the template and blueprint digests, a rendered tree digest, and every file with its path, digest and mode."
+  step: manifest
+  valid_from: "2026-09-26"
+  valid_to: null
+  cites:
+    - {source: product-renderer, locator: "ts:L176-L187", quote_sha256: e9bf2630c4078e7a9d0ae2ba630f17b5eb0a352de4547479d211ab2543604f74}
+    - {source: terms-generation-record, locator: "json:L2-L8", quote_sha256: ce6fe5234e9123f4f8a165188345cb569b81e000318342848f92354ac7533f8f}
+- id: tree-digest-from-files
+  text: "The product renderer works out the rendered tree digest from every file's path, digest and mode."
+  step: manifest
+  valid_from: "2026-08-07"
+  valid_to: null
+  cites:
+    - {source: product-renderer, locator: "ts:L167-L172", quote_sha256: 30a8596addc70f851060cbbeb3794a3cbee093f2dc50ddb148c22820519ab24e}
+- id: per-file-ownership
+  text: "The Workforce renderer's v2 manifest is per-file ownership evidence: any local change to an owned file is drift and fails closed."
+  step: manifest
+  valid_from: "2026-08-09"
+  valid_to: null
+  cites:
+    - {source: workforce-safe-rendering, locator: "md:L28", quote_sha256: ea9cca419d9d35e95ebfe574e749c8fedc3dbcc0583a9ff2d69e99b9093ff604}
+- id: ownership-file
+  text: "The Workforce renderer's generation.ownership.json defaults unspecified paths to role ownership and is never renderer output."
+  step: manifest
+  valid_from: "2026-08-09"
+  valid_to: null
+  cites:
+    - {source: workforce-safe-rendering, locator: "md:L30", quote_sha256: 3cce914714d7ca85c0718163aea813ebb8872c197d43d0582c2713440b2392fc}
+- id: drifted-bytes-refused
+  text: "The product renderer refuses to provision over a renderer-owned file whose bytes have drifted, and names the file."
+  step: check
+  valid_from: "2026-07-31"
+  valid_to: null
+  cites:
+    - {source: product-renderer, locator: "ts:L625-L626", quote_sha256: 22b2b6a7786514ecf795cc9f0a4fada2d9512687ceabc155584c35b6defe9150}
+- id: unlisted-files-refused
+  text: "The product renderer refuses to provision a repository that holds files its manifest does not list."
+  step: check
+  valid_from: "2026-07-31"
+  valid_to: null
+  cites:
+    - {source: product-renderer, locator: "ts:L616", quote_sha256: 187aa6753ae6e8228d2be6aa947a27b494bddb827934ba76d65d245019894ccc}
+- id: kit-check-fails-the-exit-code
+  text: "The guide kit's check sets a failing exit code when a guide is invalid."
+  step: check
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guide-kit-cli, locator: "js:L61", quote_sha256: a08bde4b3a71ac9559ec7b228907b8b829285966e169d3ed02c629266a176cdd}
+- id: kit-new-never-overwrites
+  text: "The guide kit's new command refuses a destination that already exists, because author edits are never overwritten."
+  step: check
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guide-kit-cli, locator: "js:L16", quote_sha256: 25556d4189047f7679ffd123905e6ceba9f88d4f27459452b416ce78aa334e73}
+- id: assemble-refuses-existing-folder
+  text: "The Factory App's assembler refuses to assemble over a folder that already exists."
+  step: check
+  valid_from: "2026-08-20"
+  valid_to: null
+  cites:
+    - {source: factory-assemble, locator: "js:L27", quote_sha256: a0a36e58f71565d5617e917fc243915c48531250369f67e6a1a92253ad731fb5}
+- id: reconcile-changes-nothing
+  text: "The product renderer's reconcile command inspects the bytes it manages and reports drift or an upgrade without changing anything."
+  step: check
+  valid_from: "2026-08-07"
+  valid_to: null
+  cites:
+    - {source: product-command, locator: "ts:L207", quote_sha256: f7d117f513ddb39ce2ee734af34b65ae84a184dcc4dfde6ccb1b1439e188c73f}
+- id: checks-fail-closed
+  text: "The guide kit's checks fail closed: a missing owner checkout, receipt, digest or reason is a finding, never a pass, and a check is not loosened to admit a guide."
+  step: check
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guide-kit-agents, locator: "md:L23-L24", quote_sha256: 55b83ff595ffc1f7c0842aa5bbae041b60a4d776225262abf97c8d1115f945dc}
+- id: manifest-tool-names-each-file
+  text: "This guide's connector has a tool, check_factory_manifest, that compares a copy with the manifest its factory wrote, names each file that drifted, is missing, is not listed or changed mode, reads only what it is sent and changes nothing."
+  step: check
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-check-factory-manifest, locator: "ts:L1-L2", quote_sha256: 059f3ba5a4bc19bca4e70ff1def946dfc75301ad308522ddda0186bcb1a0e93b}
+    - {source: guides-check-factory-manifest, locator: "ts:L98-L100", quote_sha256: 24b27fd6249e427415280891d9b3501cd707f97f0dbfa438b3987d7f56477641}
+- id: renderer-whole-copy-fingerprint
+  text: "Hopper's product renderer fingerprints a whole copy, its renderedTreeDigest, from each file's path, fingerprint and mode, in order."
+  step: check
+  valid_from: "2026-08-07"
+  valid_to: null
+  cites:
+    - {source: product-renderer, locator: "ts:L167-L173", quote_sha256: 9ea49cc0583deccbfebaf93ac61c5bedafddfb2d0f93d14bc6721e1fa184214c}
+- id: manifest-tool-same-fingerprint
+  text: "check_factory_manifest works out a whole copy's fingerprint the way the product renderer works out its renderedTreeDigest, so a generation record's can be compared."
+  step: check
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-check-factory-manifest, locator: "ts:L3", quote_sha256: 7b4d48a84417e9cc7e17601f00a73b5fb4b932d69077f14e533d71bf9fd65a56}
+    - {source: guides-check-factory-manifest, locator: "ts:L47-L49", quote_sha256: 8356a600fe0b2a5508f80a2a4551cc0879df0b1d9f17de3c7a22851f111fa13d}
+- id: prove-keeps-receipts
+  text: "This site's prove script sends every worked example to the connector's own tool, keeps what came back beside the guide as a receipt, and publishes the guide on that receipt."
+  step: receipts
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guides-prove, locator: "ts:L1-L3", quote_sha256: 7059cc733f44a6fe534f8a42b7558ce3f5596113fa73a6c33bdc067ebb397059}
+- id: receipt-rewritten-on-change
+  text: "The prove script rewrites a receipt only when the guide or a result changed, so an unchanged guide costs one comparison."
+  step: receipts
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guides-prove, locator: "ts:L6", quote_sha256: 07509bb5675997090f2cfdd320ba7dfb7146f8aef1a7c737afc6012955a463c4}
+- id: apply-receipt-contents
+  text: "The Workforce renderer's apply receipt records the plan digest, the candidate digest and the time it was applied."
+  step: receipts
+  valid_from: "2026-08-09"
+  valid_to: null
+  cites:
+    - {source: workforce-render-safety, locator: "ts:L1101-L1105", quote_sha256: 39b303f51e28f6398047818c7db465fe83ce04fd59abfc790fbc9554918e2d03}
+- id: content-addressed-receipts
+  text: "Hopper's Key Pattern Library recommends executable plans, independent verification and content-addressed receipts when an agent must execute, recover and prove what happened."
+  step: receipts
+  valid_from: "2026-08-12"
+  valid_to: null
+  cites:
+    - {source: pattern-stateful-harness, locator: "json:L5", quote_sha256: e8d892ed05fecec22f94270aac67d9ad767540d3dc27c728faf70960c1d58d21}
+- id: change-the-template
+  text: "The product template says renderer-owned files must be changed in the product template and regenerated."
+  step: change
+  valid_from: "2026-07-31"
+  valid_to: null
+  cites:
+    - {source: product-template-agents, locator: "md:L12", quote_sha256: eeea1180db466bd1f8d5576583b85b9aaab597721004ce8382220e21addb5089}
+- id: own-work-after-generation
+  text: "The product template says product-specific domain evolution belongs in the product's repository after generation."
+  step: change
+  valid_from: "2026-07-31"
+  valid_to: null
+  cites:
+    - {source: product-template-agents, locator: "md:L13", quote_sha256: 0ecf1c8bae9e55c913dc0f7fa9b6e6487f5ea4341f9b8902409021b6ad652648}
+- id: derived-not-truth
+  text: "The Workforce renderer's rules say role products and packs are derived artifacts, never hand-edited truth."
+  step: change
+  valid_from: "2026-08-16"
+  valid_to: null
+  cites:
+    - {source: workforce-renderer-agents, locator: "md:L8", quote_sha256: e498682ac24c10e8daf5e07389ea8c6e9dbe6c240def419110533272527c07f9}
+- id: hand-repair-then-generator
+  text: "A Workforce role's thirty-one byte-identical procedures and stub helpers were repaired by hand, and a later change repaired the generator so no role inherits stub skills again."
+  step: change
+  valid_from: "2026-08-17"
+  valid_to: null
+  cites:
+    - {source: workforce-skill-practice, locator: "md:L24-L27", quote_sha256: b1f99274bb03dbd0668aa3415f3404ff50261a1053689669c9f790b4b4b0b32f}
+- id: extend-in-own-source
+  text: "Hopper's shell-app factory says to extend business behaviour in the app's own source and not to rerun creation over a developed app."
+  step: change
+  valid_from: "2026-10-14"
+  valid_to: null
+  cites:
+    - {source: factory-shell-applications, locator: "md:L62-L64", quote_sha256: 54a81e5064bfbdc46b1664c7ab62cbb23330666107ff5290bfe4ddf2af05fce5}
+- id: upgrade-by-candidate
+  text: "When a copy's generation differs from the factory's target, the product renderer's reconcile says to render and review the deterministic upgrade candidate, then apply it."
+  step: change
+  valid_from: "2026-08-07"
+  valid_to: null
+  cites:
+    - {source: product-renderer, locator: "ts:L339-L341", quote_sha256: 1034796fd817f2a8e990962ad027daebcd458f05c85ecc11d768f5b9bdb8598a}
+- id: render-into-a-candidate
+  text: "Hopper's automation rules render into an isolated candidate before any source-tree mutation."
+  step: change
+  valid_from: "2026-07-23"
+  valid_to: null
+  cites:
+    - {source: automation-conventions-agents, locator: "md:L16", quote_sha256: acf3a12c045a5fb89811c7bcc20a6e4925233c8e07e304ea74e7dc659c0ffe6c}
+- id: qualified-in-an-empty-folder
+  text: "The product template is qualified by rendering into an empty directory and comparing the generated bytes."
+  step: change
+  valid_from: "2026-07-31"
+  valid_to: null
+  cites:
+    - {source: incubator-product-template, locator: "json:L49-L50", quote_sha256: 566ab576b8e0f1e871d32cda30448be41e3b31c537c9629fbf1b8872cf0f647d}

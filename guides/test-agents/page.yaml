@@ -1,14 +1,14 @@
 # How the page shows this guide. The Guide Kit does not read this file.
 position: 6
 colour: pink
-gets: "A scoreboard that says which agent, set up which way, does your tasks right"
-makes: {label: "Your tests", note: "run by every agent"}
+gets: "A scoreboard that says which agent, set up which way, does your tasks right, and whether your guide helped"
+makes: {label: "Your tests", note: "run by every agent, with and without the guide"}
 from:
-  - A connector or a skill
+  - A connector, a skill or a guide
   - Five or more things people really ask
 to:
   - {label: Tasks, note: each with an answer you can check}
-  - {label: Runs, note: one for each agent and way}
+  - {label: Clean runs, note: one for each agent and way, with and without the guide}
   - {label: Grades, note: one for each run}
   - {label: A scoreboard, note: who did it right}
 steps:
@@ -16,28 +16,30 @@ steps:
     does: "Collect five or more requests people really make, in their own words."
     show: {path: guides/makeaguide/evals.yaml, after: "- id: find-guide", lines: 3}
   - chapter: answers
-    does: "Beside each task, name the tool you expect and the facts that must hold in the result."
+    does: "Name the tool each task expects and the facts its result must hold."
     show: {path: guides/makeaguide/evals.yaml, after: "- id: read-steps", lines: 9}
   - chapter: ways
-    does: "Pick the agents and the ways to compare, and change one thing between any two."
+    does: "Pick agents and ways that differ by one thing, and run a baseline without the guide."
+    show: {path: guides/test-agents/decisions/ways.s0, after: "system BaselineTest", lines: 8}
   - chapter: clean
-    does: "Give every run an empty folder and only the connectors its way allows."
+    does: "Give every run a clean sheet: a fresh container or empty folder, with only its way's connectors."
+    show: {path: proof/entry.sh, after: "# The only thing from the computer", lines: 3}
   - chapter: run
     does: "Start each agent from a command, with the task as its request and nobody typing."
     run: 'claude -p "Which notes mention the lease?" --mcp-config notes.json --strict-mcp-config --output-format json'
   - chapter: record
-    does: "Save what each run printed, then list every tool call with what it was given and what came back."
+    does: "Save what each run printed, and every tool call with its input and result."
     show: {path: guides/test-agents/tasks.yaml, after: "calls:", lines: 11}
   - chapter: grade
     does: "Hold each run against what you said must be true. The path it took does not count."
     show: {path: guides/test-agents/evals.yaml, after: "- id: wrong-answer", lines: 9}
   - chapter: read
-    does: "Open every failure and some passes, and find what the agent did before it went wrong."
+    does: "Read every failure and some passes to find where the agent went wrong."
   - chapter: board
-    does: "Show passed out of run for every agent and way, failures included, with the date and versions."
+    does: "Show passed out of run for every agent and way, with and without the guide, failures included."
 keep:
   - "Tests in people's own words, with some held out"
-  - A transcript and a grade for every run
-  - "A scoreboard by agent and way, failures included"
+  - A transcript, a receipt row and a grade for every run
+  - "A scoreboard by agent and way, with and without the guide, failures included"
   - The commands that run it all again after a change
-words: [run, way, transcript, grader, scoreboard, tool-call, held-out-test, test, tool, agent, connector, skill, plugin]
+words: [run, way, baseline, clean-sheet, transcript, grader, scoreboard, tool-call, held-out-test, test, tool, agent, connector, skill, plugin, decision, rail, trap]

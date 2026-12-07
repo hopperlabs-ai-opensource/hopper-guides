@@ -50,4 +50,4 @@ At the end: One checked guide folder, published as a page, a plain-text copy, a 
 
 By HopperLabs, under Creative Commons Attribution 4.0 International (CC BY 4.0): see [LICENSE](../../LICENSE) and, for how to give credit, [NOTICE](../../NOTICE).
 
-Made from commit `9f9faae0bffa539e9089590fe2c5ae20c53cd52b` of the guides; do not edit it here, the next edition replaces it.
+Made from commit `2175b129cdf682293fdbc441c3ef3ec7371e4711` of the guides; do not edit it here, the next edition replaces it.

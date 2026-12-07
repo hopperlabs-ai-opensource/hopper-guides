@@ -23,7 +23,15 @@
     "content_type": "text/markdown",
     "byte_length": 38734,
     "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule.",
-    "type": "documentation"
+    "type": "documentation",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "anthropic",
+      "set": "platform-agents-and-tools",
+      "page": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "capture_digest": "sha256:589657c0ed125f3f3a21f2a12d4d3ed65cd774c065e6595bd045d2f43f6f90b8",
+      "captured_at": "2026-12-07T09:33:17Z"
+    }
   },
   {
     "id": "claude-review-criteria",
@@ -49,7 +57,15 @@
     "content_type": "text/markdown",
     "byte_length": 25089,
     "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule.",
-    "type": "specification"
+    "type": "specification",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "mcp",
+      "set": "revision-2026-07-28",
+      "page": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+      "capture_digest": "sha256:e4fcffe263254cb7cc6b95854436091a541e77ea88cd53431ab26f9e2429f9b7",
+      "captured_at": "2026-12-07T09:33:24Z"
+    }
   },
   {
     "id": "mcp-schema",
@@ -62,7 +78,15 @@
     "content_type": "text/markdown",
     "byte_length": 216694,
     "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule.",
-    "type": "specification"
+    "type": "specification",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "mcp",
+      "set": "revision-2026-07-28",
+      "page": "https://modelcontextprotocol.io/specification/2026-07-28/schema",
+      "capture_digest": "sha256:df0480d13643610b23d5b13d5df4d4996630d947b7674f97ee472ce7294da226",
+      "captured_at": "2026-12-07T09:33:18Z"
+    }
   },
   {
     "id": "openai-function-calling",
@@ -88,32 +112,104 @@
     "content_type": "text/markdown",
     "byte_length": 4643,
     "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule.",
-    "type": "documentation"
+    "type": "documentation",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "openai",
+      "set": "plugins",
+      "page": "https://developers.openai.com/plugins/plan/tools",
+      "capture_digest": "sha256:c0cb4c691004aeddd3c624d508ee858278e3616fbac878d8ce80f45d45f0557a",
+      "captured_at": "2026-12-07T09:33:50Z"
+    }
   },
   {
     "id": "claude-code-mcp",
     "title": "Connect Claude Code to tools via MCP",
     "publisher": "code.claude.com",
     "url": "https://code.claude.com/docs/en/mcp.md",
+    "type": "documentation",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "anthropic",
+      "set": "claude-code",
+      "page": "https://code.claude.com/docs/en/mcp",
+      "capture_digest": "sha256:1e0841ccf9f112aaccdc839104b9c7055b4c5eadae8b1f58f48c969808e62338",
+      "captured_at": "2026-12-07T09:35:06Z"
+    },
     "final_url": "https://code.claude.com/docs/en/mcp.md",
-    "retrieved_at": "2026-12-06T10:32:53.790Z",
-    "sha256": "6c49c6d48f5e5e07051968231c9526958f75428cca8d217b4a4fb5279d90ae1f",
+    "retrieved_at": "2026-12-07T10:24:56.736Z",
+    "sha256": "1e0841ccf9f112aaccdc839104b9c7055b4c5eadae8b1f58f48c969808e62338",
     "content_type": "text/markdown",
-    "byte_length": 188913,
-    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule.",
-    "type": "documentation"
+    "byte_length": 191097,
+    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
   },
   {
     "id": "codex-mcp",
     "title": "Model Context Protocol",
     "publisher": "learn.chatgpt.com",
-    "url": "https://learn.chatgpt.com/docs/extend/mcp.md?surface=cli",
-    "final_url": "https://learn.chatgpt.com/docs/extend/mcp.md?surface=cli",
-    "retrieved_at": "2026-12-06T10:32:53.837Z",
-    "sha256": "12266629489c323c218c3b360db305144863b901b80b4e70b53924825ecc56e4",
+    "url": "https://learn.chatgpt.com/docs/extend/mcp.md",
+    "type": "documentation",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "openai",
+      "set": "codex",
+      "page": "https://learn.chatgpt.com/docs/extend/mcp",
+      "capture_digest": "sha256:6dc94692c76541d27e25c874cfe33b7bd9370c950880bbb0ec6b507de725f24c",
+      "captured_at": "2026-12-07T09:33:11Z"
+    },
+    "final_url": "https://learn.chatgpt.com/docs/extend/mcp.md",
+    "retrieved_at": "2026-12-07T10:24:56.827Z",
+    "sha256": "6dc94692c76541d27e25c874cfe33b7bd9370c950880bbb0ec6b507de725f24c",
     "content_type": "text/markdown",
-    "byte_length": 28321,
-    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule.",
-    "type": "documentation"
+    "byte_length": 31950,
+    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
+  },
+  {
+    "id": "connector-shared-tools",
+    "title": "Hopper Guides connector: the tools every guide shares",
+    "publisher": "HopperLabs",
+    "url": "https://github.com/hopperlabs-ai-public-site/hopperlabs-experience-guides/blob/7bbb1a316088120d09778b725de1a9b2eea9a7ab/hopperlabs-experience-guides-connector/src/tools/shared.ts",
+    "type": "repository-file",
+    "repository": "hopperlabs-ai-public-site/hopperlabs-experience-guides",
+    "commit": "7bbb1a316088120d09778b725de1a9b2eea9a7ab",
+    "path": "hopperlabs-experience-guides-connector/src/tools/shared.ts",
+    "access": "private repository: readers outside HopperLabs cannot open the address",
+    "retrieved_at": "2026-12-07T12:00:00.000Z",
+    "sha256": "8735b06fb6265d9e3a52c08634d751304cc556a119921842f2174a85dd685a04",
+    "content_type": "text/plain",
+    "byte_length": 11358,
+    "sha256_scope": "The exact bytes of the file at that commit (git show <commit>:<path>). This observation does not date or attest any legal rule."
+  },
+  {
+    "id": "connector-tool-list",
+    "title": "Hopper Guides connector: which tools each connector offers",
+    "publisher": "HopperLabs",
+    "url": "https://github.com/hopperlabs-ai-public-site/hopperlabs-experience-guides/blob/7bbb1a316088120d09778b725de1a9b2eea9a7ab/hopperlabs-experience-guides-connector/src/tools/index.ts",
+    "type": "repository-file",
+    "repository": "hopperlabs-ai-public-site/hopperlabs-experience-guides",
+    "commit": "7bbb1a316088120d09778b725de1a9b2eea9a7ab",
+    "path": "hopperlabs-experience-guides-connector/src/tools/index.ts",
+    "access": "private repository: readers outside HopperLabs cannot open the address",
+    "retrieved_at": "2026-12-07T12:00:00.000Z",
+    "sha256": "b469d0aa165db1e7bda842f662e7d58bc6f043244ab30a35df825f97a2435ff4",
+    "content_type": "text/plain",
+    "byte_length": 2070,
+    "sha256_scope": "The exact bytes of the file at that commit (git show <commit>:<path>). This observation does not date or attest any legal rule."
+  },
+  {
+    "id": "connector-check-tools",
+    "title": "Hopper Guides connector: the check_tools tool",
+    "publisher": "HopperLabs",
+    "url": "https://github.com/hopperlabs-ai-public-site/hopperlabs-experience-guides/blob/7bbb1a316088120d09778b725de1a9b2eea9a7ab/hopperlabs-experience-guides-connector/src/tools/check-tools.ts",
+    "type": "repository-file",
+    "repository": "hopperlabs-ai-public-site/hopperlabs-experience-guides",
+    "commit": "7bbb1a316088120d09778b725de1a9b2eea9a7ab",
+    "path": "hopperlabs-experience-guides-connector/src/tools/check-tools.ts",
+    "access": "private repository: readers outside HopperLabs cannot open the address",
+    "retrieved_at": "2026-12-07T12:00:00.000Z",
+    "sha256": "dd5081e54efee0ee846aaf5fb2f89579318c27e8a92a951a89e1f7852a96036e",
+    "content_type": "text/plain",
+    "byte_length": 6669,
+    "sha256_scope": "The exact bytes of the file at that commit (git show <commit>:<path>). This observation does not date or attest any legal rule."
   }
 ]

@@ -1,9 +1,11 @@
 {
   "name": "hopper-guides",
-  "version": "0.1.0",
-  "description": "Six guides on making your product usable by AI agents, each with its skill, and one connector with the tools that check your work.",
+  "version": "0.1.0+67ee819ead19",
+  "description": "Eleven guides on making your product usable by AI agents, each with its skill, and one connector with the tools that check your work.",
   "author": {
     "name": "HopperLabs"
   },
-  "homepage": "https://makeaguide.guides.hopperlabs.ai/agents"
+  "homepage": "https://makeaguide.guides.hopperlabs.ai/agents",
+  "repository": "https://github.com/hopperlabs-ai-opensource/hopper-guides",
+  "license": "CC-BY-4.0"
 }

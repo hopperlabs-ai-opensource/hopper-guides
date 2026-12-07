@@ -1,42 +1,53 @@
 - id: h3c
   term: H3C
-  definition: Hopper combined with Clerk, Convex, and Cloudflare, alongside Vercel and Stripe, as one coherent operating stack that replaces brittle SaaS glue.
+  definition: Hopper plus Clerk, Convex and Cloudflare, with Vercel and Stripe beside them, as one stack to run a business on.
   also: [hopperworks, integration-platform, prosource]
-  sources: [prosource-home, clerk-docs]
+  sources: [h3c-site-readme]
 - id: hopperworks
   term: HopperWorks
-  definition: The unified operating desk where MarketGraph product-market-fit signals become structured backlog items and human-approved commercial changes.
-  also: [marketgraph, flywheel, kpi]
-  sources: [prosource-home]
+  definition: The desk where members see their apps and plan, and where changes to a business are staged as proposals for a person to approve.
+  also: [proposal, marketgraph, flywheel]
+  sources: [desk-readme, playbook-flywheel]
 - id: marketgraph
   term: MarketGraph
-  definition: The cohort and product-market-fit telemetry plane that surfaces adoption, pricing friction, and conversion opportunities into HopperWorks.
+  definition: The graph that finds commercial opportunities and measures demand, pricing, conversion and retention, and may only propose, never approve or switch anything on.
   aliases: [MarketGraph PMF]
-  also: [hopperworks, flywheel, kpi]
-  sources: [prosource-home]
+  also: [proposal, hopperworks, flywheel]
+  sources: [marketgraph-readme, h3c-site-content]
 - id: integration-platform
   term: Integration Platform
-  definition: The universal observation and human-confirmed mutation bus connecting local 127.0.0.1 Hopper apps, cloud services, and AI agents.
+  definition: The hub through which every Hopper app, bot and agent uses a connection built once, each able to do only what it was given, with every call journalled and receipted.
   also: [h3c, custody-boundary]
-  sources: [prosource-home, mcp-tools]
+  sources: [integration-platform-readme, integration-platform-architecture]
 - id: flywheel
   term: Flywheel
-  definition: The closed loop from Product Development through MarketGraph PMF, HopperWorks, and H3C plus HopperBot execution back into audited KPIs.
+  definition: The loop from Product Development through MarketGraph, HopperWorks, and H3C with the HopperBot workforce, to KPIs and round again.
   also: [marketgraph, hopperworks, kpi]
-  sources: [prosource-home]
+  sources: [h3c-site-content]
 - id: kpi
   term: KPI
-  definition: A measured business outcome—such as retention, conversion, margin floor, or weekly credit burn—used to verify each flywheel cycle.
+  definition: A number a business is measured by, such as MRR, retention, gross margin, CAC payback or cash runway, read with its denominator and the window it covers.
   aliases: [Key Performance Indicator]
   also: [flywheel, marketgraph]
-  sources: [prosource-home]
+  sources: [playbook-flywheel]
 - id: prosource
   term: ProSource
-  definition: HopperLabs' commercial source kits and self-hosting deployments unlocked starting at the $200/mo Premium Business Builder tier and included in Ultra and Enterprise.
-  also: [h3c, custody-boundary]
-  sources: [prosource-home]
+  definition: HopperLabs' commercial kits and H3C reference blueprints, granted by the prosource_kits feature of Premium and Ultra.
+  also: [h3c, feature]
+  sources: [hopperlabs-business-file, hopperlabs-money-policy]
 - id: custody-boundary
   term: Custody boundary
-  definition: The separation keeping raw API keys and OAuth tokens on 127.0.0.1 or a private thin runner while Convex stores only credential-free state.
+  definition: The line between where a credential is kept, a vault or the Connectors service, and everything that only uses it; code, builds, pages, the hub and agents never hold one.
   also: [integration-platform, h3c]
-  sources: [convex-docs, cloudflare-workers]
+  sources: [integration-platform-architecture, desk-readme, hopperworks-hosted-vault]
+- id: feature
+  term: Feature
+  definition: Something a plan grants, by name, such as prosource_kits; a product checks the feature, never the plan's name.
+  aliases: [entitlement]
+  also: [prosource, h3c]
+  sources: [hopperlabs-business-file, hopperlabs-money-policy]
+- id: proposal
+  term: Proposal
+  definition: A change staged with its evidence for a person to approve; it changes nothing until approved, and an agent never approves its own.
+  also: [hopperworks, marketgraph]
+  sources: [marketgraph-pmf-rules, playbook-flywheel]

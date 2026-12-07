@@ -4,7 +4,7 @@
 
 As few as finish the requests you wrote down. Anthropic's article says more tools do not always lead to better outcomes. OpenAI suggests fewer than 20 available at the start of a turn, and calls that a soft suggestion.
 
-Every tool is one more thing the agent has to choose between. This site's connector has five shared tools, and each guide adds one of its own.
+Every tool is one more thing the agent has to choose between. On this site, each guide's connector offers seven shared tools and that guide's own.
 
 ## What should I leave out?
 

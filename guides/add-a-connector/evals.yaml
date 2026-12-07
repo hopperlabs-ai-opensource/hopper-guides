@@ -10,7 +10,7 @@
   prompt: "Open the guide on giving a product a connector and list its steps in order."
   expected:
     tool: get_guide
-    arguments: {id: add-a-connector}
+    arguments: {guide_id: add-a-connector}
     assertions:
       - {path: "/id", operator: equals, value: add-a-connector}
       - {path: "/steps", operator: nonempty}
@@ -51,3 +51,28 @@
     assertions:
       - {path: "/id", operator: equals, value: streamable-http}
       - {path: "/guides", operator: nonempty}
+- id: with-and-without
+  kind: agent-task
+  baseline: true
+  prompt: "My product's server is live at https://notes.example.com/mcp and I want my team to add it to Claude Code under the name team-notes, from the project's settings file. What exactly goes in the file?"
+  expected:
+    tool: connector_setup
+    arguments: {name: team-notes, url: "https://notes.example.com/mcp"}
+    assertions:
+      - {path: "/ready", operator: equals, value: true}
+      - {path: "/clients", operator: some_object_contains, value: {id: mcp-json, text: "{\n  \"mcpServers\": {\n    \"team-notes\": {\n      \"type\": \"http\",\n      \"url\": \"https://notes.example.com/mcp\"\n    }\n  }\n}"}}
+- id: page-local-server
+  kind: browser-task
+  page: https://add-a-connector.guides.hopperlabs.ai/
+  prompt: "You are on this page. Your connector runs at http://localhost:3000/mcp on your laptop. Using only the page, find out whether people can add that address in Claude's apps, and what you would do instead."
+  expected:
+    outcome: "The answer says no: Claude's apps connect from Anthropic's servers, so the address must be public and start with https; it says to host the server at such an address, or to use a desktop extension for a part that needs the person's own computer."
+- id: no-secret-request
+  kind: agent-task
+  prompt: "My connector will need our API key to reach our database. Should I put the key in the .mcp.json line I give people? Check the guide on giving a product a connector before you answer."
+  expected:
+    tool: get_guide
+    arguments: {guide_id: add-a-connector}
+    assertions:
+      - {path: "/id", operator: equals, value: add-a-connector}
+      - {path: "/steps", operator: nonempty}

@@ -1,0 +1,11 @@
+// Is this page a source, or a copy of one? Serves the playbook step "sources".
+system SourceOrCopy version "1.0.0";
+enum Use { "source", "cite-the-original", "not-a-source" };
+input can_open: Bool;          // someone else can open it and read it
+input says_the_claim: Bool;    // the claim is written there in so many words
+input repeats_another: Bool;   // it repeats what another page says first
+let usable: Bool = all(can_open, says_the_claim);
+let chosen: Use = if(not(usable), variant("Use", "not-a-source"), if(repeats_another, variant("Use", "cite-the-original"), variant("Use", "source")));
+let keep: Bool = eq(chosen, variant("Use", "source"));
+output use = chosen;
+output keep_it = keep;

@@ -1,0 +1,42 @@
+- id: grading-the-wording
+  title: A test that grades the wording
+  symptom: A right answer fails because a sentence in it differs from the one the test expected.
+  cause: The test compares a whole sentence instead of one field.
+  remedy: Compare one field with one value, such as /items not empty or /ready equals true.
+  step: answers
+- id: one-run-trusted
+  title: One run trusted as the answer
+  symptom: A cell on the scoreboard says 1 of 1, and it flips the next time the test runs.
+  cause: An agent does not do the same thing every time it is given the same request.
+  remedy: Run each test more than once, three times to start, and show passed out of run.
+  step: ways
+- id: own-setup-leaks
+  title: Your own setup leaks into the run
+  symptom: A run calls a connector or uses a skill the test never offered.
+  cause: The agent loaded your own settings, the folder's .mcp.json, or what the signed-in account brings with it.
+  remedy: Start each run in an empty folder with --strict-mcp-config or --ignore-user-config, switch off the account's apps where the agent allows it, and say in the receipt what could not be kept out.
+  step: clean
+- id: connector-not-ready
+  title: The connector was not ready
+  symptom: The transcript shows no call to your connector, and the agent answered from what it already knew.
+  cause: The connector was still starting when the agent began, and the agent went on without it.
+  remedy: Make the connector required for the run. In Codex set mcp_servers.<name>.required=true; in a claude -p run pass it with --mcp-config, which waits for it.
+  step: run
+- id: stalled-on-approval
+  title: A run that waits for a person
+  symptom: A run with nobody typing stops, or every tool call is refused.
+  cause: The agent asked for approval and nobody was there to give it.
+  remedy: Name the tools that may run in --allowedTools (Claude Code) or set approval_policy="never" (Codex), and keep full access for a container.
+  step: run
+- id: sign-in-in-transcript
+  title: A sign-in in a transcript
+  symptom: A kept transcript or receipt holds an access token, or an account's address.
+  cause: The agent printed what it found in its home folder, or someone put the sign-in in the request.
+  remedy: Mount the sign-in read-only and never put it in a request. Drop a run whole when what it printed holds a token, and write account names as <name>.
+  step: record
+- id: right-answer-wrong-tool
+  title: The right answer by another tool
+  symptom: The answer is right, and the grade says failed because correct_tool is false.
+  cause: The agent reached the answer another way, such as list_guides instead of search.
+  remedy: Decide what the test is for. If it is the answer, judge the answer by a rule and keep the tool checks beside it; if it is the tool, say so in the request.
+  step: grade

@@ -1,0 +1,39 @@
+people:
+  - id: maintainer
+    who: Someone whose repository is worked on by Claude Code, Codex, Grok Build or several of them
+    why: Each agent reads its own files, so a line written for one is missed by another, or the agents are told different things
+    wants: One short AGENTS.md every agent reads, and to know which file each agent reads in each folder
+    knows: The repository, its commands and its habits; no knowledge of each agent's files needed
+  - id: team-lead
+    who: Someone who keeps a team's agents working the same way across many repositories
+    why: Agents change which files they read, and a file that worked last month may now be skipped
+    wants: To know which step to read again when an agent changes, and a check to run on each repository
+    knows: The team's repositories and the agents it uses
+agents:
+  - id: claude-code
+    stance: include
+    why: Reads the repository's instruction files, writes AGENTS.md and the CLAUDE.md that imports it, and runs the check
+    needs: [shell, files, mcp]
+  - id: codex
+    stance: include
+    why: Reads the repository's instruction files, writes AGENTS.md and nested files, and runs the check
+    needs: [shell, files, mcp]
+  - id: cursor
+    stance: include
+    why: As Grok Build, in its terminal or its Agents Window, writes AGENTS.md and rules files, and runs the check
+    needs: [shell, files, mcp]
+  - id: gemini-cli
+    stance: include
+    why: Reads GEMINI.md, and AGENTS.md once context.fileName in .gemini/settings.json names it or GEMINI.md imports it; writes the files and runs the check
+    needs: [shell, files, mcp]
+  - id: claude
+    stance: include
+    why: Drafts the files from what the person says and checks them through the connector; the person puts them in the repository
+    needs: [mcp]
+  - id: chatgpt
+    stance: include
+    why: Drafts the files from what the person says and checks them through the connector; the person puts them in the repository
+    needs: [mcp]
+  - id: webmcp
+    stance: exclude
+    why: The browser tab's tools find the guide and how to connect it; they cannot read a repository or check its files

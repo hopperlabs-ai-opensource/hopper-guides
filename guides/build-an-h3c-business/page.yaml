@@ -1,37 +1,37 @@
 # How the page shows this guide. The Guide Kit does not read this file.
 position: 7
 colour: teal
-gets: A governed H3C business running on HopperWorks, MarketGraph PMF, KPIs, and Integration Platform
-makes: {label: "An H3C stack", note: "one closed loop"}
+gets: A business on H3C, with its changes approved by people and measured by KPIs
+makes: {label: "An H3C business", note: "one closed loop"}
 from:
-  - A product or local Hopper app you want to commercialize
-  - Clerk, Convex, Cloudflare, Vercel, and Stripe accounts
+  - A product you want to sell
+  - Clerk, Convex, Cloudflare, Vercel and Stripe accounts, each signed in through its own program
 to:
-  - {label: Unified auth & billing, note: Clerk + Stripe entitlements}
-  - {label: Credential-free state, note: Convex + 127.0.0.1 secrets}
-  - {label: Edge & web sites, note: Cloudflare + Vercel with strict CSP}
-  - {label: Closed flywheel, note: MarketGraph PMF -> HopperWorks -> KPIs}
+  - {label: Sign-in and billing, note: Clerk, with Stripe for one-time buys}
+  - {label: The desk's state, note: Convex, credentials in a vault}
+  - {label: Pages, note: Cloudflare and Vercel, with a fingerprint}
+  - {label: The loop, note: MarketGraph to HopperWorks to KPIs}
 steps:
   - chapter: stack
-    does: Pick your H3C ladder tier from Free ($0) through Premium ($200 ProSource Entry) and Ultra ($500).
-    show: {path: guides/build-an-h3c-business/guide.yaml, after: "id: build-an-h3c-business", lines: 5}
+    does: Choose a tier by the features it grants, from Free to Ultra; ProSource kits start at Premium, $200 a month.
+    show: {path: guides/build-an-h3c-business/decisions/stack.s0, after: "system H3cPlan", lines: 16}
   - chapter: identity
-    does: Wire Clerk passkeys, Organizations, and Clerk Billing alongside Stripe one-time purchases, checking features not plan names.
+    does: Sign members in with Clerk by emailed code or passkey, bill memberships through Clerk and one-time purchases through Stripe.
   - chapter: state
-    does: Deploy Convex reactive state and keep raw provider OAuth tokens strictly on 127.0.0.1 or your VPC.
+    does: Run the desk on Convex, trusting Clerk's session token, with every credential kept in a vault, never pasted.
   - chapter: edge
-    does: Package static Cloudflare Assets and Vercel web hubs with strict headers and SHA-256 site markers.
+    does: Serve pages from Cloudflare and Vercel with security headers and a fingerprint of the live build.
   - chapter: integration
-    does: Connect local apps and cloud workflows through Integration Platform with read-first observation and human approval gates.
+    does: Connect services once through Integration Platform, and decide which changes wait for a person.
+    show: {path: guides/build-an-h3c-business/decisions/integration.s0, after: "system ChangeGate", lines: 20}
   - chapter: flywheel
-    does: Route MarketGraph PMF signals into HopperWorks so human-approved briefs guide H3C and HopperBot execution.
+    does: Stage MarketGraph's findings as proposals in HopperWorks for a person to approve; agents never approve their own.
   - chapter: kpis
-    does: Verify every deployment, measure KPI outcomes, and check readiness with the H3C readiness tool.
+    does: Measure MRR, retention, margin, CAC payback and runway, and check readiness, then prove each part live.
     show: {path: connector/src/tools/h3c-readiness.ts, after: "export const h3cReadinessCheckTool = tool({", lines: 8}
-    run: "bun run check && bun run brand"
 keep:
-  - One H3C stack across Hopper, Clerk, Convex, Cloudflare, Vercel, and Stripe
-  - Strict local custody for raw secrets on 127.0.0.1
-  - Human-approved commercial mutations inside HopperWorks
-  - Audited KPI telemetry feeding the next product cycle
-words: [h3c, hopperworks, marketgraph, integration-platform, flywheel, kpi, prosource, custody-boundary]
+  - One business file that holds every plan, price, credit and feature
+  - Credentials kept in a vault, and never asked for in a message
+  - Changes to money and releases approved by a person
+  - KPIs read with their denominators, feeding the next round
+words: [h3c, feature, hopperworks, marketgraph, proposal, integration-platform, custody-boundary, flywheel, kpi, prosource, decision, rail, trap, receipt, connector, agent]

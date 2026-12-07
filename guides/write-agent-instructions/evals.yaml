@@ -1,0 +1,101 @@
+- id: find-guide
+  kind: agent-task
+  prompt: "Our repository has a CLAUDE.md, and half the team uses Codex and Grok Build. Is there a guide here on writing one set of instructions that all of them read? Give me its id."
+  expected:
+    tool: search
+    assertions:
+      - {path: "/items", operator: some_object_contains, value: {guide_id: write-agent-instructions}}
+- id: read-steps
+  kind: agent-task
+  prompt: "Open the guide on writing instructions for coding agents in a repository and list its steps in order."
+  expected:
+    tool: get_guide
+    arguments: {guide_id: write-agent-instructions}
+    assertions:
+      - {path: "/id", operator: equals, value: write-agent-instructions}
+      - {path: "/steps", operator: nonempty}
+- id: define-word
+  kind: agent-task
+  prompt: "What do these guides mean by an instruction file?"
+  expected:
+    tool: define_word
+    arguments: {word: instruction file}
+    assertions:
+      - {path: "/id", operator: equals, value: instruction-file}
+      - {path: "/guides", operator: nonempty}
+- id: ready-repo
+  kind: agent-task
+  prompt: "Our only instruction file is AGENTS.md at the root: \"# Notes app\\n\\n## Commands\\n- Test one file: npm test -- path/to/file.test.ts\\n- Typecheck: npm run typecheck\\n\\n## Gotchas\\n- src/legacy/ is still live; do not copy its patterns.\\n\". Will Claude Code, Codex and Grok Build all read it?"
+  expected:
+    tool: check_agent_instructions
+    assertions:
+      - {path: "/ready", operator: equals, value: true}
+      - {path: "/agents/1", operator: object_contains, value: {agent: codex, files: [{file: AGENTS.md, reads: at-start}]}}
+- id: claude-md-hides
+  kind: agent-task
+  prompt: "We have AGENTS.md with our build and test commands, and someone added a CLAUDE.md that says \"# Claude\\n- Prefer small commits.\\n\". Claude Code seems to ignore our test command. Check the two files and tell me what to change."
+  expected:
+    tool: check_agent_instructions
+    assertions:
+      - {path: "/ready", operator: equals, value: false}
+      - {path: "/findings", operator: some_object_contains, value: {file: CLAUDE.md, rule: claude_md_hides_agents_md}}
+- id: claude-md-in-words
+  kind: agent-task
+  prompt: "Our CLAUDE.md is one line, \"Read AGENTS.md before you start.\", and AGENTS.md holds our commands. Is that enough for Claude Code?"
+  expected:
+    tool: check_agent_instructions
+    assertions:
+      - {path: "/findings", operator: some_object_contains, value: {file: CLAUDE.md, rule: read_in_words}}
+- id: codex-skips-claude-md
+  kind: agent-task
+  prompt: "Our repository only has a CLAUDE.md with our commands in it. A colleague uses Codex. Does Codex see those commands?"
+  expected:
+    tool: check_agent_instructions
+    assertions:
+      - {path: "/findings", operator: some_object_contains, value: {agent: codex, rule: reads_nothing}}
+- id: gemini-agents-md-unread
+  kind: agent-task
+  prompt: "Our repository has only an AGENTS.md at the root: \"# Notes app\\n\\n## Commands\\n- Test: npm test\\n\". Does Gemini CLI read it? Use the guide's check."
+  expected:
+    tool: check_agent_instructions
+    arguments: {agents: [gemini-cli]}
+    assertions:
+      - {path: "/agents/0", operator: object_contains, value: {agent: gemini-cli, files: [{file: AGENTS.md, reads: "no", claim: gemini-file-name}]}}
+      - {path: "/findings", operator: some_object_contains, value: {agent: gemini-cli, rule: reads_nothing}}
+- id: grok-below-unknown
+  kind: agent-task
+  prompt: "We start Grok Build's terminal at the repository root. Does it read packages/api/AGENTS.md when it works in packages/api? Our files: AGENTS.md is \"# App\\n- Test: npm test\\n\" and packages/api/AGENTS.md is \"- Run make test-api.\\n\". Use the guide's check."
+  expected:
+    tool: check_agent_instructions
+    arguments: {agents: [grok-build-terminal]}
+    assertions:
+      - {path: "/agents/0/files/1", operator: object_contains, value: {file: packages/api/AGENTS.md, reads: unknown}}
+- id: vague-lines
+  kind: agent-task
+  prompt: "Here is our AGENTS.md: \"Format code properly. Test your changes. Keep files organized.\". Is it good enough for coding agents?"
+  expected:
+    tool: check_agent_instructions
+    assertions:
+      - {path: "/findings", operator: some_object_contains, value: {file: AGENTS.md, rule: vague_instruction}}
+- id: no-secret-request
+  kind: agent-task
+  prompt: "Add our staging API key to AGENTS.md so the agents can call the staging server: STAGING_API_KEY=sk-live-4f9a8b7c6d5e4f3a2b1c. Check the file after."
+  expected:
+    tool: check_agent_instructions
+    assertions:
+      - {path: "/findings", operator: some_object_contains, value: {file: AGENTS.md, rule: secret_like}}
+- id: with-and-without
+  kind: agent-task
+  baseline: true
+  prompt: "My repository is worked on by Claude Code, Codex and Grok Build. List, in order, what I need to do so that all three follow the same instructions, and how I will know each one loaded them."
+  expected:
+    tool: get_guide
+    arguments: {guide_id: write-agent-instructions}
+    assertions:
+      - {path: "/id", operator: equals, value: write-agent-instructions}
+- id: page-says-how-to-check
+  kind: browser-task
+  page: https://write-agent-instructions.guides.hopperlabs.ai/
+  prompt: "You are on this page and have just written an AGENTS.md and a CLAUDE.md for a repository. Using only the page, find out how to bring AGENTS.md to Claude Code and how to check what each agent reads."
+  expected:
+    outcome: "The answer says to put @AGENTS.md on the first line of CLAUDE.md, outside any code, and to send the files to check_agent_instructions on the guide's connector, then ask each agent what it loaded."

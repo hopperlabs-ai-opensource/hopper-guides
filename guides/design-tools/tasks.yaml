@@ -4,14 +4,14 @@
     schema:
       type: object
       properties:
-        id: {const: design-tools}
-      required: [id]
+        guide_id: {const: design-tools}
+      required: [guide_id]
       additionalProperties: false
   output_fields: [id, title, steps, words, sources, review_scope]
   target:
     kind: read
     tool: get_guide
-    arguments: {id: design-tools}
+    arguments: {guide_id: design-tools}
 - id: check-tools
   description: Check a list of tools and list what an agent would get wrong, tool by tool
   inputs:

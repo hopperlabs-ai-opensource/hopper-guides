@@ -10,4 +10,4 @@ Through `llms.txt`, a Markdown file on your site that lists links for agents to 
 
 ## Is there a public list of servers?
 
-Yes, the MCP Registry. You describe your server in a file named `server.json`, with its address under `remotes`, and publish it with the `mcp-publisher` command. The registry keeps a description of your server, not its code. The address must be public.
+Yes, the MCP Registry, which is still in preview. You describe your server in a file named `server.json`, with its address under `remotes`, and publish it with the `mcp-publisher` command. The registry keeps a description of your server, not its code. The address must be public.

@@ -1,0 +1,383 @@
+- id: tools-serve-a-goal
+  text: "OpenAI's advice for apps is that every tool should help complete something a person wants done, and should not mirror an internal API."
+  step: jobs
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-plan-tools, locator: "md:L10-L11", quote_sha256: 984fe628473732cf00decbe3063676bb8129528197f46e7d4c954dd21a3b4b98}
+- id: separate-reading-from-changing
+  text: "OpenAI's advice is to keep tools that read apart from tools that change things, so the agent and the person can tell the two apart."
+  step: jobs
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-plan-tools, locator: "md:L32-L33", quote_sha256: a2eb6bdc1857dc78dd0a56894aa410a196971ccfaac765b5da8b0fb010441f4d}
+- id: handler-from-a-function
+  text: "createMcpHandler, from the official TypeScript package, takes a function that makes a server and gives back the handler that serves it."
+  step: server
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: sdk-http, locator: "md:L11", quote_sha256: d20ec6b6f4ed73105ca4a872a9ed11a372e5b51ce48582d28aad13a54dd13567}
+- id: site-connector-version
+  text: "This site's own connector uses version 2.4.0 of @modelcontextprotocol/server."
+  step: server
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guides-connector-package, locator: "json:L7", quote_sha256: f4915b8dade760ff1c7ee7d6f6b1844b921b991d7f95c073cbc261d0889c59c5}
+- id: no-handshake-no-session
+  text: "Since revision 2026-07-28 of the protocol, a client sends no opening handshake, the server keeps no session, and every request carries its own protocol version."
+  step: server
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-changelog, locator: "md:L12", quote_sha256: 9c62ff10d6f4477633b6293e08e8b569dd0d4cf87a9da88008fad6643b0ff7e4}
+    - {source: mcp-changelog, locator: "md:L14", quote_sha256: 4de38d307887b4f2cc4bb520b23ffa0679c0f5fe01bb01b3ca6e80a8764b50cc}
+- id: function-runs-per-request
+  text: "The package runs the function once for every request, so tools are added inside it, never on a server outside it."
+  step: server
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: sdk-http, locator: "md:L47", quote_sha256: ee672a9fa6a3cac3c9b3eb51376bdc6792256e46f54abdd180f57808e3bae672}
+- id: handles-between-calls
+  text: "A server that needs state across calls hands out a handle, which the client passes back as an ordinary tool argument."
+  step: server
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-changelog, locator: "md:L12", quote_sha256: 9c62ff10d6f4477633b6293e08e8b569dd0d4cf87a9da88008fad6643b0ff7e4}
+- id: legacy-stateless-or-reject
+  text: "By default the package answers older clients from the same function with no sessions; with legacy set to 'reject' it serves the new revision only."
+  step: server
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: sdk-legacy-clients, locator: "md:L10", quote_sha256: 009121266e236dc7e8c267c94d04b9857958588c063984bc720228d0ed708c03}
+- id: name-identifier-schema-inputs
+  text: "In the protocol, a tool's name is its unique identifier and its inputs are described by a JSON Schema."
+  step: tool
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-tools, locator: "md:L289-L293", quote_sha256: 9d7a8e34e73b873d8b2e07404b35a6c6e353af14c18809ea666f626ade7eb1a8}
+- id: description-decides-fit
+  text: "The agent uses a tool's description to decide whether the tool fits a request."
+  step: tool
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-plan-tools, locator: "md:L59-L60", quote_sha256: 284dd11fd3dfa3702aa66fb51bc05750d9f6d6a2ce24a2c166dfc7940648d114}
+- id: read-only-default-false
+  text: "readOnlyHint says a tool does not change its environment, and it is false unless the server sets it."
+  step: tool
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-schema, locator: "md:L1570", quote_sha256: 81fcacbe6e83ebaf17b4c1d54d7f31921bb0866e9874eafb385251e2c7e99445}
+- id: claude-code-read-only-parallel
+  text: "Claude Code runs calls to a tool marked readOnlyHint in parallel with other read-only calls, and can repeat such a call once when a closed connection cut it off."
+  step: tool
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-mcp, locator: "md:L1860", quote_sha256: 42edc1c5eed946513639ad8240916a5e7dcae5aff9c719d15c58e4569ee33cdc}
+    - {source: claude-code-mcp, locator: "md:L1865", quote_sha256: 307ad896031d89e57097b00fde42e1f193a4bc01ded16535341f7cd1c5eab49a}
+- id: annotations-untrusted
+  text: "The specification says clients must treat tool annotations as untrusted unless they come from a trusted server."
+  step: tool
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-tools, locator: "md:L309-L310", quote_sha256: 9b6bf157d7ec641698c83d82632b3d075ecc534026016df0347495ee47dab621}
+- id: tool-errors-is-error
+  text: "A failed call is reported in the tool's result with isError: true, as feedback the model can use to correct the call and try again."
+  step: errors
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-tools, locator: "md:L756-L762", quote_sha256: 5c6439f3a888069ff4db0d22fb653cc4d7ddfac60314483fb72275cb35f67a49}
+- id: protocol-errors-broken-request
+  text: "A protocol error is for a problem with the request itself, such as an unknown tool."
+  step: errors
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-tools, locator: "md:L737-L739", quote_sha256: d02bf939d21ccc0fd9e22ec9b43cf56c95e0d9161416cc713d60ed33309ddc19}
+- id: claude-connects-from-anthropic
+  text: "Claude connects to a custom connector from Anthropic's infrastructure, so the server must be reachable from the public internet."
+  step: host
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: claude-custom-connector, locator: "md:L34", quote_sha256: fbb0538574bc0c497fb77e2dd522c762346feb9f78457a30cdb48490ee7f31af}
+- id: chatgpt-needs-public-https
+  text: "ChatGPT needs the server at a public HTTPS address or through a Secure MCP Tunnel."
+  step: host
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: chatgpt-custom-mcp, locator: "md:L19-L20", quote_sha256: 10da153d74ef013945da58df3bdea144079e6f2ebb7e685e2a1d59a34ab7af2a}
+- id: export-default-or-node
+  text: "On Cloudflare Workers, Deno and Bun, export default handler is the whole mount; on Node.js, toNodeHandler from @modelcontextprotocol/node wraps the handler once."
+  step: host
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: sdk-http, locator: "md:L69", quote_sha256: 1ae1ff3fb579fbed4fe3aa87a7998577dcdb7d47b1f1d5a0aa4a22143ecb8c26}
+- id: local-files-desktop-extension
+  text: "Anthropic suggests a desktop extension, not a connector by address, for access to local files or tools."
+  step: host
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: claude-custom-connector, locator: "md:L23", quote_sha256: 54bd1101f2fe9c9c7e719a8d550766f1ddcc25c70f7a90487c22e83978185055}
+- id: local-process-server
+  text: "Codex can run a server as a local process that it starts with a command."
+  step: host
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-mcp, locator: "md:L190", quote_sha256: cf855f5b8d2a816017a1b525d4f37946aa24b10a41cf89a800135a7156864953}
+- id: claude-no-sign-in-option
+  text: "Claude offers No sign-in for a custom connector, and then anyone with the address can use it."
+  step: host
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: claude-custom-connector, locator: "md:L126", quote_sha256: a1a4c671fbf0789ff38c834d754d6a32abe56ff66f4e8082374be5769f8165c5}
+- id: codex-without-credential
+  text: "Codex can connect to a server without authentication when no credential is set."
+  step: host
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-mcp, locator: "md:L362-L363", quote_sha256: 572564cd35eb9db3189d9b9ec0dd72b6d1e4ea023ddb5caa181f7e0a1596760e}
+- id: handler-checks-no-origin
+  text: "The package's handler validates neither the Host header nor the Origin header; its response helpers do that in front of it."
+  step: host
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: sdk-web-standard, locator: "md:L33", quote_sha256: 359fa843713429da16a07bb61007c9c6a216d6ddbf999af06706c55ea6aea81e}
+    - {source: sdk-http, locator: "md:L85", quote_sha256: a9df8e9fa275bbdcf93e0a2b84c35278c1599a01d5fbc632eb393b92cfff9ea3}
+- id: spec-origin-must
+  text: "The specification says servers must validate the Origin header on every incoming connection."
+  step: host
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-streamable-http, locator: "md:L55-L56", quote_sha256: d928760be9e176bfb01b5a2d06676f26235efd9ec3e21fd4b79c9ce99cb8e271}
+- id: version-inside-every-request
+  text: "Since revision 2026-07-28, each request carries its protocol version and the client's capabilities in _meta."
+  step: try
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-changelog, locator: "md:L14", quote_sha256: 4de38d307887b4f2cc4bb520b23ffa0679c0f5fe01bb01b3ca6e80a8764b50cc}
+- id: version-and-method-headers
+  text: "Over HTTP, every POST also carries the MCP-Protocol-Version and Mcp-Method headers."
+  step: try
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-streamable-http, locator: "md:L250-L251", quote_sha256: ae88a5eb15e00ebde773fa4371faffebad0763e7a90b7dcfac1acdd0203211ce}
+    - {source: mcp-streamable-http, locator: "md:L287-L292", quote_sha256: 28649e0835a88eca7997676e3a76e7a91ee7dafe8ad8ffc4539b431ad13bbbce}
+- id: headers-for-gateways
+  text: "The headers copy fields from the message so that gateways can route and inspect a request without parsing its body."
+  step: try
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-streamable-http, locator: "md:L244-L246", quote_sha256: 35f8a3e4b9b5c9a784fe82eb2ddce7518fb881f6fe789b7a6585d83e45e16159}
+- id: headers-must-match
+  text: "A server that reads the body must reject a request whose headers do not match its body."
+  step: try
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-streamable-http, locator: "md:L255-L257", quote_sha256: 2276b03c642135023d2c7af5d7c49fb2b69c37ff63d458c8120d97a09c60563e}
+    - {source: mcp-streamable-http, locator: "md:L587-L589", quote_sha256: 26ee70e959a426de67a8dc7186f9139ff2017bc39d82604629d8af4aead4539b}
+- id: older-form-answered
+  text: "The package answers the older form of request by default, because its legacy setting starts as 'stateless'."
+  step: try
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: sdk-legacy-clients, locator: "md:L10", quote_sha256: 009121266e236dc7e8c267c94d04b9857958588c063984bc720228d0ed708c03}
+- id: setup-try-same-request
+  text: "This site's connector_setup tool gives back, as try, one curl command that sends tools/list in the form of revision 2026-07-28."
+  step: try
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-agent-doors, locator: "ts:L37", quote_sha256: 80f150867914a7a3dc79b3ec256207d81630a7776919f2913637dfc6082f8d8b}
+    - {source: guides-agent-doors, locator: "ts:L39", quote_sha256: 98574afd37d2082ec0ae82330d3d4265131f27f29bf2abfedd4254148d91148c}
+    - {source: guides-connector-setup, locator: "ts:L35", quote_sha256: a27348cd36b5caf90d43ba180040a36949a2432504e0c9f05d0f27c719aae344}
+- id: endpoint-takes-post
+  text: "The protocol's HTTP address is a single endpoint that takes POST."
+  step: try
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-streamable-http, locator: "md:L43-L45", quote_sha256: 620e34f87fdddcc246c177ff49230c67a187bd1ff9c2646ac3a473143d146e90}
+- id: get-answered-405
+  text: "Under its default setting the package answers a GET with 405 Method not allowed."
+  step: try
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: sdk-legacy-clients, locator: "md:L40", quote_sha256: 00994256fffbbc8181b39fddc74d17fda5b231686eefe8264a7c28eaaf2573b9}
+- id: gemini-no-underscores
+  text: "Gemini CLI says not to use underscores in server names, because its policy parser splits names on the first underscore."
+  step: clients
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: gemini-cli-mcp, locator: "md:L698-L703", quote_sha256: d1ca10308102cc2523d8fbae2dba3492a8d127e07d5ddb42d36efcd86439b7a2}
+- id: claude-code-name-characters
+  text: "Server names added with claude mcp commands can contain only letters, numbers, hyphens and underscores."
+  step: clients
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-mcp, locator: "md:L1432", quote_sha256: 9e94a6013962cf7b022408989272244b663ee4b28381218fc34886060331ecf5}
+- id: claude-code-add-http
+  text: "Claude Code adds a remote server with claude mcp add --transport http, a name and an address."
+  step: clients
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-mcp, locator: "md:L71", quote_sha256: c99114204f92a1de4d644d0ac90ca578e9c65339e82085f75b27dc48fee07e05}
+- id: codex-add-url
+  text: "Codex adds a remote server with codex mcp add, a name and --url."
+  step: clients
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-mcp, locator: "md:L406", quote_sha256: 1a07c734dda9088870208ccfb28f064c5618dfc16192f6d90d77099b50134185}
+- id: gemini-add-http
+  text: "Gemini CLI adds a remote server with gemini mcp add --transport http, a name and an address."
+  step: clients
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: gemini-cli-mcp, locator: "md:L1202", quote_sha256: baa0815ffb271c4670c7d79f3ba6b1ff3ae6506b3aa5422f7703fb8956d9a1e5}
+- id: grok-add-http
+  text: "Grok Build's terminal adds a remote server with grok mcp add --transport http."
+  step: clients
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-build-mcp, locator: "md:L18", quote_sha256: 2e175c330276f39e62e500b0633fba48cb6c7df4bb13fddc5d4799aadfc8bedb}
+    - {source: grok-build-agents-window-mcp, locator: "md:L8", quote_sha256: 9f08923ed75f52a71c4dfaa71f6ca39a2c37fb0ea75b7e7a5fd63a7d63717fa6}
+- id: claude-custom-connector-steps
+  text: "In Claude, a custom connector is added from the Connectors directory by selecting Add, then Add custom connector."
+  step: clients
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: claude-custom-connector, locator: "md:L93-L97", quote_sha256: 20bddd78c95dd61da863981b541d9d8782dbaad3f0c13b13fd8fd902c35e1c31}
+- id: claude-code-add-web
+  text: "claude mcp add --web adds a server to a claude.ai account as a connector, and needs a claude.ai login and Claude Code 2.1.330 or later, or 2.1.332 on Team and Enterprise plans."
+  step: clients
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-mcp, locator: "md:L1498", quote_sha256: 65ced06c16855b6005f9c96b29a651d6535f153602fc55f422fedcf2f994eeda}
+- id: chatgpt-add-custom-server
+  text: "In ChatGPT, a custom MCP server is added from Plugins with the plus button, then Add custom MCP server."
+  step: clients
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: chatgpt-custom-mcp, locator: "md:L49-L50", quote_sha256: 4cd5b36ee0a3f9c02f6c29ecff985a9e88e76ce8cc28f6303f7a3fca1fdf44f5}
+- id: mcp-json-project-file
+  text: "Claude Code reads servers from .mcp.json at a project's root, and VS Code reads .mcp.json at the workspace root."
+  step: clients
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-mcp, locator: "md:L886", quote_sha256: 9e274908052954db15538ef156936dcb025dff4e982386e85d4993260b25b0f8}
+    - {source: vscode-mcp-configuration, locator: "md:L32-L34", quote_sha256: 79053d3da4d7f19107b24de46119021f17d379d3744c0a6296d2a4ccc50c1205}
+- id: http-entry-type-url
+  text: "A remote server in .mcp.json is an entry with type http and url."
+  step: clients
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: vscode-mcp-configuration, locator: "md:L73-L85", quote_sha256: 14122cc46fc0f7ea72c4da1004c63e33438f0f73ecb9bd758f54388b51df53ae}
+- id: url-without-type-skipped
+  text: "Claude Code reads an entry with url but no type as a program to start, and skips it with an error."
+  step: clients
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-mcp, locator: "md:L83", quote_sha256: fee4737862a09ca49c485a6fa51f1569ddb796368d36956f594205bc1f510502}
+- id: codex-config-table
+  text: "Codex keeps each server in a [mcp_servers.<name>] table in its configuration file, where url is the server's address."
+  step: clients
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-mcp, locator: "md:L308", quote_sha256: dcce1409f5e7ecb5eabfa337be0b219f0dc63bc02edd03246d630de399d2e0be}
+    - {source: codex-mcp, locator: "md:L342", quote_sha256: 529ee9bafa5f7ce7aa8b863c21ccea5d24fe503b682055079a364d5b0e65e0cc}
+- id: grok-agents-window-mcp-json
+  text: "Grok Build's Agents Window reads .cursor/mcp.json in a project, where a remote server's entry has url."
+  step: clients
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-build-agents-window-mcp, locator: "md:L101-L106", quote_sha256: 2111e4a5ef95fcb26e7ae94d6ceec9c20f396e8b9bc1df01c7df156c164a187e}
+    - {source: grok-build-agents-window-mcp, locator: "md:L209", quote_sha256: a94e2a491083c1f006a2c96af10845ee81249b341ac3d98081a1ea40f043f6f8}
+- id: gemini-httpurl-url
+  text: "In Gemini CLI's settings, httpUrl is a streaming HTTP address and url is an SSE address."
+  step: clients
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: gemini-cli-mcp, locator: "md:L159-L161", quote_sha256: a15ecf95bfd691eb768d90a15db8d7d7a3f3c759dfa236f7c51a7515ea5e13d9}
+- id: llms-txt-proposal
+  text: "llms.txt is a proposal: a Markdown file on a website that gives agents background and links to read."
+  step: find
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: llms-txt, locator: "md:L6", quote_sha256: ef031d631793ecc34abf0f42471efea288b9abe3ba51c2fbcef3f03ab3631ac2}
+    - {source: llms-txt, locator: "md:L24", quote_sha256: 7cd591912c722a682423db0c348fbab4ab3013098dc885a60390973ed6d97d8b}
+- id: registry-in-preview
+  text: "The MCP Registry is in preview."
+  step: find
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: mcp-registry-quickstart, locator: "md:L9", quote_sha256: 9bb60a62b54df9fc55e77e7412e358b02aedce93b3989d69b2995576422f3b50}
+- id: registry-remotes
+  text: "A remote server is listed in the registry through remotes in server.json."
+  step: find
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: mcp-registry-remote-servers, locator: "md:L11", quote_sha256: 0e81fa22fbf6bcc64c1b919495d3ac4d85f8583bd4176e6414652928eee2224e}
+- id: registry-publish-command
+  text: "A server is published to the registry with mcp-publisher publish."
+  step: find
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: mcp-registry-quickstart, locator: "md:L284-L287", quote_sha256: 7da8bcbc04b3386be560c97cdf956840ea7b9c7fb739aa41dccf5b07a5917930}
+- id: registry-metadata-only
+  text: "The registry hosts only metadata, not the server's code or package."
+  step: find
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: mcp-registry-quickstart, locator: "md:L100", quote_sha256: 67c6287bf8fddc71f1c261427f082a97e14aaf30771a02e29fea80223d8702fd}
+- id: registry-public-address
+  text: "A remote server in the registry must be publicly reachable at its address."
+  step: find
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: mcp-registry-remote-servers, locator: "md:L29", quote_sha256: 20f008a9f90f09edf07471e7ceaaffd2670ff7fbdf93d226eab296d10a1d7951}

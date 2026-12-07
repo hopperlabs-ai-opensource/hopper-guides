@@ -1,0 +1,66 @@
+- id: description-in-first-person
+  title: A description that speaks for itself
+  symptom: The skill does not load when people ask for the job, though it is in the right folder.
+  cause: 'The description says "I can help" or "You can use this", and leaves out when to use it.'
+  remedy: Write what it does in the third person, then "Use when" and the words people use to ask.
+  step: describe
+- id: main-use-at-the-end
+  title: The main use at the end of the description
+  symptom: The skill loads in one agent but not in another that has many skills installed.
+  cause: Agents shorten or cut long descriptions, and the words that should load the skill were at the end.
+  remedy: Put what the skill does and its trigger words in the first sentence.
+  step: describe
+- id: name-not-folder
+  title: A name that differs from its folder
+  symptom: The check reports name_folder, or an agent lists the skill under a name you did not choose.
+  cause: The folder was renamed, or the name in the front matter was typed differently.
+  remedy: Make the folder's name and the name line the same.
+  step: name
+- id: double-hyphen
+  title: Two hyphens in a row
+  symptom: The check reports name_form for a name such as weekly--report.
+  cause: The specification does not allow two hyphens in a row in a name.
+  remedy: Use one hyphen between words, and rename the folder to match.
+  step: name
+- id: reserved-word
+  title: claude or anthropic in the name
+  symptom: The Claude apps refuse the skill, and the check reports name_reserved.
+  cause: Anthropic's products do not take a skill whose name holds either word.
+  remedy: Name the skill for the job instead, such as weekly-report.
+  step: name
+- id: everything-in-the-body
+  title: Everything in SKILL.md
+  symptom: The body is hundreds of lines long, and the check reports body_long past 500.
+  cause: Long examples, tables and code were written into the body, which is read on every run.
+  remedy: Move each long piece into references/, scripts/ or assets/ and link to it from the body.
+  step: body
+- id: deep-link
+  title: A file only another file links to
+  symptom: The agent never opens a file, or the check reports link_deep.
+  cause: The file sits two folders down, or is linked only from another linked file.
+  remedy: Move it to one folder below SKILL.md and link to it from SKILL.md itself.
+  step: files
+- id: key-in-the-skill
+  title: A key in the skill folder
+  symptom: A script in the skill holds an API key or a password.
+  cause: It was the quickest way to make the script reach a service.
+  remedy: Take it out and reach the service through a connector, where each person signs in.
+  step: tools
+- id: zip-without-folder
+  title: A ZIP with SKILL.md at its top
+  symptom: The Claude apps do not find a skill in the uploaded file.
+  cause: The ZIP was made from inside the folder, so SKILL.md sits at its top instead of the folder.
+  remedy: Make the ZIP from the folder above, so the skill folder is at its top.
+  step: place
+- id: one-agent-folder
+  title: A copy in one agent's folder only
+  symptom: The skill loads in Claude Code but not in Codex or Gemini CLI.
+  cause: It was put only in .claude/skills/, which those agents do not read.
+  remedy: Put a second copy in .agents/skills/.
+  step: place
+- id: clean-check-taken-as-proof
+  title: A clean check taken as proof
+  symptom: The check says ready, and the agent still does the job its own way.
+  cause: The check reads the file; it does not run the job.
+  remedy: Run the requests from the first step with and without the skill, and change the body where the answers miss.
+  step: check

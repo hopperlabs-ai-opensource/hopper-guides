@@ -1,0 +1,24 @@
+# A worked example: a copy with one file edited by hand, one deleted, one whose mode changed and one of its own is not
+# as the factory made it. Each fingerprint is the SHA-256 of a stated text: README.md was "# Notes\n" and is now
+# "# Notes\n\nFixed by hand.\n"; scripts/check.sh is "#!/bin/sh\nexec bun test\n"; .gitignore was "node_modules/\n";
+# notes/today.md is "Today\n". Not run yet: the guide is a draft.
+id: check-manifest
+task_id: check-manifest
+inputs:
+  manifest:
+    files:
+      - {path: README.md, sha256: 365d0b84ae63c2afc293dedd2b00bdf0dc8d6ef70c9297d90f9e5682ab0d72ee, mode: 420}
+      - {path: scripts/check.sh, sha256: 660d71019f01ce9fcfd7ab4df07da679b242b222260eb8966d57f271237c2d07, mode: 493}
+      - {path: .gitignore, sha256: 4d56952b0fb13bf8f9b6c13a6d4c34a075bac3af447636a1df4335d7576e2f97, mode: 420}
+  on_disk:
+    - {path: README.md, sha256: 85ae1f0b4f3f7011cbc4af14b3f0d0108fa956957ca808d1bcfce301cbd82390, mode: "0644"}
+    - {path: scripts/check.sh, sha256: 660d71019f01ce9fcfd7ab4df07da679b242b222260eb8966d57f271237c2d07, mode: "0644"}
+    - {path: notes/today.md, sha256: 18503c4167bad79d28abda12c67f588cd89230c84b26af233203206438f7c6a6, mode: "0644"}
+expected:
+  fields: [ready, drifted, missing, unlisted, mode_changed, whole_copy_match, next]
+  values: {ready: false, unlisted: [notes/today.md], whole_copy_match: null}
+  assertions:
+    - {path: "/drifted", operator: some_object_contains, value: {path: README.md, found_sha256: 85ae1f0b4f3f7011cbc4af14b3f0d0108fa956957ca808d1bcfce301cbd82390}}
+    - {path: "/missing", operator: some_object_contains, value: {path: .gitignore}}
+    - {path: "/mode_changed", operator: some_object_contains, value: {path: scripts/check.sh, expected_mode: "0755", found_mode: "0644"}}
+execution: {status: not_run}

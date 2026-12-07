@@ -1,0 +1,43 @@
+people:
+  - id: subject-expert
+    who: Someone who knows a subject well, such as a product, a body of rules or a field
+    why: What they know is written down nowhere, or in many places, and people and agents give different answers about it
+    wants: Three lists that link (sources, words and rules) with nothing missing, and a picture of them
+    knows: The subject and where it is written down; not necessarily programming
+  - id: guide-writer
+    who: Someone writing a guide on this site or a site of their own
+    why: A guide keeps its sources and words the way this guide keeps a subject's
+    wants: Sources each fact can be checked against, and words that mean one thing in every guide
+    knows: The job their guide teaches
+agents:
+  - id: claude-code
+    stance: include
+    why: Keeps the three lists as files with the person and sends them to build_subject_graph on the guide's connector
+    needs: [files, mcp]
+  - id: codex
+    stance: include
+    why: Keeps the three lists as files with the person and sends them to build_subject_graph on the guide's connector
+    needs: [files, mcp]
+  - id: gemini-cli
+    stance: include
+    why: Keeps the three lists as files with the person and sends them to build_subject_graph on the guide's connector
+    needs: [files, mcp]
+  - id: cursor
+    stance: include
+    why: Keeps the three lists in a project with the person and sends them to build_subject_graph on the guide's connector
+    needs: [files, mcp]
+  - id: claude
+    stance: include
+    why: Writes the three lists with the person in a chat and sends them to build_subject_graph through the connector
+    needs: [mcp]
+  - id: chatgpt
+    stance: include
+    why: Writes the three lists with the person in a chat and sends them to build_subject_graph through the connector
+    needs: [mcp]
+  - id: browser
+    stance: include
+    why: Reads the guide's page and says what to send to the tool and when the lists are ready; it does not call the tool
+    needs: [browser]
+  - id: webmcp
+    stance: exclude
+    why: The browser tab's tools find a guide and how to connect it; they cannot call build_subject_graph

@@ -1,13 +1,20 @@
-# Host on Cloudflare and Vercel
+# Publish on Cloudflare and Vercel
 
-## How do Cloudflare and Vercel split edge delivery?
+## Where do the pages live?
 
-Cloudflare runs static edge sites, custom domains, Workers, multi-tenant D1 SQLite workflows, and signed R2 release archives with strict Content-Security-Policy headers, while Vercel hosts public documentation hubs and guide properties. Both build deterministically from versioned inputs with zero inline scripts.
+HopperLabs serves h3c.hopperlabs.ai from Cloudflare as static files on its own domain, and these guide sites from Vercel.
 
-- Declare `assets` (`directory: "./output/site"`, `html_handling: "auto-trailing-slash"`) and `routes` in `wrangler.jsonc`.
-- Emit `.well-known/hopper-site.json` containing the SHA-256 digest of `index.html` and strict `_headers` (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, strict CSP).
-- Scan every built file against sensitive-term policies before deployment.
+## What does the Cloudflare build set up?
 
-## Why verify a site marker digest before promoting a domain?
+`bun run build:cloudflare` builds the site, and `wrangler.jsonc` serves the folder `./output/site`, adding a trailing slash to page addresses.
 
-Pinning the SHA-256 digest of `index.html` inside `.well-known/hopper-site.json` lets post-deploy verification confirm the exact admitted bytes are live on the custom domain.
+- The build writes `.well-known/hopper-site.json`, holding the SHA-256 of `index.html`.
+- It writes a `_headers` file sending a Content-Security-Policy, Strict-Transport-Security, `X-Frame-Options: DENY` and `X-Content-Type-Options: nosniff`.
+
+## How do I know which build is live?
+
+Fetch the page, take the SHA-256 of what came back, and compare it with the digest in `/.well-known/hopper-site.json`. If they differ, the live page is not the build you made.
+
+## What does the build refuse?
+
+Inline `<script>` tags, `.vercel.app` addresses and any term the site's list marks as blocking: the build stops on a blocking term. Other sensitive terms are reported and let through.

@@ -1,0 +1,36 @@
+people:
+  - id: packager
+    who: Someone who has made skills or a connector and wants people to install them together, in more than one agent
+    why: Copying skill folders and pasting connector addresses by hand does not reach many people, and every copy drifts
+    wants: One plugin, listed in a marketplace, that installs with one command and updates when they release
+    knows: Their skills and connector, git, and a terminal
+  - id: maintainer
+    who: Someone who looks after a plugin that people already have installed
+    why: A release that keeps its version, or a rename, leaves people on an old copy or loses them
+    wants: To ship a change that reaches every install, and to know it still helps
+    knows: The plugin's files and where its marketplace lives
+agents:
+  - id: claude-code
+    stance: include
+    why: Writes the plugin folder and manifests in a repository, runs claude plugin validate and loads the plugin with --plugin-dir
+    needs: [shell, files, mcp]
+  - id: codex
+    stance: include
+    why: Writes the portable manifest and the Codex marketplace, and adds the marketplace with codex plugin marketplace add
+    needs: [shell, files, mcp]
+  - id: claude-plugin
+    stance: include
+    why: Claude Code with Hopper's plugin installed has this guide's skill and connector, and is a worked example of what the guide makes
+    needs: [files, mcp]
+  - id: codex-plugin
+    stance: include
+    why: Codex with Hopper's plugin installed has this guide's skill and connector, and is a worked example of what the guide makes
+    needs: [files, mcp]
+  - id: claude
+    stance: include
+    why: Talks a person through whether to make a plugin and checks manifest text they paste, through the guide's connector
+    needs: [mcp]
+  - id: chatgpt
+    stance: include
+    why: Talks a person through whether to make a plugin and checks manifest text they paste, through the guide's connector
+    needs: [mcp]

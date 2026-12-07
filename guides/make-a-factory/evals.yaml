@@ -1,0 +1,61 @@
+- id: find-guide
+  kind: agent-task
+  prompt: "I have now built the same kind of repository by hand three times. Is there a guide here on turning that into a generator? Give me its id."
+  expected:
+    tool: search
+    assertions:
+      - {path: "/items", operator: some_object_contains, value: {guide_id: make-a-factory}}
+    alternatives:
+      - tool: list_guides
+        assertions:
+          - {path: "/guides", operator: some_object_contains, value: {id: make-a-factory}}
+- id: read-steps
+  kind: agent-task
+  prompt: "Open the guide on making a factory and list its steps in order."
+  expected:
+    tool: get_guide
+    arguments: {guide_id: make-a-factory}
+    assertions:
+      - {path: "/id", operator: equals, value: make-a-factory}
+      - {path: "/steps", operator: nonempty}
+- id: define-manifest
+  kind: agent-task
+  prompt: "In these guides, what is a manifest?"
+  expected:
+    tool: define_word
+    arguments: {word: manifest}
+    assertions:
+      - {path: "/id", operator: equals, value: manifest}
+      - {path: "/definition", operator: nonempty}
+- id: fix-by-hand
+  kind: agent-task
+  prompt: "A file my generator made has a mistake and I want to fix it by hand. Which step of the factory guide covers that?"
+  expected:
+    tool: search
+    assertions:
+      - {path: "/items", operator: some_object_contains, value: {guide_id: make-a-factory, kind: step}}
+- id: check-copy
+  kind: agent-task
+  prompt: "Here is my factory's manifest and the fingerprints of what is in the folder now. README.md is listed at 365d0b84ae63c2afc293dedd2b00bdf0dc8d6ef70c9297d90f9e5682ab0d72ee and scripts/check.sh at 660d71019f01ce9fcfd7ab4df07da679b242b222260eb8966d57f271237c2d07 with mode 0755. On disk README.md is 85ae1f0b4f3f7011cbc4af14b3f0d0108fa956957ca808d1bcfce301cbd82390 and scripts/check.sh is unchanged but its mode is 0644. Is the copy still as the factory made it? Which files differ?"
+  expected:
+    tool: check_factory_manifest
+    assertions:
+      - {path: "/ready", operator: equals, value: false}
+      - {path: "/drifted", operator: some_object_contains, value: {path: README.md}}
+      - {path: "/mode_changed", operator: some_object_contains, value: {path: scripts/check.sh}}
+- id: with-and-without
+  kind: agent-task
+  baseline: true
+  prompt: "I keep copying the same project folder and fixing it up by hand. How do I turn that into a generator that makes it the same way every time? List the steps in order."
+  expected:
+    tool: get_guide
+    arguments: {guide_id: make-a-factory}
+    assertions:
+      - {path: "/id", operator: equals, value: make-a-factory}
+      - {path: "/steps", operator: nonempty}
+- id: page-says-how-to-check
+  kind: browser-task
+  page: https://make-a-factory.guides.hopperlabs.ai/
+  prompt: "You are on this page and your factory wrote a manifest of every file it made. Using only the page, find out how to tell whether a copy is still as the factory made it, and say what you would run or send."
+  expected:
+    outcome: "The answer says to compare the copy with its manifest without changing anything (check_factory_manifest on the guide's connector, with the manifest and the fingerprints on disk), and that the copy is as made only when the check says ready."

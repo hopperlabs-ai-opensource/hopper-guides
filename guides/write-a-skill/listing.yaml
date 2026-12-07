@@ -12,6 +12,11 @@
         "id": "make-a-guide",
         "label": "Make a guide",
         "step": 5
+      },
+      {
+        "id": "build-for-agents",
+        "label": "Build for agents",
+        "step": 3
       }
     ],
     "audience": [
@@ -31,7 +36,7 @@
       },
       {
         "id": "plugin",
-        "label": "A plugin that carries it"
+        "label": "A plugin people install with one command"
       }
     ]
   },

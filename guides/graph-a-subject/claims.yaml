@@ -1,0 +1,89 @@
+- id: llms-txt-a-proposal
+  text: "The page that describes llms.txt calls itself a proposal, names one author, and describes a Markdown file a site keeps for agents."
+  step: sources
+  valid_from: "2024-09-03"
+  valid_to: null
+  cites:
+    - {source: llms-txt, locator: "md:L5-L6", quote_sha256: 38119ef5b2c22853a92d63de8bbb67f3d66f26756c0cc3af91e91844e2e23810}
+    - {source: llms-txt, locator: "md:L24", quote_sha256: 3c60e0d118a782f06a382e310073d5605edac97b9d600e46abda587cc2641a2e}
+- id: site-one-dictionary
+  text: "This site makes one dictionary from every guide's words.yaml, and its build fails when two guides give one word two meanings."
+  step: words
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-site-library, locator: "ts:L156-L157", quote_sha256: c010f6e0b61545be2775d62a3adfcecf92aa6fb53683d831f410ae7c7342e0df}
+- id: skill-description-1024
+  text: "The Agent Skills specification allows a skill's description at most 1024 characters."
+  step: rules
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: agent-skills-specification, locator: "md:L31", quote_sha256: 0fbd12f9c7e30cc8c55de08ee630c56a696f46be90975fb0d7fe4d428efb3fcc}
+- id: tool-reports-each-gap
+  text: "This site's build_subject_graph tool returns each gap with the thing it is on, the kind of gap and a sentence that says what is wrong."
+  step: gaps
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: connector-build-subject-graph, locator: "ts:L6", quote_sha256: ab33929be727897f9e2c5e75f6f6cbe65567ffbf7a9b65a7da6cc23508764463}
+    - {source: connector-build-subject-graph, locator: "ts:L115", quote_sha256: 93ece8a10696ee2251663b2fb4b5e8c978a2beece55b5e6d35b5eb2e268e31e3}
+- id: six-kinds-of-gap
+  text: "The tool reports six kinds of gap: no_source, unknown_source, unknown_word, unused_source, two_meanings and empty."
+  step: gaps
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: connector-build-subject-graph, locator: "ts:L35", quote_sha256: 2cf75d89fed21f188262a1fa054f94ed0b66d00c8b1755ff76afa45b5c81543d}
+    - {source: connector-build-subject-graph, locator: "ts:L37", quote_sha256: 88c953c451dd57e7fd32dda3aa64b5b8c618f71903969250ffc55e96e0a57a59}
+    - {source: connector-build-subject-graph, locator: "ts:L44", quote_sha256: 79674f19ed0d1c99ad83a581854b09877454b2d0c82a4c96f27d7eaeeecf030a}
+    - {source: connector-build-subject-graph, locator: "ts:L55", quote_sha256: b5a86f325a9eb1173eae88363d121a82d41385c56a5775786aafd053772d2d8b}
+    - {source: connector-build-subject-graph, locator: "ts:L60", quote_sha256: bea58644a9a2ca08bb8b086747ef216d8631b3f682ce228e9ec26fb8610b38d9}
+    - {source: connector-build-subject-graph, locator: "ts:L30", quote_sha256: 436d32def81828b458dd819b9e914b603baed831218256f26a7642e220725490}
+- id: ready-when-no-gaps
+  text: "The tool returns ready as true only when it finds no gaps."
+  step: gaps
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: connector-build-subject-graph, locator: "ts:L75", quote_sha256: e3bd9e52c5bd1dd4b808ae9531b4112796608d4c9ce319a236eb9d245f27ef27}
+- id: mind-map-as-text
+  text: "The tool returns the mind map as text in its mind_map field."
+  step: picture
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: connector-build-subject-graph, locator: "ts:L86", quote_sha256: b7ede1c3ffc9d550e1f2076fcf64b81cf57f80b6dcd7cd9ade7b05570b7bf9cb}
+    - {source: connector-build-subject-graph, locator: "ts:L77", quote_sha256: 955c42c62801903d80a225bc9310bb090117610bf22c0e9d9a917742cc075c9f}
+- id: tool-keeps-nothing
+  text: "The tool makes the graph and its picture from exactly the lists it is sent, and keeps nothing."
+  step: picture
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: connector-build-subject-graph, locator: "ts:L2", quote_sha256: 9badb14648650447c7ed735b2b8a6ad8f86d3c72f492bce821eab9f21e5e10b3}
+    - {source: connector-build-subject-graph, locator: "ts:L86", quote_sha256: b5bcc647e00aedbc710b223631b08b3c8d0e08dc9ee838df4a92f58b5667cc44}
+- id: mermaid-mindmap-indentation
+  text: "Mermaid writes a mind map as text whose indentation sets each level."
+  step: picture
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: mermaid-mindmap, locator: "html:B44760-B44869", quote_sha256: b8ef17029537a88ca7acac2f10e501929bebe839d87cc807d110647abc560e79}
+- id: define-word-one-dictionary
+  text: "On this site the connector reads the same guides the pages are made from, and its define_word tool answers with a word's one meaning across every guide."
+  step: use
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: connector-library, locator: "ts:L1", quote_sha256: 9b7d0a7999c3f2b6749140826d0946a380dd51ef78f2e2b98f7247f32ea169a7}
+    - {source: connector-shared-tools, locator: "ts:L86", quote_sha256: a5ff62c7d2bae1b4500eb113ec70aca1db17c6d1a0a0099c86efee1e3e006770}
+- id: llms-txt-optional-dropped
+  text: "The llms.txt proposal once gave a section called Optional a special meaning, and has since dropped it."
+  step: use
+  valid_from: "2026-11-28"
+  valid_to: null
+  cites:
+    - {source: llms-txt-changes, locator: "md:L22", quote_sha256: bac8f33a09e1a2b5bbde61e20e2899a68aeb23cf13c5dbe76010dff9b7808433}
+    - {source: llms-txt-changes, locator: "md:L12", quote_sha256: 5b155aab5782b5816b5802989ea5a7a9c7c87a05d59c2def1189c82c3ad0e1cc}
+    - {source: llms-txt, locator: "md:L4", quote_sha256: b130af4cea654a2af2217da7284ac422f339e983345ed95a755913c228dff275}

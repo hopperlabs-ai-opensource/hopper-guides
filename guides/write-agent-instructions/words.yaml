@@ -1,0 +1,34 @@
+- id: instruction-file
+  term: Instruction file
+  definition: A Markdown file in a repository that a coding agent loads into its context when it works there, such as AGENTS.md or CLAUDE.md, read in every session and not enforced.
+  aliases: [agent instructions, project instructions, memory file]
+  also: [agents-md, claude-md, rules-file, skill]
+  sources: [claude-code-memory, codex-agents-md]
+- id: agents-md
+  term: AGENTS.md
+  definition: The instruction file, in plain Markdown, that Codex, Grok Build and Claude Code each read at a repository's root and in its folders, written for any coding agent.
+  also: [instruction-file, claude-md]
+  sources: [claude-code-glossary, codex-agents-md, grok-build-project-rules]
+- id: claude-md
+  term: CLAUDE.md
+  definition: Claude Code's own instruction file; when one is in the start folder or above it, Claude Code reads it instead of AGENTS.md, unless it imports AGENTS.md.
+  also: [agents-md, file-import]
+  sources: [claude-code-glossary, claude-code-memory]
+- id: file-import
+  term: Import
+  definition: A line such as @AGENTS.md in an instruction file, outside any code, that makes Claude Code or Gemini CLI load the named file with it; Grok Build treats the same line only as a pointer.
+  aliases: ["@ import", at-import]
+  also: [claude-md, agents-md]
+  sources: [claude-code-memory, gemini-cli-gemini-md, grok-build-rules]
+- id: rules-file
+  term: Rules file
+  definition: A Markdown file in a rules folder, such as .claude/rules/, .grok/rules/ or .cursor/rules/, that holds the instructions for one topic and may say which files it applies to.
+  aliases: [project rule, rules folder]
+  also: [instruction-file]
+  sources: [claude-code-memory, grok-build-project-rules, grok-build-rules]
+- id: start-folder
+  term: Start folder
+  definition: The folder a coding agent is started in; agents read instruction files from the repository's top folder down to it, and some read files below it later.
+  aliases: [working directory, current directory]
+  also: [instruction-file]
+  sources: [claude-code-memory, codex-agents-md, grok-build-project-rules]

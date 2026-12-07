@@ -1,0 +1,35 @@
+schema_version: hopperlabs.guide-kit.v2
+id: build-for-agents
+title: Build for agents
+description: Five guides in order that take a product from a list of tools to a plugin agents install, with a test that says which agent does the work best and whether the guides helped.
+size: track
+job: Make your product usable by AI agents, from its first tool to a tested plugin people install.
+outcome: A short list of well-described tools, a connector at a public address, a skill that says when to use it, a plugin that carries both, and a scoreboard from tests run with and without them.
+audiences:
+  - Someone who wants agents such as Claude, ChatGPT and Codex to do real work with their product
+status: published
+visibility: public
+licence: CC-BY-4.0
+edition: {number: 1, date: "2026-12-07", changes: "First edition: five guides in the order their outputs build on each other."}
+track:
+  guides: [design-tools, add-a-connector, write-a-skill, make-a-plugin, test-agents]
+links:
+  - {guide: makeaguide, kind: alternative, why: "When what you know is a job to explain rather than a product to connect, a guide is the thing to make."}
+budget: {get_guide_tokens: 3000, skill_tokens: 1500, minutes: 300}
+reviewer: null
+last_reviewed: "2026-12-07"
+review_scope: The order of five Hopper guides and why each comes where it does, with the few facts it rests on cited to the plugin documentation captured on 2026-12-07. The steps themselves are in each guide. No outside reviewer.
+not_attested_reason:
+  reviewer: No named reviewer outside the team that wrote it.
+owner:
+  repository: hopperlabs-ai-public-site/hopperlabs-experience-guides
+  team: Hopper Guides
+cadence:
+  days: 30
+  policy: Reviewed every 30 days, and whenever one of its five guides changes its steps.
+chapters:
+  - {id: design-tools, title: "First, design the tools", path: chapters/design-tools.md}
+  - {id: add-a-connector, title: Put them behind one address, path: chapters/add-a-connector.md}
+  - {id: write-a-skill, title: Teach agents when to use them, path: chapters/write-a-skill.md}
+  - {id: make-a-plugin, title: Package them to install as one, path: chapters/make-a-plugin.md}
+  - {id: test-agents, title: "Last, measure what helped", path: chapters/test-agents.md}

@@ -1,0 +1,41 @@
+- id: factory
+  term: Factory
+  definition: A program that makes copies of one kind of thing from one template and a spec per copy, the same way every time, and lists every file it made.
+  aliases: [generator]
+  also: [template, spec, renderer, manifest]
+- id: template
+  term: Template
+  definition: The one set of files every copy starts from, with placeholders the spec fills in.
+  also: [factory, spec]
+- id: spec
+  term: Spec
+  definition: The file that says what one copy is, holding the names and choices that differ from copy to copy.
+  aliases: [blueprint, recipe]
+  also: [template]
+- id: renderer
+  term: Renderer
+  definition: The part of a factory that reads the template and the spec and writes the files of a copy.
+  also: [factory, deterministic]
+- id: pin
+  term: Pin
+  definition: To name an input by its fingerprint, so that a program reads exactly those bytes or refuses to run.
+  also: [fingerprint]
+- id: deterministic
+  term: Deterministic
+  definition: Giving the same bytes every time it runs on the same inputs, on any computer.
+  aliases: [reproducible]
+  also: [renderer]
+  sources: [reproducible-builds-definition]
+- id: manifest
+  term: Manifest
+  definition: The file a factory writes with a copy, listing every file it made with its fingerprint, and the fingerprint of each input.
+  aliases: [generation record]
+  also: [drift, fingerprint]
+- id: drift
+  term: Drift
+  definition: A difference between a file in a copy and what the manifest says the factory made.
+  also: [manifest]
+- id: receipt
+  term: Receipt
+  definition: A record of one run, kept as evidence, of what went in and what came out by fingerprint, and the result.
+  also: [manifest, fingerprint]

@@ -1,0 +1,32 @@
+{
+  "position": 11,
+  "atlas": {
+    "activities": [
+      {
+        "id": "agents",
+        "label": "Make it work with agents"
+      }
+    ],
+    "audience": [
+      "Developer",
+      "Team lead"
+    ],
+    "inputs": [
+      {
+        "id": "repository",
+        "label": "A repository coding agents work in"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "agents-md",
+        "label": "An AGENTS.md every agent reads"
+      }
+    ]
+  },
+  "subject": "Instructions for coding agents in a repository",
+  "app": {
+    "kind": "reader",
+    "projectKey": "write-agent-instructions-app"
+  }
+}

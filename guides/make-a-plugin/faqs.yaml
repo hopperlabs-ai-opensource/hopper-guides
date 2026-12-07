@@ -1,0 +1,36 @@
+- id: need-a-plugin
+  question: Do I need a plugin to share one skill?
+  answer: No. A skill, a connector, a hook or an agent works on its own. Make a plugin when several parts travel together, or when you will share them, install them in many projects or release them in versions.
+  chapter_id: decide
+- id: what-it-costs
+  question: What does a plugin cost the person who installs it?
+  answer: The name and description of each skill it carries sit in the agent's context on every turn, its MCP servers run in every session where it is on, and what it runs, it runs as that person.
+  chapter_id: decide
+- id: one-plugin-two-clients
+  question: Can one plugin serve Claude Code and Codex?
+  answer: Yes. Write .claude-plugin/plugin.json for Claude Code and a root plugin.json for ChatGPT and Codex, which OpenAI recommends for new packages. OpenAI also reads a Claude-compatible manifest.
+  chapter_id: layout
+- id: skill-not-loading
+  question: Why does a skill in my plugin not load?
+  answer: Usually because it was saved inside .claude-plugin/, where only plugin.json belongs, or because the manifest names a path that does not start with ./ or is not there. claude plugin validate and check_plugin both name the file.
+  chapter_id: manifest
+- id: connector-skipped
+  question: Why is my plugin's connector skipped?
+  answer: 'An entry with a url but no type is read as a local stdio server and skipped. Add "type": "http" in .mcp.json, and a transport type for each server in the portable mcp.json.'
+  chapter_id: manifest
+- id: codex-marketplace
+  question: What does a Codex marketplace entry need that Claude Code's does not?
+  answer: policy.installation, policy.authentication and category on each entry. The file lives at .agents/plugins/marketplace.json, and each source.path starts with ./ from the marketplace root.
+  chapter_id: marketplace
+- id: old-version
+  question: I pushed a new release and people still have the old one. Why?
+  answer: plugin.json sets a version that the release did not change, so the update says they are already up to date. Raise the version on every release, or leave it out in a git-hosted marketplace so the commit is the version.
+  chapter_id: version
+- id: rename
+  question: Can I rename my plugin after people install it?
+  answer: No. Installs are recorded under the name, so a new name is a new plugin. Keep the name, add a renames entry in the marketplace to move installs, and change displayName for a new label.
+  chapter_id: version
+- id: does-it-help
+  question: How do I know my plugin helps?
+  answer: Run the same cases with and without it. claude plugin eval reports both scores and the difference; a difference near zero usually means the agent is not choosing the skill, so rewrite its description.
+  chapter_id: test

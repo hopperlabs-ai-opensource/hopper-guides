@@ -1,0 +1,23 @@
+# A worked example: every file the manifest lists is as the factory made it, by fingerprint and mode, so the copy is
+# ready, and the whole-copy fingerprint the manifest records (worked out the way Hopper's product renderer works out
+# its renderedTreeDigest) matches. The manifest itself sits in the copy and is not counted as unlisted. The texts
+# behind the fingerprints are stated in check-manifest.yaml. Not run yet: the guide is a draft.
+id: check-manifest-ready
+task_id: check-manifest
+inputs:
+  manifest:
+    files:
+      - {path: README.md, sha256: 365d0b84ae63c2afc293dedd2b00bdf0dc8d6ef70c9297d90f9e5682ab0d72ee, mode: 420}
+      - {path: scripts/check.sh, sha256: 660d71019f01ce9fcfd7ab4df07da679b242b222260eb8966d57f271237c2d07, mode: 493}
+      - {path: .gitignore, sha256: 4d56952b0fb13bf8f9b6c13a6d4c34a075bac3af447636a1df4335d7576e2f97, mode: 420}
+    whole_copy_sha256: "sha256:4d832ee96ae4b71d95bd4fc2e17accc840635e8c0dba65fbea65e373279eef5f"
+  on_disk:
+    - {path: .gitignore, sha256: 4d56952b0fb13bf8f9b6c13a6d4c34a075bac3af447636a1df4335d7576e2f97, mode: "0644"}
+    - {path: .hopper-generation.json, sha256: ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356, mode: "0644"}
+    - {path: README.md, sha256: 365d0b84ae63c2afc293dedd2b00bdf0dc8d6ef70c9297d90f9e5682ab0d72ee, mode: "0644"}
+    - {path: scripts/check.sh, sha256: 660d71019f01ce9fcfd7ab4df07da679b242b222260eb8966d57f271237c2d07, mode: "0755"}
+  manifest_path: .hopper-generation.json
+expected:
+  fields: [ready, drifted, missing, unlisted, mode_changed, whole_copy_match, next]
+  values: {ready: true, drifted: [], missing: [], unlisted: [], mode_changed: [], whole_copy_match: true}
+execution: {status: not_run}

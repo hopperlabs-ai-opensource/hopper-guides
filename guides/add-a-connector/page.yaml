@@ -1,7 +1,7 @@
 # How the page shows this guide. The Guide Kit does not read this file.
 position: 4
 colour: blue
-gets: One address that Claude, ChatGPT, Codex and Gemini can all add, with tools that do your product's jobs
+gets: One address that Claude, ChatGPT, Codex, Gemini and Grok Build can all add, with tools that do your product's jobs
 makes: {label: "A connector", note: "one address"}
 from:
   - A product with something worth asking for
@@ -30,7 +30,7 @@ steps:
     show: {path: connector/server.ts, after: "const { host } = new URL(request.url)", lines: 3}
   - chapter: try
     does: Send one request that asks for the list of tools, and read what comes back.
-    run: "curl -s -X POST https://example.com/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}'"
+    run: "curl -s -X POST https://example.com/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -H 'MCP-Protocol-Version: 2026-07-28' -H 'Mcp-Method: tools/list' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}'"
   - chapter: clients
     does: Give the same address to each client, in the way that client wants it.
     show: {path: src/agent-doors.ts, after: "id: 'claude-code'", lines: 3}
@@ -43,4 +43,4 @@ keep:
   - One public address that every client adds
   - The line each client needs, ready to paste
   - A listing where people and agents find it
-words: [connector, tool, agent, mcp, server, client, address, streamable-http, sign-in, registry, header]
+words: [connector, tool, agent, mcp, server, client, address, streamable-http, sign-in, registry, header, decision]

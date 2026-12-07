@@ -1,0 +1,39 @@
+people:
+  - id: builder
+    who: Someone who has made a connector, a skill or a guide
+    why: They want to know which agent uses it right, set up which way, and whether it helps at all
+    wants: A scoreboard they can trust, and the commands that make it again
+    knows: Their own product, and how to run a command
+  - id: keeper
+    who: Someone who looks after a connector or a guide that is already published
+    why: Agents and their versions change, and a result from last month may not hold today
+    wants: To run the same tests again and see what moved
+    knows: The tests and the last scoreboard
+agents:
+  - id: claude-code
+    stance: include
+    why: Starts other agents from its shell, keeps their transcripts and grades each run through the connector
+    needs: [shell, files, mcp, network]
+  - id: codex
+    stance: include
+    why: Starts other agents from its shell, keeps their transcripts and grades each run through the connector
+    needs: [shell, files, mcp, network]
+  - id: gemini-cli
+    stance: include
+    why: Can run the commands and grade runs through the connector; this site's proof has not yet run it as a subject
+    needs: [shell, files, mcp]
+  - id: cursor
+    stance: include
+    why: Can run the commands in a project's terminal and grade runs through the connector
+    needs: [shell, files, mcp]
+  - id: claude
+    stance: include
+    why: Grades a run whose calls are pasted in, with score_run on the connector; it cannot start other agents
+    needs: [mcp]
+  - id: chatgpt
+    stance: include
+    why: Grades a run whose calls are pasted in, with score_run on the connector; it cannot start other agents
+    needs: [mcp]
+  - id: webmcp
+    stance: exclude
+    why: The browser tab's tools find a guide and how to connect it; they cannot start an agent or keep a transcript

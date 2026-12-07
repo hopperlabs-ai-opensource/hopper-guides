@@ -1,0 +1,1 @@
+- {id: this-site-tools, title: "This site's own six tools as its connector served them on 2026-12-07, sent to check_tools; the four findings were fixed the same day", step: check, path: examples/this-site-tools.json}

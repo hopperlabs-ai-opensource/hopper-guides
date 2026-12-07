@@ -1,0 +1,38 @@
+- id: read-guide
+  description: Read Make a plugin, its steps, words and sources
+  inputs:
+    schema:
+      type: object
+      properties:
+        guide_id: {const: make-a-plugin}
+      required: [guide_id]
+      additionalProperties: false
+  output_fields: [id, title, steps, words, sources, review_scope]
+  target:
+    kind: read
+    tool: get_guide
+    arguments: {guide_id: make-a-plugin}
+- id: check-plugin
+  description: Check a plugin's manifest and marketplace files for Claude Code and Codex, and list what is missing or wrong, file by file
+  inputs:
+    schema:
+      type: object
+      properties:
+        files:
+          type: object
+          description: The files to check, keyed by path from the top folder sent, such as .claude-plugin/marketplace.json or plugins/my-plugin/.claude-plugin/plugin.json; each value is that file's whole text.
+          additionalProperties: {type: string}
+        other_paths:
+          type: array
+          items: {type: string}
+          description: Paths that exist in the folder but whose text is not sent, such as README.md. When given, a missing README.md at the plugin root is reported.
+        clients:
+          type: array
+          items: {enum: [claude-code, codex]}
+          description: Which clients the plugin is for. Leave it out to judge from the files.
+      required: [files]
+      additionalProperties: false
+  output_fields: [ready, clients, plugins, findings, next]
+  target:
+    kind: generic
+    tool: check_plugin

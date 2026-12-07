@@ -1,0 +1,12 @@
+// Build a factory now, or not. Serves the playbook step `decide` (step-kind:decision).
+// Three copies made by hand (the rule of three), the differences between them named, and no checklist that would do.
+system BuildAFactory version "1.0.0";
+input copies_made_by_hand: Number;
+input differences_named: Bool;
+input checklist_would_do: Bool;
+enum Verdict { "build-now", "wait-for-more-copies", "write-a-guide" };
+let three_or_more: Bool = gte(copies_made_by_hand, 3);
+let build: Bool = all(three_or_more, differences_named, not(checklist_would_do));
+let verdict: Verdict = if(build, variant("Verdict", "build-now"), if(checklist_would_do, variant("Verdict", "write-a-guide"), variant("Verdict", "wait-for-more-copies")));
+output decision = verdict;
+output build_now = build;

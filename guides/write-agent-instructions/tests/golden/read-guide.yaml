@@ -1,0 +1,8 @@
+# A worked example: read this guide through the connector. Not run yet: the guide is a draft and not in the catalogue.
+id: read-guide
+task_id: read-guide
+inputs: {guide_id: write-agent-instructions}
+expected:
+  fields: [id, title, steps, words, sources, review_scope]
+  values: {id: write-agent-instructions}
+execution: {status: not_run}

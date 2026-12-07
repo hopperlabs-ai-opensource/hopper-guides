@@ -1,0 +1,733 @@
+- id: context-not-enforced
+  text: "Claude Code treats CLAUDE.md files as context, not enforced configuration; a PreToolUse hook is what blocks an action whatever Claude decides."
+  step: decide
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L36", quote_sha256: ae8cef480e9c9c90344111e8b8f1193ed7e5e3389e0e4c57ff64457e0085dbd3}
+- id: every-session-facts
+  text: "Anthropic advises keeping CLAUDE.md to facts Claude needs in every session, and moving a multi-step procedure, or a rule for one part of the code, to a skill or a path-scoped rule."
+  step: decide
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L51", quote_sha256: 2cc9c07b8c656b5f854db58577327d0bcb67a7d0d4f957e9a3fd6b148c9819a6}
+- id: skills-on-demand
+  text: "In Claude Code, rules load every session or when matching files open, while skills load only when invoked or judged relevant to the prompt."
+  step: decide
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L174", quote_sha256: 14192186bf531ea59e41659f1f339f432fa34951d58e95c315183cee7b55249f}
+- id: must-every-time-hook
+  text: "Anthropic advises that anything that has to happen every time be a hook, a deny rule or a managed setting, because Claude may decide a guideline does not apply."
+  step: decide
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-best-practices, locator: "md:L294", quote_sha256: 634dfbfe78223765ccd062dd45900aee1506184c74f5082bce582441cc3b1e32}
+- id: add-on-second-mistake
+  text: "Anthropic suggests adding a line to CLAUDE.md when Claude makes the same mistake a second time."
+  step: decide
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L46", quote_sha256: 581f31d77487f93f613d40a3f5e7aa35bf9d75cfe2a19da583aa3b3fecbb2578}
+- id: grok-add-on-repeat
+  text: "Grok Build suggests adding a rule when the agent makes the same mistake more than once."
+  step: decide
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-build-rules-help, locator: "md:L57", quote_sha256: 9be1812a2c2ba85c066764408428ae583b91eec08826594cef8d4a81eb513a18}
+- id: only-what-it-cannot-find
+  text: "Anthropic says CLAUDE.md works best when it holds only what Claude could not work out from the code itself."
+  step: write
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-best-practices, locator: "md:L135", quote_sha256: 7c813f279b9988c42d674c72ff882b528f5143786c3f67e3400e5730fb1d6a05}
+- id: commands-to-confirm
+  text: "First on Anthropic's list for CLAUDE.md is how to confirm work: the exact test, typecheck and lint commands, and how to run a single test file."
+  step: write
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-best-practices, locator: "md:L137", quote_sha256: 10ab9208e6182611db92d79316bf368a50043c35eaa56816226c2f3c7213cc52}
+- id: misleading-places
+  text: "Anthropic's list includes places where the code misleads, such as an old pattern new code must not copy or a folder that looks unused but is not."
+  step: write
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-best-practices, locator: "md:L138", quote_sha256: 01cdabd6b1c9ded03a1ab98944bada08a772cf45e9f482d02128b2992749e26f}
+- id: decisions-not-in-repo
+  text: "Anthropic's list includes decisions that are not in the repository, such as which error helper the team settled on and how deploys work."
+  step: write
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-best-practices, locator: "md:L139", quote_sha256: dc90ee3de3c0df8e0b0d9612698425609ba47310e187d2ef012b3ce32c0ab742}
+- id: corrected-twice
+  text: "Anthropic's list ends with anything Claude has had to be corrected on twice."
+  step: write
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-best-practices, locator: "md:L140", quote_sha256: 80b96e9d2105d7e4d1c9f6d203f9ee81f0b8f7be66f821939f82afb10da3d9d1}
+- id: command-most-useful
+  text: "When a repository already has a check, Anthropic calls the command that runs it the single most useful line in CLAUDE.md."
+  step: write
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-best-practices, locator: "md:L243", quote_sha256: 3628141fc2679009115c681e4e74c8efc11471612f621270df0103a3b6402a61}
+- id: concrete-instructions
+  text: "Anthropic advises instructions concrete enough to verify, such as \"Run npm test before committing\" instead of \"Test your changes\"."
+  step: write
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L82-L86", quote_sha256: 76a82835f9bf065a02c90fdfd9004493d4d534f7dda089b3ba6f9b32c8b47d67}
+- id: headers-and-bullets
+  text: "Anthropic advises grouping instructions under Markdown headings and bullets, which Claude follows more easily than dense paragraphs."
+  step: write
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L91", quote_sha256: 409eda5ffbf6720d53790a973242b8960e5c7a7a136e5c6e3e5f2867d57dc09f}
+- id: contradictions
+  text: "When two instructions contradict each other, Claude may pick one of them arbitrarily."
+  step: write
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L92", quote_sha256: e8217db9856a85862f48bd6e43417c5d7d2fd25bfbd62e4024334c8f20887dbb}
+- id: do-not-describe-layout
+  text: "Anthropic no longer advises describing the architecture and file layout in CLAUDE.md, because Claude reads the repository itself."
+  step: write
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-best-practices, locator: "md:L621", quote_sha256: c26352c1470c9d2d661465865859a9fcc7f2e80dece8232dc3d4ff5bad9fc1c5}
+- id: emphasis-over-applies
+  text: "Anthropic says current models follow a plainly worded line, and that piling on IMPORTANT or capitals mostly makes Claude over-apply the rule."
+  step: write
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-best-practices, locator: "md:L616", quote_sha256: c851b1d198dacf2ee86acae481063bd4e9035308c2168ee56a0220260de35c34}
+- id: grok-avoid
+  text: "Grok Build advises leaving out whole style guides, every common command, rarely needed edge cases and copies of code already in the repository."
+  step: write
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-build-rules, locator: "md:L182-L185", quote_sha256: 6dadd7ba616634c998fc9b950a1ba1475efc44164743b58b8d2d09e7afc9e795}
+- id: patterns-agents-md
+  text: "HopperLabs' Patterns entry for AGENTS.md is to put the build command, the test command and the repository rules where a coding agent can find them."
+  step: write
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: patterns-agents-md, locator: "ts:L43", quote_sha256: 8923e50037afd00df841522b3774a3fe6c53f0fe8f012336e4e2a96555c228c1}
+- id: agents-md-defined
+  text: "Anthropic defines AGENTS.md as a Markdown file of project instructions written for AI coding agents."
+  step: root
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-glossary, locator: "md:L15", quote_sha256: 03f533b2d2786b5a98d82c817950b514044f4bfb588363dcdfb8292f8b04ac52}
+- id: codex-reads-agents-md
+  text: "Codex reads AGENTS.md files before doing any work."
+  step: root
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-agents-md, locator: "md:L5", quote_sha256: 10b95d7c766ef867792d91b527d55ee29a6fbd4716e1235150429cf64b6b077b}
+- id: codex-root-down
+  text: "Codex walks from the project root, usually the Git root, down to the folder it starts in, and takes at most one instruction file from each folder."
+  step: root
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-agents-md, locator: "md:L12", quote_sha256: cb9fb293565bc7076d6be0ec7c1a44cff66763ecd4d3c9322a0c73bce3b40f64}
+- id: codex-concatenates
+  text: "Codex joins the files from the root down, so a file nearer the start folder comes later and overrides what came before."
+  step: root
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-agents-md, locator: "md:L13", quote_sha256: 5da99eeaf498599c17b5159311a9d06212067395f7ce615edb0b2afd6c6a373d}
+- id: codex-other-names
+  text: "Codex ignores file names that are not on its list: AGENTS.override.md, AGENTS.md and any names in project_doc_fallback_filenames."
+  step: root
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-agents-md, locator: "md:L159", quote_sha256: f12d9f1239a7faa03d5efaf8c57f2a122c66664d755d7617d0b8dda05d763e6f}
+- id: grok-terminal-agents-md
+  text: "Grok Build's terminal loads an AGENTS.md at the repository root into every session."
+  step: root
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-build-project-rules, locator: "md:L7", quote_sha256: b2933574fa9e92d293b5c7139e9b05d9d300f086260f8a4e887afeaccd2930c7}
+- id: grok-aw-agents-md
+  text: "Grok Build's Agents Window picks up an AGENTS.md in the project root without being told."
+  step: root
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-build-rules-help, locator: "md:L41", quote_sha256: ed6b183e264a246b354198e6a6cdd58e8521f8a0cca052d07adab6d27c254edb}
+- id: claude-reads-agents-md
+  text: "Claude Code reads AGENTS.md as the project instructions when no CLAUDE.md or CLAUDE.local.md is in the start folder or above it."
+  step: root
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L359", quote_sha256: eae377c3c0eb8bf1cdeca69e7daab0a3b116cf0e79b06d68e09d8086908b20ef}
+- id: claude-agents-version
+  text: "Claude Code reads AGENTS.md directly from version 2.1.277."
+  step: root
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L367", quote_sha256: e54015d7e69fdcdff630f5c879b98a53448012ae711284248bca30eb61b6991f}
+- id: claude-project-files
+  text: "Claude Code's project instructions are ./CLAUDE.md or ./.claude/CLAUDE.md, with ./AGENTS.md loading instead of them or alongside them."
+  step: root
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L61", quote_sha256: 7326d4fe4a65cb67d3c942e8fdd081b87157b8938fc8a806c0ebeed5fa08ab3f}
+- id: project-file-shared
+  text: "A project CLAUDE.md holds instructions for anyone working on the project and is shared through version control."
+  step: root
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L70", quote_sha256: dab0091a1a1905bf854bfdc19781562d3580a3cd26142ad3af7e729734e284be}
+- id: codex-points-to-agents-md
+  text: "OpenAI's Codex page sends readers to the AGENTS.md website, agents.md, for more on the format."
+  step: root
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-agents-md, locator: "md:L218", quote_sha256: 3874c2182560b22c9792aeefa2de1eb83e005e564f16c518c0a04ae4870f764b}
+- id: agents-md-readme
+  text: "The AGENTS.md format's own site calls it a README for agents: a dedicated, predictable place for the context and instructions that help AI coding agents work on a project."
+  step: root
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: agents-md-site, locator: "md:L12", quote_sha256: 54ed09a911f84a53f1610c7e4d9905fa19ea18f00635fea464c8d10efc9aeb7e}
+- id: agents-md-plain-markdown
+  text: "AGENTS.md has no required fields: it is standard Markdown, under any headings."
+  step: root
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: agents-md-site, locator: "md:L1056", quote_sha256: 1a524de425905426d8f5d085079350b67d0cfd52fa11807fd48f07dc9f60e550}
+- id: agents-md-steward
+  text: "AGENTS.md is stewarded by the Agentic AI Foundation, under the Linux Foundation."
+  step: root
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: agents-md-site, locator: "md:L1032", quote_sha256: b75f172a95e04882c2057f6392c3539baab86a553e0f77f19722117927d78980}
+- id: gemini-reads-gemini-md
+  text: "Gemini CLI's context files have the default name GEMINI.md."
+  step: root
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: gemini-cli-gemini-md, locator: "md:L3", quote_sha256: 8b739435b50260fc06b37fd1d11eee0c8854ff654eab9875c17c5d207f51d8da}
+- id: gemini-file-name
+  text: "Gemini CLI reads other names when context.fileName in settings.json names them: one name, or a list such as AGENTS.md, CONTEXT.md and GEMINI.md."
+  step: root
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: gemini-cli-gemini-md, locator: "md:L96-L98", quote_sha256: 3d4afded791a4956a218802bb85724a37504766d2b239f5bc1de8e7f67013d6f}
+    - {source: gemini-cli-gemini-md, locator: "md:L105", quote_sha256: 81a569ff911e35029a0adbc0ed245947388110d6c5cb2b43979a573ee910a30b}
+- id: gemini-project-settings
+  text: "Gemini CLI's project settings are .gemini/settings.json in the project's root folder, and they override the user's settings."
+  step: root
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: gemini-cli-configuration, locator: "md:L48-L51", quote_sha256: 8c2268989a766a2e01d22a16b11b31e04687ae3b791b7e6343861bc335c6a385}
+- id: gemini-agents-md-setting
+  text: "The AGENTS.md site says to configure Gemini CLI to use AGENTS.md in .gemini/settings.json."
+  step: root
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: agents-md-site, locator: "md:L1164", quote_sha256: ec5c7515c2bd068547ebcf04b6b01c29af5261615e186fd6eaff720f6812bf2d}
+- id: gemini-imports
+  text: "A Gemini CLI context file imports another file with @ and its path, relative or absolute; an @ inside a code block or code span is ignored."
+  step: root
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: gemini-cli-gemini-md, locator: "md:L73-L75", quote_sha256: b887a8cb34ec19bfde357886bde08667e006ab65bdadb8795ea1383d31bc5eec}
+    - {source: gemini-cli-memport, locator: "md:L118-L119", quote_sha256: 214ad4334801963b7763030da078979bd250cd8e1f79eaaa2190a5d4d8057d5c}
+- id: gemini-import-depth
+  text: "Gemini CLI follows imports up to five levels deep by default."
+  step: root
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: gemini-cli-memport, locator: "md:L101-L102", quote_sha256: 4ee31cabd29561ab833a3aed1150975c60c0ec0e82aff4b755c203deb22295b2}
+- id: claude-md-hides-agents-md
+  text: "When a CLAUDE.md or CLAUDE.local.md is in the start folder or above it, Claude Code reads the CLAUDE.md files only, not AGENTS.md."
+  step: claude
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L360", quote_sha256: 76f2edd9d05ad49750d408b3fe0f084b01e0648af14460def4f8d0f5f84bb2cb}
+- id: local-md-counts
+  text: "A CLAUDE.local.md counts as a CLAUDE.md, so adding one stops Claude Code reading AGENTS.md."
+  step: claude
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L385", quote_sha256: 351a4bf45129fd766a4373fa685610d24a27592236bfeea43e550cd3dbfc90b6}
+- id: claude-md-import
+  text: "An @AGENTS.md import in a CLAUDE.md beside it keeps AGENTS.md the one file every tool shares."
+  step: claude
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L445", quote_sha256: 32ea420abea44b02b9e6ddabaac54a6563c94bc6517af8a918517fd40ef1d245}
+- id: claude-lines-below
+  text: "Claude-specific instructions go below the @AGENTS.md import."
+  step: claude
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L447", quote_sha256: c70010e720e33a1b504d7e28ef5e49b54773a069d838b834d822db394a93c9ab}
+- id: import-never-twice
+  text: "Keeping a CLAUDE.md that holds @AGENTS.md never makes Claude read AGENTS.md twice."
+  step: claude
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L438", quote_sha256: 0d7d21cfc13d5fe13ec883bcedbff6d0fd030366cdd7600b65bcfd122d524e66}
+- id: words-do-not-load
+  text: "A CLAUDE.md that tells Claude in words to read AGENTS.md shows it to Claude only if Claude decides to open the file."
+  step: claude
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L439", quote_sha256: d7205da9af9bda0132198c60880da0163333ba30a336eab3cfeb6f8b97fb559e}
+- id: symlink-option
+  text: "Without Claude-only lines, a symlink from CLAUDE.md to AGENTS.md also works."
+  step: claude
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L457", quote_sha256: d4a9547c41aa95825e1c262a96ee186370eb9b13f957407b18dcfa4d3d9683f0}
+- id: symlink-windows
+  text: "Anthropic advises the import over a symlink when anyone works on Windows, where Git checks a committed symlink out as a one-line text file unless core.symlinks is enabled."
+  step: claude
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L466", quote_sha256: cdc2e2f667b2352289b2106b3d9e3d05da69cd766ade17ba1f93bbe84fa236bb}
+- id: import-skips-code
+  text: "Claude Code does not import a path written inside backticks or a fenced code block."
+  step: claude
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L114", quote_sha256: 0075e581aec213de0dae0d1616181bcbe21f3d6f665e2be104896a33ef6e6f0f}
+- id: claude-imports
+  text: "An @path import in CLAUDE.md loads the named file into context with it, read relative to the importing file, at most four hops deep."
+  step: claude
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L104-L106", quote_sha256: a2abb8cd7503ca8e18f5f55cf48c5938757bfd7aec391193b98b48e9f9e2791f}
+- id: both-files-setting
+  text: "Setting Project instructions to claude-md-and-agents-md makes Claude Code read each folder's CLAUDE.md files and then its AGENTS.md."
+  step: claude
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L394", quote_sha256: 307d289a16f5e09c821d74988db619800c53505c741e354a81a9e5e2b69b1468}
+- id: agents-md-unavailable
+  text: "Some sessions, such as those on Claude Code versions before 2.1.277, read CLAUDE.md files only, and an import is how to give them AGENTS.md."
+  step: claude
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L416-L422", quote_sha256: f83616fdb00933a523e6034d791d542226b61c6b455131d9d15b8ef1b9afc363}
+- id: grok-reads-claude-md
+  text: "Grok Build reads CLAUDE.md the same way as AGENTS.md and applies it to every conversation, whatever its alwaysApply setting."
+  step: claude
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-build-rules-help, locator: "md:L97-L99", quote_sha256: 257c95227c8bd1f25399267dfbc2b028d0324e3e6bcd664c55f075549de97e93}
+- id: claude-not-read-names
+  text: "Claude Code does not read AGENTS.local.md, AGENTS.override.md or anything under a .agents/ folder."
+  step: nested
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L381", quote_sha256: d12b912f0f85485f765ecffd4fb35e21b852653305b78518f26e7794c8b6461b}
+- id: claude-loads-up-the-tree
+  text: "Claude Code loads CLAUDE.md and CLAUDE.local.md from the folder it starts in and every folder above it."
+  step: nested
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L144", quote_sha256: c4b1b6ab4493e022d5672722c296535e20e0c662ef02113d6fcadd8ea267f585}
+- id: claude-root-first
+  text: "Claude Code joins those files from the top folder down, so the file nearest the start folder is read last."
+  step: nested
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L146", quote_sha256: ac82fa6fc4d35d4d41288e63ed5c1b169dbc96cc2687560b41011390219a30a5}
+- id: claude-subfolders-on-demand
+  text: "Claude Code loads a subfolder's CLAUDE.md once Claude reads, writes or edits a file in that subfolder."
+  step: nested
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L148", quote_sha256: c2cf5c28ca6ffbcb4b1546d6f7104214c39e26fffb121cece78407a815f08efc}
+- id: claude-subfolder-agents-md
+  text: "Claude Code reads a subfolder's AGENTS.md when it opens a file there and that subfolder has no CLAUDE file of its own."
+  step: nested
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L379", quote_sha256: 546f74d301530f8db2906dda9331e89c012bc608c0c206d78e205156e156a098}
+- id: codex-stops-at-start
+  text: "Codex stops looking once it reaches the folder it starts in, so an override belongs as close as possible to the work it is for."
+  step: nested
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-agents-md, locator: "md:L83", quote_sha256: 98ee646d31e633bf22d1f34e68d13ff67811670ee67bf56b278d3ae1f4a30eee}
+- id: codex-override-first
+  text: "In a folder that holds both, Codex reads AGENTS.override.md and ignores AGENTS.md."
+  step: nested
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-agents-md, locator: "md:L104-L105", quote_sha256: 32730d3caf3c9d2f8d3c535c74eab8e25d6f1d0e322dbe405af6e83461499a7b}
+- id: grok-terminal-root-down
+  text: "Grok Build's terminal loads global rules first, then every folder from the repository root down to the working folder, deeper files winning on conflicts."
+  step: nested
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-build-project-rules, locator: "md:L11-L14", quote_sha256: 97f0a9e19bad79debabb6bde68e1b5bac8d9646a526c12ef171b0c5efc0045b6}
+- id: grok-nested-subtree
+  text: "In Grok Build's terminal, a nested AGENTS.md applies to its own part of the tree."
+  step: nested
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-build-project-rules, locator: "md:L20", quote_sha256: 0b80180b399f5bf8231b92f8cdd1d272a6e6b21df47b334fe6d5fa80331f8f6e}
+- id: grok-aw-nested
+  text: "Grok Build's Agents Window applies a nested AGENTS.md when the agent works with files in that folder or below it."
+  step: nested
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-build-rules, locator: "md:L366", quote_sha256: 0eaf190697c5179dd8d6ab188db3d73e5d739f98a20e4457ca6ca0129e71211d}
+- id: grok-aw-combined
+  text: "Grok Build combines nested AGENTS.md files with their parents', the more specific instructions winning."
+  step: nested
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-build-rules, locator: "md:L381", quote_sha256: 41fc7c40d7750ff4e0034d644e6c19b5e14c6afe8eb4cef2b5beebcb07a3b2a1}
+- id: agents-md-nearest-wins
+  text: "The AGENTS.md site says the closest AGENTS.md to the edited file wins, and explicit chat prompts override everything."
+  step: nested
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: agents-md-site, locator: "md:L1068", quote_sha256: 7b5674afd8de29baeed6b609baa37e3e9cf1ed020fdca916b5526e1a3c1745dd}
+- id: gemini-up-the-tree
+  text: "Gemini CLI looks for its context files in the folder it works in and each folder above it, up to the one that holds .git or the home folder."
+  step: nested
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: gemini-cli-gemini-md, locator: "md:L25-L26", quote_sha256: 7cdfedc9659022251befa20fa8c4c6becc8aac3dd8f9720070a453143d0309cd}
+    - {source: gemini-cli-configuration, locator: "md:L3052-L3055", quote_sha256: 4c2138b5ed99c6ef4af3342b661f961819f3a27d73c86be1b478484d7345debf}
+- id: gemini-every-prompt
+  text: "Gemini CLI joins the context files it finds and sends them to the model with every prompt."
+  step: nested
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: gemini-cli-gemini-md, locator: "md:L13-L15", quote_sha256: 9b85cc561419eb84542728f0807068cb195d5f966b9d3c187b7b90e7460aa139}
+- id: gemini-below-start
+  text: "Below the start folder, Gemini CLI's GEMINI.md page says it reads a folder's context file once a tool works with a file there; its configuration page says it also scans up to 200 folders below the start folder."
+  step: nested
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: gemini-cli-gemini-md, locator: "md:L31-L33", quote_sha256: 669dee4bf623abbdfd55ad66e8fb5b65c6c41ac8d1452c706cb5faf388b922ca}
+    - {source: gemini-cli-configuration, locator: "md:L3058-L3064", quote_sha256: e0008cbf0133fb1e9483f4195a2ce26d542718a5b8256436b0a01e5f9d8c3f8e}
+- id: claude-rules-recursive
+  text: "Claude Code finds every .md file in .claude/rules/, in subfolders too."
+  step: rules
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L178", quote_sha256: 1040c11e92848f52b4fadef0d8f888a9b27364ff98c6ef2b1b80a2a4c93bf1b1}
+- id: claude-rules-at-start
+  text: "A rule in .claude/rules/ without paths front matter loads at launch, with the same priority as .claude/CLAUDE.md."
+  step: rules
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L190", quote_sha256: 54b3f850da0b540199700c65f9a8ce48bf70522564b966e89fe721c674cc20f7}
+- id: claude-nested-rules
+  text: "Rules in a subfolder's .claude/rules/, like path-scoped rules, load on demand."
+  step: rules
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L192", quote_sha256: 6754da204d1d99a052283d7b2b60d6a75a69c167bc9d17fcb7a1b9f071b8062e}
+- id: claude-paths-rule
+  text: "A rule with paths front matter loads when Claude reads, writes or edits a file that matches."
+  step: rules
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L211", quote_sha256: 38f5798587361a63a3e02abed8dd71614e37baa40ca352fcc805648100faf466}
+- id: claude-only-paths
+  text: "paths is the only front-matter field Claude Code reads from a rule, and it removes the front matter before loading the rule."
+  step: rules
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L249", quote_sha256: 0e195ab28091441aa1750c340f9b0e62acc54f9f454c3f98116494cfc159066f}
+- id: grok-terminal-names
+  text: "Grok Build's terminal reads AGENTS.md, Agents.md, AGENT.md, CLAUDE.md, Claude.md and CLAUDE.local.md in each folder, and every .md file in .grok/rules/, skipping files .gitignore lists."
+  step: rules
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-build-project-rules, locator: "md:L16", quote_sha256: 39d1eb12b58df137cca3b11bae532a8412e33f249c49e65bea0a9dab47a13e91}
+- id: grok-terminal-compat-rules
+  text: "Grok Build's terminal reads only plain .md files directly inside .claude/rules/ and .cursor/rules/, never .mdc, and loads each in every session with its front matter stripped."
+  step: rules
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-build-project-rules, locator: "md:L18", quote_sha256: eba291c74c8aafdd455f25df904eb0ef3b7ccd9e5b2ec2b082f3d2025d523e24}
+- id: grok-aw-mdc-only
+  text: "Grok Build's Agents Window reads only .mdc files in .cursor/rules and ignores a plain .md file there."
+  step: rules
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-build-rules, locator: "md:L41", quote_sha256: 8e9966406da2e6cec015ac0dc6a9f6cae7c6f8e84f97c8ffca9beace83158f72}
+- id: grok-aw-activation
+  text: "In the Agents Window, alwaysApply true includes a rule every time, globs attach it when a matching file is in context, a description lets the agent pull it in, and none of these means only when @-mentioned."
+  step: rules
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-build-rules, locator: "md:L64-L69", quote_sha256: 9208550fc4ef03d88a42229ef0217b34f17d39ba12f724d9941b93a6efe6e73a}
+- id: grok-aw-files-read
+  text: "Grok Build's two surfaces read different rules files: .mdc files in .cursor/rules for the Agents Window, .md files in .grok/rules/, .cursor/rules/ and .claude/rules/ for the terminal."
+  step: rules
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-build-rules, locator: "md:L164", quote_sha256: ab436347e5ba568bcf6cb856a77d2c261a23415243b9efefaa62a1120b97a168}
+- id: grok-at-not-inlined
+  text: "In Grok Build, an @file mention tells the agent where to look; the file's contents are not inlined."
+  step: rules
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-build-rules, locator: "md:L134", quote_sha256: b10face8900b353f0f38f1683f85fc53999cb37a2366bcc6e1beaad3ddb0a4e7}
+- id: cursorrules-legacy
+  text: "Grok Build calls a .cursorrules file legacy and says it will be deprecated."
+  step: rules
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-build-rules-help, locator: "md:L88", quote_sha256: 287029b858f799bba6a5ce3e005aff80b03e2404c60c17b7e7240861a2ebcea4}
+- id: under-200-lines
+  text: "Anthropic's target is under 200 lines per CLAUDE.md, because longer files take more context and are followed less."
+  step: limits
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L90", quote_sha256: 55b4f9b36d247bce7da7a856397037ec7e776c5451e63bcca2f1791b42b48fd9}
+- id: imports-do-not-save
+  text: "Imports organise a long CLAUDE.md but do not reduce its cost, because imported files load with it."
+  step: limits
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L90", quote_sha256: 55b4f9b36d247bce7da7a856397037ec7e776c5451e63bcca2f1791b42b48fd9}
+- id: claude-4-mib
+  text: "Claude Code skips a CLAUDE.md file over 4 MiB."
+  step: limits
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L558", quote_sha256: 24261315c06aa47dc39deda7895815ada7ceb5d4d5c5eb215dc71e68d3943247}
+- id: claude-on-demand-limit
+  text: "Claude receives only the start of a subfolder CLAUDE.md or an on-demand rules file over its size limit, which is 40,000 characters on a 200K context window."
+  step: limits
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L638-L647", quote_sha256: b4d5fc13fb84ac87338898889ad21a176b6b25c84fc1ba54722a5e7732534dfb}
+- id: codex-32-kib
+  text: "Codex skips empty files and stops adding files once their combined size reaches project_doc_max_bytes, 32 KiB by default."
+  step: limits
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-agents-md, locator: "md:L15", quote_sha256: 05b4af6d0a952fc6270b0ee6d7f82f534196498771bafcb0c9f0479e6917bb32}
+- id: codex-limit-per-file
+  text: "Codex's advanced configuration page describes project_doc_max_bytes as how much to read from each AGENTS.md file."
+  step: limits
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-config-advanced, locator: "md:L1073", quote_sha256: ccff84592b5a890e44ca6bc51a7fa3ca54a7084c589adf052de1ad97c1a59bf6}
+- id: grok-no-cap
+  text: "Grok Build's terminal loads rules files in full, with no size cap, and follows short, specific instructions more reliably than long ones."
+  step: limits
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-build-project-rules, locator: "md:L30", quote_sha256: e4db06c74e2d75c2a8d16bbc5fdba58657376e38952e992c63e68f2eb82de649}
+- id: grok-under-500
+  text: "Grok Build advises keeping each rule under 500 lines and splitting large ones."
+  step: limits
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-build-rules, locator: "md:L173-L174", quote_sha256: 9f4b07aade9085c48ad5b602b6ac590ddaac17af6a9285b1ed45eb30ae7bba84}
+- id: important-wont-fix
+  text: "Anthropic says adding IMPORTANT to a line Claude keeps ignoring probably won't fix it: the file is too long, or the line belongs in a hook."
+  step: limits
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-best-practices, locator: "md:L172", quote_sha256: 6a44e8b3e2a491df12d778f509c284dada198486e12bfee20331407702acadd9}
+- id: root-survives-compaction
+  text: "The project-root CLAUDE.md is read again after /compact, while nested files and path-scoped rules load again on demand."
+  step: limits
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L658", quote_sha256: 55d97dd11cbad274156d1074ebf3132f26ca47b69f8236033c1c5eab820adeed}
+- id: claude-context-all
+  text: "In Claude Code, /context all lists the loaded files under Memory files."
+  step: check
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L72", quote_sha256: 96d801264f737526edb4ab2e4346165f2b04fcfc859a75af2b2355e321da9784}
+- id: claude-memory-lists-agents
+  text: "In Claude Code, /memory lists the path of an AGENTS.md that Claude read."
+  step: check
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L614", quote_sha256: 22d98fe9b4a6af68787e294e271d0609f46835c9893a50ddefda8c491f34f30c}
+- id: claude-prompt-audit
+  text: "/doctor prompt-audit reports instructions that are outdated, point at missing files or contradict each other, and changes nothing until asked."
+  step: check
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-memory, locator: "md:L96", quote_sha256: ac602e46e9247d2c4a34d16ce894a6f1908601f7acc4fc4d3625922b49908c0a}
+- id: codex-summarize
+  text: "Running codex --ask-for-approval never \"Summarize the current instructions.\" from the repository root echoes the guidance Codex loaded, in order."
+  step: check
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-agents-md, locator: "md:L203", quote_sha256: 898d5bbfe0062d62e0a5689418ab16134c599166b2078204021fbc91a5016866}
+- id: codex-rebuilds
+  text: "Codex rebuilds its instruction chain on every run, so there is no cache to clear."
+  step: check
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-agents-md, locator: "md:L206", quote_sha256: 9f7beb9e1d164d826d9d2860e61f8cd97d716ebb96466e1ec040ce8c73e61d29}
+- id: grok-inspect
+  text: "grok inspect lists each rules file Grok found, with its path and approximate token count."
+  step: check
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-build-project-rules, locator: "md:L43-L46", quote_sha256: 253269e2f482b2c6af66db974ef5f6c5c59876d366e5a115ac21449d8925e456}
+- id: gemini-memory-show
+  text: "In Gemini CLI, /memory show displays the full, joined context it sends to the model."
+  step: check
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: gemini-cli-gemini-md, locator: "md:L65-L67", quote_sha256: 5afbb682bf3066c910ddedc609342dca6a39cec0a9245fb26a1013ad45f79ad8}
+- id: tool-names-claims
+  text: "Each reading and finding from check_agent_instructions names the claim in this guide that it rests on."
+  step: check
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-check-agent-instructions, locator: "ts:L4-L5", quote_sha256: 1c6ba57bf34f6a497d1f6734f81e38cca6db5991025d900bce5594b4c5ef3021}
+- id: tool-reads-only-sent
+  text: "check_agent_instructions reads only the text of the files it is sent, and keeps nothing."
+  step: check
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-check-agent-instructions, locator: "ts:L6", quote_sha256: 7545f22d6d204657050e596fd8a927884ffadfe63cd4f35ada9cca5deb4084f9}
+- id: tool-unknown-where-silent
+  text: "check_agent_instructions answers unknown where an agent's own pages do not say, such as whether Grok Build's terminal reads a file below the start folder later."
+  step: check
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-check-agent-instructions, locator: "ts:L6", quote_sha256: 7545f22d6d204657050e596fd8a927884ffadfe63cd4f35ada9cca5deb4084f9}
+    - {source: guides-check-agent-instructions, locator: "ts:L169", quote_sha256: 773da83c3cf8d2cb9263e18bf770d8449be646c1fe6675671eb46cce2548b150}
+- id: tool-gemini-when-asked
+  text: "Left without agents, check_agent_instructions answers for Claude Code, Codex and both Grok Build surfaces; it answers for Gemini CLI when asked."
+  step: check
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-check-agent-instructions, locator: "ts:L20", quote_sha256: 0dce045191178ab50b1e950d4e4fb513251a3089f0e1fcec8762e67ad74c853e}
+- id: tool-gemini-settings
+  text: "check_agent_instructions takes the names Gemini CLI reads from context.fileName in a .gemini/settings.json it is sent, and otherwise answers for GEMINI.md."
+  step: check
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-check-agent-instructions, locator: "ts:L205", quote_sha256: cd6472e31b1aede5bda33fbbd32b0fdbfe0aa9d7198a8e8a35c28f15760cb8cd}
+- id: tool-codex-combined
+  text: "check_agent_instructions counts Codex's project_doc_max_bytes across the files Codex reads together, as Codex's AGENTS.md page does, because files under the limit together are under it each."
+  step: limits
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-check-agent-instructions, locator: "ts:L138-L139", quote_sha256: 2b4cebdc3296f050c2951a45eaa69ac86d978118b89e950568173bdb0ae2144a}
+- id: tool-ready
+  text: "check_agent_instructions answers ready only when none of its findings is an error."
+  step: check
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-check-agent-instructions, locator: "ts:L349", quote_sha256: a78eb738a15e7b95056e6083a9ba34da4022023b338ea7583926fd2d41d68bf3}

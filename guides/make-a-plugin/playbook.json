@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "hopper.graphs-playbook.playbook.v1",
+  "playbook": "make-a-plugin",
+  "version": "1.0.0",
+  "supersedes": null,
+  "title": "Make a plugin: package skills and a connector for Claude Code, Codex and ChatGPT",
+  "summary": "Decide whether the parts need a plugin; lay out the folder and write a manifest for each kind of client; list it in a marketplace for Claude Code and one for Codex; version every release and never rename it; test it installed, with and without; build it from its sources; publish the marketplace and submit to each directory.",
+  "kind": "playbook-kind:provisioning",
+  "publishedAt": "2026-12-07T00:00:00Z",
+  "authoredBy": "agent (Claude Opus 5.5), from the Claude Code, OpenAI, Codex and Grok Build plugin documentation captured on 2026-12-07 and Hopper's own plugin",
+  "parameters": [
+    {
+      "name": "plugin-name",
+      "kind": "parameter-kind:text",
+      "required": true,
+      "description": "The plugin's permanent name, in kebab-case.",
+      "example": "review-kit"
+    },
+    {
+      "name": "clients",
+      "kind": "parameter-kind:choice",
+      "required": true,
+      "description": "Which clients the plugin is for.",
+      "options": [
+        {"value": "claude-code", "label": "Claude Code only"},
+        {"value": "codex", "label": "ChatGPT and Codex only"},
+        {"value": "both", "label": "Claude Code, ChatGPT and Codex", "default": true}
+      ]
+    },
+    {
+      "name": "marketplace-repository",
+      "kind": "parameter-kind:text",
+      "required": true,
+      "description": "The git repository that holds the marketplace, as owner/repository.",
+      "example": "example/review-kit"
+    }
+  ],
+  "preconditions": [
+    {
+      "precondition": "parts-are-made",
+      "description": "Each skill and connector the plugin will carry already works on its own: each skill passes its check, and each connector answers at its address.",
+      "kind": "check-kind:human",
+      "expected": "a list of the parts, each with how it was checked"
+    },
+    {
+      "precondition": "client-is-installed",
+      "description": "The client the plugin is tested in is installed on this computer.",
+      "kind": "check-kind:command",
+      "expected": "a version number",
+      "command": "claude --version"
+    }
+  ],
+  "steps": [
+    {
+      "step": "decide",
+      "title": "Decide what it carries",
+      "kind": "step-kind:decision",
+      "instruction": "Run decisions/decide.s0 with parts_made, parts_used_together, will_share, many_projects and versioned_releases. Continue only when decision is make-a-plugin; on keep-the-parts-separate leave each part where its client finds it; on make-the-parts-first make them with the guides Write a skill and Give your product a connector.",
+      "verification": {
+        "description": "The decision was made from its inputs, and the answer is recorded.",
+        "kind": "check-kind:human",
+        "expected": "make-a-plugin, keep-the-parts-separate or make-the-parts-first, with the inputs that gave it"
+      },
+      "traps": ["plugin-for-one-part"]
+    },
+    {
+      "step": "layout",
+      "title": "Lay out the folder",
+      "kind": "step-kind:decision",
+      "instruction": "Run decisions/layout.s0 for {clients}. Make the plugin root; put .claude-plugin/plugin.json there when write_claude_manifest is true, and a root plugin.json with the Agent Plugins schema when write_portable_manifest is true. Put skills/, .mcp.json or mcp.json and every other part at the plugin root, never inside .claude-plugin/.",
+      "verification": {
+        "description": "Only plugin.json is inside .claude-plugin/, and every part is at the plugin root.",
+        "kind": "check-kind:command",
+        "expected": "only plugin.json listed",
+        "command": "ls .claude-plugin"
+      },
+      "traps": ["part-inside-claude-plugin"]
+    },
+    {
+      "step": "manifest",
+      "title": "Write the plugin manifests",
+      "kind": "step-kind:repository",
+      "instruction": "Write name {plugin-name} in kebab-case, description, author.name, homepage and repository. Start every component path with ./ from the plugin root. Give every remote connector entry a type and an https address. For the portable manifest add $schema; for a Codex manifest add version, description, author.name and interface with logo and composerIcon. Put no password, key or token anywhere in the package. Run claude plugin validate, then send the files to check_plugin.",
+      "command": "claude plugin validate .",
+      "verification": {
+        "description": "claude plugin validate passes, and check_plugin reports no errors.",
+        "kind": "check-kind:command",
+        "expected": "Validation passed, and ready: true from check_plugin"
+      },
+      "traps": ["url-without-type", "path-not-in-the-plugin", "secret-in-the-manifest"]
+    },
+    {
+      "step": "marketplace",
+      "title": "List it in a marketplace",
+      "kind": "step-kind:repository",
+      "instruction": "In the marketplace root write .claude-plugin/marketplace.json with name, owner.name, a description and one entry {name: {plugin-name}, source: ./<path to the plugin root>}. For ChatGPT and Codex write .agents/plugins/marketplace.json with the same entry plus policy.installation, policy.authentication and category. Check both files with check_plugin.",
+      "verification": {
+        "description": "check_plugin reports no errors for either marketplace file.",
+        "kind": "check-kind:command",
+        "expected": "ready: true, with no finding on either marketplace file"
+      },
+      "traps": ["codex-entry-without-policy", "source-from-the-wrong-folder"]
+    },
+    {
+      "step": "version",
+      "title": "Version every release",
+      "kind": "step-kind:decision",
+      "instruction": "Run decisions/version.s0 with git_hosted_marketplace, submitting_to_openai, will_raise_every_release and others_declare_a_range. On set-and-raise-every-release set version in plugin.json and raise it in every release; on leave-out-use-the-commit leave version out. Tag releases when tag_releases is true. Never change {plugin-name}; use a renames entry and displayName instead.",
+      "verification": {
+        "description": "After a release, an install that had the previous release is offered the new one.",
+        "kind": "check-kind:command",
+        "expected": "the plugin updates to the new version or commit",
+        "command": "claude plugin update {plugin-name}"
+      },
+      "traps": ["version-never-raised", "renamed-plugin"]
+    },
+    {
+      "step": "test",
+      "title": "Test it installed",
+      "kind": "step-kind:check",
+      "instruction": "Add the marketplace from its local folder, install {plugin-name} from it, start a new session and use each part. For Codex and ChatGPT, add it with codex plugin marketplace add and install and test it in the ChatGPT desktop app. Then run the same tasks with and without the plugin with claude plugin eval and read the difference.",
+      "command": "claude plugin marketplace add ./",
+      "verification": {
+        "description": "Each part works in a new session from the installed copy, and the with-and-without difference is above zero for the tasks the plugin is for.",
+        "kind": "check-kind:command",
+        "expected": "the parts load, and the WITH score is above the W/OUT score"
+      },
+      "traps": ["tested-the-folder-not-the-install", "helps-no-more-than-nothing"]
+    },
+    {
+      "step": "build",
+      "title": "Build it from its sources",
+      "kind": "step-kind:repository",
+      "instruction": "Write a build that reads the skills and connector settings from one commit and writes every file of the plugin and its marketplaces, with a list of each file's SHA-256. Build twice and compare the lists. Make every change in the sources, never in the built copy.",
+      "verification": {
+        "description": "Two builds of the same commit give the same list of fingerprints.",
+        "kind": "check-kind:command",
+        "expected": "the two lists are identical"
+      },
+      "traps": ["edited-the-built-copy"]
+    },
+    {
+      "step": "publish",
+      "title": "Publish it where people look",
+      "kind": "step-kind:cli",
+      "instruction": "Run claude plugin validate --strict, add a README.md at the plugin root, and push the marketplace to {marketplace-repository}. Then submit to Anthropic's directory and to OpenAI's universal plugin directory separately, without hooks for OpenAI's.",
+      "command": "claude plugin validate --strict .",
+      "verification": {
+        "description": "A clean session installs the plugin from {marketplace-repository} by name.",
+        "kind": "check-kind:command",
+        "expected": "the plugin installs and its parts load",
+        "command": "claude plugin install {plugin-name}@<marketplace name>"
+      },
+      "traps": ["readme-outside-the-plugin", "hooks-in-a-directory-submission"]
+    }
+  ],
+  "traps": [
+    "plugin-for-one-part",
+    "part-inside-claude-plugin",
+    "url-without-type",
+    "path-not-in-the-plugin",
+    "secret-in-the-manifest",
+    "codex-entry-without-policy",
+    "source-from-the-wrong-folder",
+    "version-never-raised",
+    "renamed-plugin",
+    "tested-the-folder-not-the-install",
+    "helps-no-more-than-nothing",
+    "edited-the-built-copy",
+    "readme-outside-the-plugin",
+    "hooks-in-a-directory-submission"
+  ],
+  "notes": [],
+  "cites": []
+}

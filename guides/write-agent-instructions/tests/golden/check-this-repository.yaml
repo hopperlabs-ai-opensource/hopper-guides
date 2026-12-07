@@ -1,0 +1,16 @@
+# A worked example: this repository's own AGENTS.md (hopperlabs-ai-public-site/hopperlabs-experience-guides, commit b292c72),
+# with no CLAUDE.md beside it. Every agent the guide covers reads it at the start of a session; its two long paragraphs
+# are the one thing to change. Not run through the connector yet: the guide is a draft, so its tool is held back.
+id: check-this-repository
+task_id: check-agent-instructions
+inputs:
+  files:
+    AGENTS.md: "# Hopper Guides\n\nFollow the organization AGENTS.md. Canonical main only; preserve concurrent work. Run the affected checks before committing and the full bun run check before publication. Company presentation is authored here; imported packages remain immutable and pinned. No sibling source imports, local AI, Google Stitch or GitHub Actions. No git hooks. Use Apple HIG/native browser, W3C/WCAG and Hopper Studio Kit. Read the Design Library before screen changes. Distribution owns hosting, Domain owns DNS, Estate owns the site binding. Use Hopper Lifecycle for previews.\n\nThe look is shared, not written here: HopperLabs Orange (brand-check --brand hopperlabs-orange), the shell's hl-* classes, the shared dossier parts. Orange is only on the one action and on what is chosen or current; headings, names and button labels are ink. A screen's top is one line (name, a few words that change, controls), then the work: no sentence that explains the screen. Name the site's four to six main places in the bar (PLACES) and mark the current one; the rest goes in a menu. The bar's look, its drawer and its stay-in-view are the shell's: write no header styles; whatever else sticks or is jumped to adds var(--hl-bar). Write a style here only for what is this site's own, in the brand's tokens.\n"
+expected:
+  fields: [guide_id, ready, start_folder, files_checked, agents, findings, good_file, claims, next]
+  values: {guide_id: write-agent-instructions, ready: true, files_checked: 1}
+  assertions:
+    - {path: "/agents/0", operator: object_contains, value: {agent: claude-code, files: [{file: AGENTS.md, reads: at-start, claim: claude-reads-agents-md}]}}
+    - {path: "/agents/1", operator: object_contains, value: {agent: codex, files: [{file: AGENTS.md, reads: at-start}]}}
+    - {path: "/findings", operator: some_object_contains, value: {file: AGENTS.md, rule: dense_paragraph, level: advice, claim: headers-and-bullets}}
+execution: {status: not_run}

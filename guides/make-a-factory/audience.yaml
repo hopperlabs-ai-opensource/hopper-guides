@@ -1,0 +1,32 @@
+people:
+  - id: maker
+    who: Someone who has made the same repository, folder or set of files by hand two or three times
+    why: They want every copy made the same way, and to stop fixing the same mistake in each one
+    wants: One template, a renderer, a manifest of what it made and checks that refuse
+    knows: How the thing is made by hand, and enough programming to write a small script
+  - id: keeper
+    who: Someone who looks after copies a factory made, or the factory itself
+    why: Copies drift, and nobody is sure which files are safe to change
+    wants: To know which files the factory owns, and how a change reaches every copy
+    knows: The copies and what they are for; not necessarily the renderer's code
+agents:
+  - id: claude-code
+    stance: include
+    why: Reads the copies, writes the template and renderer in a repository, renders twice and runs the checks
+    needs: [shell, files, mcp]
+  - id: codex
+    stance: include
+    why: Does the same work in a repository from the command line
+    needs: [shell, files, mcp]
+  - id: gemini-cli
+    stance: include
+    why: Does the same work in a repository from the command line
+    needs: [shell, files, mcp]
+  - id: claude
+    stance: include
+    why: Talks a person through whether to build a factory and where a change goes, from the guide's connector
+    needs: [mcp]
+  - id: chatgpt
+    stance: include
+    why: Talks a person through whether to build a factory and where a change goes, from the guide's connector
+    needs: [mcp]

@@ -5,6 +5,15 @@
     tool: search
     assertions:
       - {path: "/items", operator: some_object_contains, value: {guide_id: graph-a-subject}}
+- id: read-steps
+  kind: agent-task
+  prompt: "Open the guide on turning a subject into a graph and list its steps in order."
+  expected:
+    tool: get_guide
+    arguments: {guide_id: graph-a-subject}
+    assertions:
+      - {path: "/id", operator: equals, value: graph-a-subject}
+      - {path: "/steps", operator: nonempty}
 - id: clean-graph
   kind: agent-task
   prompt: "I am writing down what I know about Agent Skills and want to see whether it holds together. The subject is Agent Skills. One source, id spec, titled Agent Skills specification, at https://agentskills.io/specification.md. Two words, both from spec. The first has id skill, term Skill, and means 'A folder that holds a SKILL.md file'. The second has id description, term Description, means 'The part of a skill that says what it does and when to use it', and is related to skill. One rule, id description-length, from spec, using the words skill and description, which says 'The description of a skill is at most 1024 characters'. Is anything missing?"
@@ -49,3 +58,18 @@
     assertions:
       - {path: "/id", operator: equals, value: gap}
       - {path: "/guides", operator: nonempty}
+- id: source-id-typed-wrong
+  kind: agent-task
+  baseline: true
+  prompt: "I am writing down Agent Skills. The subject is Agent Skills. One source, id spec, titled Agent Skills specification, at https://agentskills.io/specification.md. One word, id description, term Description, which means 'The field that says what a skill does and when to use it' and comes from spec. One rule, id description-length, using the word description, which says 'The description of a skill is at most 1024 characters'. I wrote its source as skills-spec. Does it all hold together?"
+  expected:
+    tool: build_subject_graph
+    assertions:
+      - {path: "/ready", operator: equals, value: false}
+      - {path: "/gaps", operator: some_object_contains, value: {node: "rule:description-length", rule: unknown_source}}
+- id: page-says-when-ready
+  kind: browser-task
+  page: https://graph-a-subject.guides.hopperlabs.ai/
+  prompt: "You are on this page and have written your subject's sources, words and rules. Using only the page, find out how to tell whether they hold together, and say what you would send and when you would call them ready."
+  expected:
+    outcome: "The answer says to send the three lists, with the subject's name, to build_subject_graph on this site's connector, and that they are ready when it returns no gaps and ready is true."

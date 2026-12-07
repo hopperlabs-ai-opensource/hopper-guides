@@ -1,0 +1,48 @@
+- id: built-too-early
+  title: The factory was built from one example
+  symptom: Every copy carries quirks of the first one, and the template grows a switch for each new copy.
+  cause: The factory was built before the copies showed what stays the same and what changes.
+  remedy: Make copies by hand until there are three and the differences can be named; then decide with decisions/decide.s0.
+  step: decide
+- id: input-from-a-working-folder
+  title: An input was read from a working folder
+  symptom: The same commit renders differently on two computers, or on one computer from one day to the next.
+  cause: The factory read uncommitted edits, installed packages or a running program's state instead of pinned bytes.
+  remedy: Read only committed bytes, name each input by its fingerprint and refuse to run when one differs.
+  step: inputs
+- id: template-installs-what-is-forbidden
+  title: The template installs what the place it lands forbids
+  symptom: New copies arrive with git hooks or push gates the estate has removed, and older copies still list them in their manifest.
+  cause: The template still carried them after the rule changed, so every copy inherited them.
+  remedy: Take them out of the template, give the renderer a new major version, and bring each copy up through a reviewed render.
+  step: template
+- id: clock-in-the-output
+  title: The output carries the time it was made
+  symptom: Two renders of the same inputs have different fingerprints.
+  cause: The renderer writes the current date or time into a file it makes.
+  remedy: Take any date from the inputs or fix it in the factory; put the time of the run in the receipt.
+  step: render
+- id: order-follows-the-locale
+  title: The order follows the computer's language settings
+  symptom: The same inputs give a different fingerprint on another computer.
+  cause: Lists and keys were sorted with a comparison that depends on the host's locale.
+  remedy: Sort everything that is fingerprinted in plain ASCII order, and render on two computers to compare.
+  step: render
+- id: drift-shown-as-a-warning
+  title: A check warns about drift and carries on
+  symptom: A file that differs from the manifest ships, and the warning is found later in a log.
+  cause: The check was written, or loosened, to report a difference instead of refusing.
+  remedy: Make the check stop with a failing exit code and name the file; fix the input or the factory, never the check.
+  step: check
+- id: generated-file-fixed-by-hand
+  title: A generated file was fixed by hand
+  symptom: The fix disappears on the next render, the check reports the file as drifted, and the other copies still have the mistake.
+  cause: The file belongs to the factory, so the change was made in the wrong place.
+  remedy: Put the change where decisions/change.s0 says, in the template or the spec, and render again.
+  step: change
+- id: rendered-over-the-copy
+  title: A new template was rendered straight over a copy
+  symptom: The copy's own changes are lost, or files the template no longer has are left behind.
+  cause: The renderer wrote into the copy instead of into an empty folder.
+  remedy: Render into an empty folder, compare it with the copy and its manifest, and apply the reviewed difference.
+  step: change

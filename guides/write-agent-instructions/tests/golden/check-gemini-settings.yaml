@@ -1,0 +1,17 @@
+# A worked example: one AGENTS.md for every agent, brought to Gemini CLI by naming it in context.fileName in
+# .gemini/settings.json, as Gemini CLI's pages and the AGENTS.md site show. Gemini CLI reads it at the start of a
+# session; the settings file is not an instruction file. Not run through the connector yet.
+id: check-gemini-settings
+task_id: check-agent-instructions
+inputs:
+  files:
+    AGENTS.md: "# Notes app\n\n## Commands\n- Test one file: `npm test -- path/to/file.test.ts`\n- Typecheck: `npm run typecheck`\n"
+    ".gemini/settings.json": "{ \"context\": { \"fileName\": [\"AGENTS.md\", \"GEMINI.md\"] } }\n"
+  agents: [gemini-cli]
+expected:
+  fields: [guide_id, ready, start_folder, files_checked, agents, findings, good_file, claims, next]
+  values: {guide_id: write-agent-instructions, ready: true, start_folder: ".", files_checked: 2}
+  assertions:
+    - {path: "/findings", operator: equals, value: []}
+    - {path: "/agents/0", operator: object_contains, value: {agent: gemini-cli, files: [{file: .gemini/settings.json, reads: "no", claim: gemini-project-settings}, {file: AGENTS.md, reads: at-start, claim: gemini-up-the-tree}]}}
+execution: {status: not_run}

@@ -1,4 +1,5 @@
-# A worked example: verify readiness for the $200/mo Premium (Business Builder — ProSource Entry) tier.
+# A worked example: a Premium business that answers yes for all eight parts. Its price, credits and features come back
+# as HopperLabs' business file states them, with the commit and SHA-256 of the file they were copied from.
 id: h3c-readiness-check
 task_id: h3c-readiness-check
 inputs:
@@ -6,17 +7,23 @@ inputs:
   clerk_configured: true
   convex_configured: true
   cloudflare_configured: true
+  vercel_configured: true
   stripe_configured: true
   integration_platform_ready: true
   marketgraph_pmf_enabled: true
   kpi_telemetry_enabled: true
 expected:
-  fields: [ready, tier, tier_summary, weekly_credits, workforce_mode, flywheel_loop, findings, next]
+  fields: [ready, tier, price, weekly_credits, workforce_mode, features, findings, next, source]
   values:
     ready: true
-    weekly_credits: "15,000 credits/wk"
-    workforce_mode: "H3C Business Builder Helper Bot"
+    tier: Premium
+    price: "$200 a month; 7 days free"
+    weekly_credits: 15000
+    workforce_mode: "H3C Business Builder Helper HopperBot"
+    builds_h3c: true
     findings: []
+    source: {repository: hopperlabs-ai-dev/hopperlabs-ai-business, commit: c4ec11cbe5634ae0cba2db7ff426c7c9a16c6659, path: business.json}
   assertions:
+    - {path: "/features", operator: equals, value: [desktop_apps, web_apps, workforce_personal_helper, prosource_kits, workforce_h3c_builder]}
     - {path: "/flywheel_loop", operator: nonempty}
 execution: {status: passed}

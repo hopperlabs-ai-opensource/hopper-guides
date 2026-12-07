@@ -1,0 +1,12 @@
+// Is this sentence a rule, a word, or neither, and does it need splitting? Serves the playbook step "rules".
+system RuleOrNot version "1.0.0";
+enum Kind { "rule", "split", "word", "not-a-rule" };
+input says_what_a_word_means: Bool;  // it says what a word means, not what is true of the subject
+input checkable: Bool;               // someone could hold it against a source and say true or false
+input facts: Number;                 // how many separate facts it states
+input has_source: Bool;              // a source in the list says it
+let chosen: Kind = if(says_what_a_word_means, variant("Kind", "word"), if(not(checkable), variant("Kind", "not-a-rule"), if(gt(facts, 1), variant("Kind", "split"), variant("Kind", "rule"))));
+let is_rule: Bool = any(eq(chosen, variant("Kind", "rule")), eq(chosen, variant("Kind", "split")));
+let gap: Bool = all(is_rule, not(has_source));
+output kind = chosen;
+output no_source_gap = gap;

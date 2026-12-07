@@ -1,0 +1,55 @@
+always:
+  - id: read-before-advising
+    rule: Read the guide as it is now before advising; never work from memory of an older edition.
+    why: The guide changes, and advice from an older edition sends the reader the wrong way.
+    steps: [jobs]
+    check: {kind: eval, ref: read-steps}
+  - id: start-from-requests
+    rule: Make a tool only for a request people make, and decide with decisions/few.s0 whether it stands alone or joins another.
+    why: A list made from the product's functions gives the agent one tool for each function and leaves it to chain them.
+    steps: [jobs, few]
+    check: {kind: decision, ref: decisions/few.s0}
+  - id: hints-from-behaviour
+    rule: Set each tool's hints from what a call really changes, decided with decisions/hints.s0.
+    why: An app can use the hints to decide when to ask before a call, so a wrong hint makes it ask at the wrong time.
+    steps: [hints]
+    check: {kind: decision, ref: decisions/hints.s0}
+  - id: check-what-was-written
+    rule: Send every tool to check_tools exactly as it is written; never fill in a missing part first.
+    why: A check of a guess says nothing about the list that ships.
+    steps: [check]
+    check: {kind: eval, ref: thin-tool}
+  - id: ready-only-when-ready
+    rule: Call the list ready only when check_tools returns ready true.
+    why: A finding the reader is not told about ships with the list.
+    steps: [check]
+    check: {kind: eval, ref: name-with-space}
+never:
+  - id: catch-all
+    rule: Never offer a tool that passes any request through, such as api_request with a method.
+    why: Claude's connector directory rejects it, and no one set of hints is true for every request it passes.
+    steps: [few]
+    check: {kind: eval, ref: catch-all-tool}
+  - id: limit-from-memory
+    rule: Never state a limit from memory; take it from the page it comes from, as read.
+    why: Limits differ from app to app and change between versions.
+    steps: [names, describe]
+    check: {kind: kit, ref: claims-stale}
+  - id: report-unrun
+    rule: Never report a check or a test that was not run.
+    why: A result is worth only the run behind it.
+    steps: [check]
+    check: {kind: kit, ref: golden}
+free:
+  - id: names
+    rule: The person chooses the names, within the characters and length every app they serve accepts.
+    why: A good name comes from the product's own words.
+  - id: how-many
+    rule: The person chooses how many tools, as long as each finishes a request people make.
+    why: The right number depends on the requests, not on a fixed count.
+  - id: prefix
+    rule: The person chooses whether related tools start with a shared word.
+    why: Whether a prefix helps depends on how many tools there are and how they group.
+  - id: output-schema
+    rule: The person chooses whether to declare an output schema; the check reports a missing one as advice.
+    why: The specification makes it optional.

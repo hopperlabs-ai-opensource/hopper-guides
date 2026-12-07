@@ -27,11 +27,11 @@ steps:
   - chapter: gaps
     does: Send the three lists to the tool. It lists each rule with no source and each source nothing uses.
   - chapter: picture
-    does: Open the mind map text the tool returns in any Mermaid viewer.
+    does: Open the mind map text the tool returns in a Mermaid viewer.
   - chapter: use
     does: Make your pages, your connector and your agents read the same lists.
     show: {path: connector/src/tools/shared.ts, after: "export const defineWord", lines: 4}
-    run: "curl https://guides.hopperlabs.ai/words.md"
+    run: "curl -s -X POST https://app.guides.hopperlabs.ai/api/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"define_word\",\"arguments\":{\"word\":\"gap\"}}}'"
 keep:
   - A sources list where every entry is used
   - A word list with one meaning for each word

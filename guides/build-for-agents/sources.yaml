@@ -1,0 +1,86 @@
+[
+  {
+    "id": "cc-plugins-overview",
+    "title": "Claude Code: Plugins overview",
+    "publisher": "code.claude.com",
+    "url": "https://code.claude.com/docs/en/plugins/overview.md",
+    "type": "documentation",
+    "final_url": "https://code.claude.com/docs/en/plugins/overview.md",
+    "retrieved_at": "2026-12-07T09:35:45Z",
+    "sha256": "36825b056a315733a83b41da39b12c331cfe23f2f0bcd91ed1457ec5b0f8f9b1",
+    "content_type": "text/markdown; charset=utf-8",
+    "byte_length": 14453,
+    "sha256_scope": "The Markdown bytes the Official Documentation graph (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms, vendor anthropic, set claude-code) captured from this address at 2026-12-07T09:35:45Z, read back with bun run docs:page. The SHA-256 equals the capture's contentDigest.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "anthropic",
+      "set": "claude-code",
+      "page": "https://code.claude.com/docs/en/plugins/overview",
+      "capture_digest": "sha256:36825b056a315733a83b41da39b12c331cfe23f2f0bcd91ed1457ec5b0f8f9b1",
+      "captured_at": "2026-12-07T09:35:45Z"
+    }
+  },
+  {
+    "id": "cc-plugin-components",
+    "title": "Claude Code: Plugin components",
+    "publisher": "code.claude.com",
+    "url": "https://code.claude.com/docs/en/plugins/components.md",
+    "type": "documentation",
+    "final_url": "https://code.claude.com/docs/en/plugins/components.md",
+    "retrieved_at": "2026-12-07T09:35:24Z",
+    "sha256": "1a69469c59dad7fc255c0686cf63d9608f10be3ea6ec4ce58d1a97268d1c52c2",
+    "content_type": "text/markdown; charset=utf-8",
+    "byte_length": 38334,
+    "sha256_scope": "The Markdown bytes the Official Documentation graph (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms, vendor anthropic, set claude-code) captured from this address at 2026-12-07T09:35:24Z, read back with bun run docs:page. The SHA-256 equals the capture's contentDigest.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "anthropic",
+      "set": "claude-code",
+      "page": "https://code.claude.com/docs/en/plugins/components",
+      "capture_digest": "sha256:1a69469c59dad7fc255c0686cf63d9608f10be3ea6ec4ce58d1a97268d1c52c2",
+      "captured_at": "2026-12-07T09:35:24Z"
+    }
+  },
+  {
+    "id": "cc-plugin-evals",
+    "title": "Claude Code: Test plugins with evals",
+    "publisher": "code.claude.com",
+    "url": "https://code.claude.com/docs/en/plugin-evals.md",
+    "type": "documentation",
+    "final_url": "https://code.claude.com/docs/en/plugin-evals.md",
+    "retrieved_at": "2026-12-07T09:35:19Z",
+    "sha256": "354331813e032fbf965e21a394236ee1e0ae212c5fb744119f05d4b0df6406dd",
+    "content_type": "text/markdown; charset=utf-8",
+    "byte_length": 66483,
+    "sha256_scope": "The Markdown bytes the Official Documentation graph (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms, vendor anthropic, set claude-code) captured from this address at 2026-12-07T09:35:19Z, read back with bun run docs:page. The SHA-256 equals the capture's contentDigest.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "anthropic",
+      "set": "claude-code",
+      "page": "https://code.claude.com/docs/en/plugin-evals",
+      "capture_digest": "sha256:354331813e032fbf965e21a394236ee1e0ae212c5fb744119f05d4b0df6406dd",
+      "captured_at": "2026-12-07T09:35:19Z"
+    }
+  },
+  {
+    "id": "openai-build-skills",
+    "title": "OpenAI plugins: Build skills",
+    "publisher": "developers.openai.com",
+    "url": "https://developers.openai.com/plugins/build/skills.md",
+    "type": "documentation",
+    "final_url": "https://developers.openai.com/plugins/build/skills.md",
+    "retrieved_at": "2026-12-07T09:33:32Z",
+    "sha256": "8ace07ca0432b29e924da01cb3878b43c907bfa9bf6e009fca99d91026cbb050",
+    "content_type": "text/markdown; charset=utf-8",
+    "byte_length": 5309,
+    "sha256_scope": "The Markdown bytes the Official Documentation graph (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms, vendor openai, set plugins) captured from this address at 2026-12-07T09:33:32Z, read back with bun run docs:page. The SHA-256 equals the capture's contentDigest.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "openai",
+      "set": "plugins",
+      "page": "https://developers.openai.com/plugins/build/skills",
+      "capture_digest": "sha256:8ace07ca0432b29e924da01cb3878b43c907bfa9bf6e009fca99d91026cbb050",
+      "captured_at": "2026-12-07T09:33:32Z"
+    }
+  }
+]

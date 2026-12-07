@@ -1,0 +1,36 @@
+- id: one-tool-per-function
+  title: One tool for every function
+  symptom: The list mirrors the product's functions or API endpoints, and the agent calls several tools in a row to finish one request.
+  cause: The list was made from the code, not from what people ask. Anthropic's article on writing tools for agents calls this a common error.
+  remedy: Write down the requests first, then make one tool for each, combining functions that are always called in sequence.
+  step: jobs
+- id: catch-all-request-tool
+  title: A tool that passes any request through
+  symptom: The list holds a tool such as api_request with a method or path input. check_tools reports catch_all, and Claude's connector directory rejects such a tool.
+  cause: The product's API was offered as one tool instead of as the requests people make.
+  remedy: Replace it with a few tools that each finish one request, and keep reading and changing in separate tools. Claude's directory checklist, which is organized around the most common reasons connectors are rejected, starts with this.
+  step: few
+- id: name-one-app-refuses
+  title: A name one app accepts and another refuses
+  symptom: A tool name holds a dot, or runs past 64 characters. The specification allows both; Claude's API refuses a dot, and Claude's connector directory refuses a name over 64 characters. Until 2026-12-07 this guide said a dot was fine.
+  cause: The name was written to one source, the specification, and not to every app that will call the tool.
+  remedy: Write names every app you serve accepts, such as letters, digits, underscore and hyphen, 64 characters or fewer.
+  step: names
+- id: description-without-when
+  title: A description that never says when to use the tool
+  symptom: check_tools reports description_short. On 2026-12-07 it did so for this site's own search and fetch tools, at 213 and 180 characters in two sentences each; the same day each gained a sentence that says when to use it.
+  cause: Each sentence was spent on what the tool does and what it takes or returns; none says when to use it.
+  remedy: Add a sentence that says when to use the tool, then run check_tools again.
+  step: describe
+- id: input-named-for-its-type
+  title: An input named for its type, not for what it holds
+  symptom: check_tools reports parameter_vague on an input with a vague name such as id or data. On 2026-12-07 it did so for this site's own get_guide and fetch, whose input was then id; the same day they became guide_id and result_id.
+  cause: The input was named for the kind of value it takes, not for what the value is.
+  remedy: Name the input for what it holds, such as guide_id, and say in its description where the value comes from.
+  step: inputs
+- id: tool-without-hints
+  title: A tool with no hints
+  symptom: check_tools reports hint_missing, and an app takes the tool to change things and to be destructive.
+  cause: Hints are optional in the specification, so nothing stops a tool being published without them.
+  remedy: Decide each hint from what a call really changes, and set readOnlyHint to true on every tool that only reads. Claude's directory checklist, organized around the most common reasons connectors are rejected, asks for them.
+  step: hints

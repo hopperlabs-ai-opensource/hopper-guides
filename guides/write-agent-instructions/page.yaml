@@ -1,0 +1,40 @@
+# How the page shows this guide. The Guide Kit does not read this file.
+position: 11
+colour: blue
+gets: One AGENTS.md that Claude Code, Codex and Grok Build all read in your repository
+makes: {label: "An AGENTS.md", note: "with a CLAUDE.md that imports it"}
+from:
+  - A repository coding agents work in
+  - What you keep telling them
+to:
+  - {label: An AGENTS.md, note: short and concrete}
+  - {label: A CLAUDE.md import, note: so Claude Code reads it}
+  - {label: Nested files and rules, note: where a part needs its own}
+  - {label: A clean check, note: what each agent reads}
+steps:
+  - chapter: decide
+    does: Decide where each line belongs, in the shared file, a nested file, a skill or a hook, or nowhere.
+  - chapter: write
+    does: "Write only what agents cannot find out: the commands that confirm work, misleading places, decisions and repeated corrections."
+    show: {path: guides/write-agent-instructions/examples/research-examples/AGENTS.md}
+  - chapter: root
+    does: Put AGENTS.md at the repository's top folder, where Codex, Grok Build and Claude Code look, and commit it.
+    run: git add AGENTS.md
+  - chapter: claude
+    does: Bring it to Claude Code with a CLAUDE.md whose first line is @AGENTS.md, and only Claude-specific lines below.
+    show: {path: guides/write-agent-instructions/examples/claude-md-import/CLAUDE.md}
+  - chapter: nested
+    does: Give a folder that needs its own lines an AGENTS.md of its own, holding only those lines.
+  - chapter: rules
+    does: Keep a rule for one topic in the rules folder each agent reads, in the file type it reads.
+  - chapter: limits
+    does: "Keep each file short: under 200 lines for Claude Code, 32 KiB in all for Codex, 500 lines per rule."
+  - chapter: check
+    does: Send every instruction file to the check, fix what it finds, then ask each agent what it loaded.
+    show: {path: guides/write-agent-instructions/tasks.yaml, after: "- id: check-agent-instructions", lines: 14}
+keep:
+  - One AGENTS.md at the root that holds only what agents cannot find out
+  - A CLAUDE.md that imports it, so Claude Code reads the same lines
+  - Nested files and rules only where a part needs its own
+  - A check that says which file each agent reads
+words: [instruction-file, agents-md, claude-md, file-import, rules-file, start-folder, agent, skill, hook, tool, connector, finding, claim]

@@ -1,0 +1,16 @@
+// How Claude Code gets the shared AGENTS.md. Serves the playbook step `claude` (step-kind:decision).
+// Claude Code reads AGENTS.md on its own only when no CLAUDE file is in the start folder or above it, and only from
+// v2.1.277. An @AGENTS.md import works in every session and leaves room for Claude-only lines below it; a symlink
+// carries no Claude-only lines and is checked out as a one-line text file on Windows without core.symlinks.
+system BringToClaudeCode version "1.0.0";
+input has_claude_only_lines: Bool;
+input keeps_claude_local_md: Bool;
+input sessions_without_agents_md: Bool;
+input windows_clones: Bool;
+input prefers_symlink: Bool;
+enum Way { "agents-md-alone", "claude-md-import", "symlink" };
+let needs_claude_md: Bool = any(has_claude_only_lines, keeps_claude_local_md, sessions_without_agents_md);
+let symlink_fits: Bool = all(prefers_symlink, not(has_claude_only_lines), not(windows_clones));
+let way: Way = if(not(needs_claude_md), variant("Way", "agents-md-alone"), if(symlink_fits, variant("Way", "symlink"), variant("Way", "claude-md-import")));
+output decision = way;
+output write_claude_md = needs_claude_md;

@@ -1,13 +1,25 @@
-schema_version: hopperlabs.guide-kit.v1
+schema_version: hopperlabs.guide-kit.v2
 id: add-a-connector
 title: Give your product a connector
-description: Put your product at one public address that Claude, ChatGPT, Codex and Gemini can all add, with tools that do your product's jobs.
+description: Put your product at one public address that Claude, ChatGPT, Codex, Gemini and Grok Build can all add, with tools that do your product's jobs.
+size: guide
+job: Give a product one public address that every agent can add, with tools that do the jobs people ask it for.
+outcome: A Model Context Protocol server at a public https address that answers a tools/list request, with a few tools that read, errors an agent can act on, and the line each client needs to add it.
+visibility: public
+licence: CC-BY-4.0
+edition: {number: 2, date: "2026-12-07", changes: "Rewritten for revision 2026-07-28 of the protocol, which has no handshake and no sessions, with every client's steps read again from its current documentation, Grok Build added, and claims, rails, decisions, traps and a whole example server."}
+links:
+  - {guide: design-tools, kind: needs, why: "Each tool's name, description and inputs are designed the way that guide designs them."}
+  - {guide: test-agents, kind: needs, why: "Whether agents use the connector well is found by running them the way that guide runs them."}
+  - {guide: makeaguide, kind: part-of, why: "On a site of your own, the connector is one of the things a guide becomes."}
+  - {guide: build-for-agents, kind: part-of, why: "Putting the tools behind one address is the second step of the track."}
+budget: {get_guide_tokens: 5000, skill_tokens: 2000, minutes: 90}
 audiences:
   - Someone with a product, such as a site, an API or a body of content, who wants agents to use it
 status: published
 reviewer: null
-last_reviewed: "2026-12-06"
-review_scope: Written from the primary pages listed as sources, read on 2026-12-06, and from this site's own files. No outside reviewer.
+last_reviewed: "2026-12-07"
+review_scope: Written from the primary pages listed as sources, read on 2026-12-06 and from the Official Documentation graph's captures of 2026-12-07, and from this site's own files. The example server and both forms of the tools/list request were run on 2026-12-07; the clients' add commands were read, not run. No outside reviewer.
 not_attested_reason:
   reviewer: No named reviewer outside the team that wrote it.
 owner:

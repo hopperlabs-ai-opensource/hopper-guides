@@ -1,0 +1,48 @@
+{
+  "position": 10,
+  "atlas": {
+    "activities": [
+      {
+        "id": "agents",
+        "label": "Make it work with agents"
+      }
+    ],
+    "audience": [
+      "Developer",
+      "Product team"
+    ],
+    "inputs": [
+      {
+        "id": "questions",
+        "label": "What people ask your product"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "tool-list",
+        "label": "A short list of tools with inputs and outputs"
+      },
+      {
+        "id": "connector",
+        "label": "A connector agents use"
+      },
+      {
+        "id": "skill",
+        "label": "A skill agents load"
+      },
+      {
+        "id": "plugin",
+        "label": "A plugin people install with one command"
+      },
+      {
+        "id": "scoreboard",
+        "label": "A scoreboard of which agent does it right"
+      }
+    ]
+  },
+  "subject": "Five guides, in order",
+  "app": {
+    "kind": "reader",
+    "projectKey": "build-for-agents-app"
+  }
+}

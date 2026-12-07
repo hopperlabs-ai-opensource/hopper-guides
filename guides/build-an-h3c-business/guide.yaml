@@ -1,13 +1,21 @@
-schema_version: hopperlabs.guide-kit.v1
+schema_version: hopperlabs.guide-kit.v2
 id: build-an-h3c-business
 title: Build an H3C business
-description: Set up and operate an H3C business using HopperWorks, MarketGraph PMF, KPIs, and Integration Platform across Clerk, Convex, Cloudflare, Vercel, and Stripe.
+description: Set up and run a business on H3C, the way HopperLabs runs its own, using HopperWorks, MarketGraph PMF, KPIs and Integration Platform across Clerk, Convex, Cloudflare, Vercel and Stripe.
+size: guide
+job: Set up a business on H3C, with its plans, sign-in, billing, state, sites and connections, and run its changes through people who approve them.
+outcome: A tier chosen by the features it grants, Clerk sign-in and billing, the desk on Convex, pages on Cloudflare and Vercel, connections through Integration Platform, and changes staged in HopperWorks and measured by KPIs.
+visibility: public
+licence: CC-BY-4.0
+edition: {number: 2, date: "2026-12-07", changes: "Rewritten to Guide spec v2 from the files of the repositories that own each product, correcting the organization roles, where credentials are kept, when a change waits for a person and what the readiness check checks, and dropping what no owner file says."}
+links: []
+budget: {get_guide_tokens: 1500, skill_tokens: 2000, minutes: 45}
 audiences:
-  - Founders, product builders, and operators replacing DIY SaaS glue with a governed H3C company
+  - Founders, product builders and operators who want to run a business on the stack HopperLabs runs its own on, and the agents that help them
 status: published
 reviewer: null
-last_reviewed: "2026-12-06"
-review_scope: Written from the primary pages listed as sources, read on 2026-12-06, and from this repository's files and HopperLabs H3C tier policy. No outside reviewer.
+last_reviewed: "2026-12-07"
+review_scope: Written from the files of the repositories that own each product, read at the commits named in sources.yaml on 2026-12-07. No outside reviewer.
 not_attested_reason:
   reviewer: No named reviewer outside the team that wrote it.
 owner:
@@ -15,12 +23,12 @@ owner:
   team: Hopper Guides
 cadence:
   days: 30
-  policy: Reviewed every 30 days, and whenever a file, tier policy, or readiness check it shows changes.
+  policy: Reviewed every 30 days, and whenever the business file, a plan, a price or an owner file it cites changes.
 chapters:
-  - {id: stack, title: Choose your H3C tier, path: chapters/stack.md}
-  - {id: identity, title: Wire Clerk identity and billing, path: chapters/identity.md}
-  - {id: state, title: Deploy Convex control state, path: chapters/state.md}
-  - {id: edge, title: Host on Cloudflare and Vercel, path: chapters/edge.md}
-  - {id: integration, title: Connect Integration Platform, path: chapters/integration.md}
-  - {id: flywheel, title: Run HopperWorks and MarketGraph PMF, path: chapters/flywheel.md}
-  - {id: kpis, title: Track KPIs and govern changes, path: chapters/kpis.md}
+  - {id: stack, title: Choose your tier on the ladder, path: chapters/stack.md}
+  - {id: identity, title: Wire Clerk sign-in and billing, path: chapters/identity.md}
+  - {id: state, title: Keep the desk's state in Convex, path: chapters/state.md}
+  - {id: edge, title: Publish on Cloudflare and Vercel, path: chapters/edge.md}
+  - {id: integration, title: Connect through Integration Platform, path: chapters/integration.md}
+  - {id: flywheel, title: Stage changes through HopperWorks, path: chapters/flywheel.md}
+  - {id: kpis, title: Measure the loop and check readiness, path: chapters/kpis.md}

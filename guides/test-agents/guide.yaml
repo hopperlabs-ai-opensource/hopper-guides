@@ -1,13 +1,24 @@
-schema_version: hopperlabs.guide-kit.v1
+schema_version: hopperlabs.guide-kit.v2
 id: test-agents
 title: Test which agent does best
-description: Run your own tasks with each agent, set up each way, and end with a scoreboard that says which one does them right.
+description: Run your own tasks with each agent, set up each way, with your guide and without it, and end with a scoreboard that says which one does them right.
+size: guide
+job: Find out which agent, set up which way, does your tasks right, and whether your guide is what helped.
+outcome: Tests in people's words, run clean with and without the guide, a transcript and a grade for every run, and a scoreboard by agent and way, failures included.
+visibility: public
+licence: CC-BY-4.0
+edition: {number: 2, date: "2026-12-07", changes: "Rewritten to Guide spec v2 around the clean-sheet proof this site now runs with and without a guide, with its first results and every fact cited from captured vendor documentation or a committed file."}
+links:
+  - {guide: makeaguide, kind: part-of, why: "Proving a guide with real agents is the last step of making one."}
+  - {guide: add-a-connector, kind: needs, why: "That guide builds the connector under test."}
+  - {guide: build-for-agents, kind: part-of, why: "Testing with and without what the earlier guides made ends the track."}
+budget: {get_guide_tokens: 1500, skill_tokens: 2000, minutes: 60}
 audiences:
-  - Someone who has a connector or a skill and wants to know which agent, set up which way, uses it correctly
+  - Someone who has a connector, a skill or a guide and wants to know which agent, set up which way, uses it correctly, and whether it helps at all
 status: published
 reviewer: null
-last_reviewed: "2026-12-06"
-review_scope: Written from the primary pages listed as sources, read on 2026-12-06, and from this site's own files. No outside reviewer.
+last_reviewed: "2026-12-07"
+review_scope: Written from the vendor pages the Official Documentation graph captured on 2026-12-07, two Anthropic articles and OpenAI's and Google's pages read on 2026-12-06, and this repository's committed proof scripts, results and receipts. No outside reviewer.
 not_attested_reason:
   reviewer: No named reviewer outside the team that wrote it.
 owner:
@@ -15,7 +26,7 @@ owner:
   team: Hopper Guides
 cadence:
   days: 30
-  policy: Reviewed every 30 days, and whenever a file or command it shows changes.
+  policy: Reviewed every 30 days, and whenever a command, a receipt or a vendor page it cites changes.
 chapters:
   - {id: tasks, title: Write real tasks, path: chapters/tasks.md}
   - {id: answers, title: Say what must be true, path: chapters/answers.md}

@@ -1,0 +1,43 @@
+{
+  "position": 8,
+  "atlas": {
+    "activities": [
+      {
+        "id": "build",
+        "label": "Build what makes things"
+      }
+    ],
+    "journeys": [
+      {
+        "id": "make-a-factory",
+        "label": "Make a factory",
+        "step": 1
+      }
+    ],
+    "audience": [
+      "Developer",
+      "Product team"
+    ],
+    "inputs": [
+      {
+        "id": "hand-made-copies",
+        "label": "Three copies made by hand"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "factory",
+        "label": "A factory that makes them the same way"
+      },
+      {
+        "id": "manifest",
+        "label": "A manifest of every file it made"
+      }
+    ]
+  },
+  "subject": "Factories that make the same thing every time",
+  "app": {
+    "kind": "reader",
+    "projectKey": "make-a-factory-app"
+  }
+}

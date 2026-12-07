@@ -1,0 +1,18 @@
+// Which plan grants the features this business needs? Serves the playbook step "stack".
+// Plans and the features each grants are HopperLabs' business file's (business.json); choose by feature, never by a plan's name.
+system H3cPlan version "1.0.0";
+enum Plan { "free_user", "pro", "premium", "ultra", "ultra_founding" };
+// desktop_apps, web_apps, workforce_personal_helper
+input needs_apps: Bool;
+// prosource_kits, workforce_h3c_builder
+input needs_prosource: Bool;
+// workforce_executive_fleet, hosted_turnkey_ops
+input needs_hosted_ops: Bool;
+// one of the first 100 people invited from the waitlist
+input founding_invite: Bool;
+let ultra_plan: Plan = if(founding_invite, variant("Plan", "ultra_founding"), variant("Plan", "ultra"));
+let below_ultra: Plan = if(needs_prosource, variant("Plan", "premium"), if(needs_apps, variant("Plan", "pro"), variant("Plan", "free_user")));
+let plan: Plan = if(needs_hosted_ops, ultra_plan, below_ultra);
+let builds: Bool = any(needs_prosource, needs_hosted_ops);
+output plan = plan;
+output builds_h3c = builds;

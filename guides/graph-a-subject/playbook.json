@@ -1,0 +1,116 @@
+{
+ "schemaVersion": "hopper.graphs-playbook.playbook.v1",
+ "playbook": "graph-a-subject",
+ "version": "1.0.0",
+ "supersedes": null,
+ "title": "Turn a subject into a graph",
+ "summary": "Write a subject a person knows as three lists that link to each other (sources, words and rules), send them to build_subject_graph until it finds no gaps, take the mind map it returns, and make every page, connector and agent read the same lists.",
+ "kind": "playbook-kind:provisioning",
+ "publishedAt": "2026-12-07T12:00:00Z",
+ "authoredBy": "agent (Claude Opus 5.5), from this guide's chapters and sources and the build_subject_graph tool on this site's connector",
+ "parameters": [
+  {
+   "name": "subject",
+   "kind": "parameter-kind:text",
+   "required": true,
+   "description": "The name of the subject. It goes in the middle of the mind map.",
+   "example": "Agent Skills"
+  }
+ ],
+ "preconditions": [
+  {
+   "precondition": "connector",
+   "description": "The guide's connector answers and offers build_subject_graph.",
+   "kind": "check-kind:command",
+   "expected": "a list of tools that names build_subject_graph",
+   "command": "curl -s -X POST https://app.guides.hopperlabs.ai/api/mcp/graph-a-subject -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}'"
+  }
+ ],
+ "steps": [
+  {
+   "step": "sources",
+   "title": "Collect your sources",
+   "kind": "step-kind:decision",
+   "instruction": "For each page or file the subject rests on, decide with decisions/sources.s0. It is a source when someone else can open it and it says the claim in so many words; when it repeats another page, list the page it repeats instead. Give each source a short id, a title and its address.",
+   "verification": {
+    "description": "Each source opens, says what is taken from it, and is not a copy of another page.",
+    "kind": "check-kind:human",
+    "expected": "a sources list whose every entry is one the decision keeps"
+   },
+   "traps": ["source-nothing-uses"]
+  },
+  {
+   "step": "words",
+   "title": "List the words",
+   "kind": "step-kind:repository",
+   "instruction": "List every word a newcomer would have to look up, and every word the subject uses in a narrower sense than usual: a short id, the term, one sentence that says what it means here, and the ids of the sources the meaning comes from. Give each word one meaning. Where one word helps explain another, name it under also.",
+   "verification": {
+    "description": "Send the subject and the lists so far to build_subject_graph on the guide's connector.",
+    "kind": "check-kind:api",
+    "expected": "no two_meanings gap, and no no_source gap on a word"
+   },
+   "traps": ["word-with-two-meanings"]
+  },
+  {
+   "step": "rules",
+   "title": "Write the rules",
+   "kind": "step-kind:decision",
+   "instruction": "Write each fact as one sentence that is true or false, with a short id. Decide each sentence with decisions/rules.s0: one that says what a word means goes on the word list, one nobody can check is not a rule, and one that states more than one fact is split. Copy each number from the source as it reads today.",
+   "verification": {
+    "description": "Each rule states one fact, and the passage it comes from says all of it.",
+    "kind": "check-kind:human",
+    "expected": "every rule's kind is rule, and no rule says more than its source"
+   },
+   "traps": ["rule-says-more"]
+  },
+  {
+   "step": "link",
+   "title": "Link each to its source",
+   "kind": "step-kind:repository",
+   "instruction": "Put on every rule the ids of the sources it comes from and the ids of the words it uses, and on every word the ids of its sources. Copy each id from the list that defines it.",
+   "verification": {
+    "description": "Send the subject and the three lists to build_subject_graph on the guide's connector.",
+    "kind": "check-kind:api",
+    "expected": "no no_source, unknown_source or unknown_word gap"
+   },
+   "traps": ["rule-with-no-source", "id-that-names-nothing", "same-id-twice"]
+  },
+  {
+   "step": "gaps",
+   "title": "Find the gaps",
+   "kind": "step-kind:api",
+   "instruction": "Send subject, sources, words and rules to build_subject_graph on the guide's connector. Report each gap as it came back, with the thing it is on. Fix the lists and send them again. Never fill a gap with a guess; ask the person for the missing source or fact.",
+   "verification": {
+    "description": "The tool's answer for the lists as they now are.",
+    "kind": "check-kind:api",
+    "expected": "ready is true and gaps is empty"
+   }
+  },
+  {
+   "step": "picture",
+   "title": "Draw the picture",
+   "kind": "step-kind:check",
+   "instruction": "Give the person the mind_map text from the tool's answer as it came back; a Mermaid viewer draws it. To change the picture, change the lists and send them again.",
+   "verification": {
+    "description": "The picture is the one the tool returned for the lists as they now are.",
+    "kind": "check-kind:human",
+    "expected": "the subject in the middle and its sources, words and rules on branches, with nothing changed by hand"
+   }
+  },
+  {
+   "step": "use",
+   "title": "Use it everywhere",
+   "kind": "step-kind:repository",
+   "instruction": "Make the pages, the connector and the agents that explain the subject read the same lists. Keep the date each source was read and the fingerprint of what was read; when a fingerprint changes, check every word and rule that comes from that source.",
+   "verification": {
+    "description": "Every place that explains the subject reads the lists, and every address in them opens.",
+    "kind": "check-kind:human",
+    "expected": "one copy of the lists, read everywhere, with no address that fails to open"
+   },
+   "traps": ["address-that-moved"]
+  }
+ ],
+ "traps": [],
+ "notes": [],
+ "cites": []
+}

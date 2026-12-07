@@ -4,16 +4,16 @@
     schema:
       type: object
       properties:
-        id: {const: build-an-h3c-business}
-      required: [id]
+        guide_id: {const: build-an-h3c-business}
+      required: [guide_id]
       additionalProperties: false
   output_fields: [id, title, steps, words, sources, review_scope]
   target:
     kind: read
     tool: get_guide
-    arguments: {id: build-an-h3c-business}
+    arguments: {guide_id: build-an-h3c-business}
 - id: h3c-readiness-check
-  description: Check an H3C business configuration against the 5-tier ladder and flywheel requirements
+  description: Check a business's answers about its setup against what its H3C tier needs
   inputs:
     schema:
       type: object
@@ -21,31 +21,34 @@
         tier:
           type: string
           enum: [free, pro, premium, ultra, enterprise]
-          description: Target H3C tier (free, pro, premium, ultra, or enterprise).
+          description: "The tier the business is on or moving to: free, pro, premium, ultra or enterprise. Its price, credits and features come back from the business file."
         clerk_configured:
           type: boolean
-          description: True when Clerk auth, Organizations, and Billing are configured.
+          description: True when members sign in through Clerk, with an email code or a passkey, and Clerk Billing plans grant their features.
         convex_configured:
           type: boolean
-          description: True when Convex reactive state is deployed.
+          description: True when the desk's state runs in Convex and trusts Clerk's issuer, with convex as the audience.
         cloudflare_configured:
           type: boolean
-          description: True when Cloudflare edge delivery and headers are configured.
+          description: True when the pages are served from Cloudflare as static files with security headers and the /.well-known/hopper-site.json marker.
+        vercel_configured:
+          type: boolean
+          description: True when the sites that run on Vercel are deployed there and each live page matches its build.
         stripe_configured:
           type: boolean
-          description: True when Stripe commerce settlement is wired.
+          description: True when Stripe takes one-time purchases, kept apart from Clerk Billing memberships.
         integration_platform_ready:
           type: boolean
-          description: True when Integration Platform is wired.
+          description: True when connections go through Integration Platform's hub, with credentials kept by Connectors in its vault.
         marketgraph_pmf_enabled:
           type: boolean
-          description: True when MarketGraph PMF telemetry feeds HopperWorks.
+          description: True when MarketGraph PMF proposals reach HopperWorks for a person to approve.
         kpi_telemetry_enabled:
           type: boolean
-          description: True when audited KPI telemetry closes the loop.
+          description: True when MRR, retention, gross margin, CAC payback and cash runway are recorded for each company.
       required: [tier]
       additionalProperties: false
-  output_fields: [ready, tier, tier_summary, weekly_credits, workforce_mode, flywheel_loop, findings, next]
+  output_fields: [ready, tier, price, weekly_credits, workforce_mode, features, findings, next, source]
   target:
     kind: generic
     tool: h3c_readiness_check

@@ -1,0 +1,16 @@
+// Where a change goes. Serves the playbook step `change` (step-kind:decision).
+// A change every copy needs goes in the template; a value that differs by copy goes in the spec; both are rendered
+// again. A change only this copy needs goes in a file the copy owns, never in a file the manifest lists.
+system WhereAChangeGoes version "1.0.0";
+input every_copy_needs_it: Bool;
+input value_differs_by_copy: Bool;
+input file_in_manifest: Bool;
+enum Place { "template", "spec", "copy-owned-file" };
+let to_template: Bool = all(every_copy_needs_it, not(value_differs_by_copy));
+let to_spec: Bool = value_differs_by_copy;
+let rerender: Bool = any(to_template, to_spec);
+let place: Place = if(to_template, variant("Place", "template"), if(to_spec, variant("Place", "spec"), variant("Place", "copy-owned-file")));
+let leave_generated_file: Bool = all(not(rerender), file_in_manifest);
+output change_goes_in = place;
+output render_again = rerender;
+output move_out_of_generated_file = leave_generated_file;

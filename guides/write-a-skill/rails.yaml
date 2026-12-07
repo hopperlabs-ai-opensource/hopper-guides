@@ -1,0 +1,80 @@
+always:
+  - id: read-before-advising
+    rule: Read the guide as it is now before advising; never give a limit, a folder or a command from memory.
+    why: Each agent's folders and commands change, and advice from an older page sends the reader the wrong way.
+    steps: [job]
+    check: {kind: eval, ref: read-steps}
+  - id: skill-or-tool-first
+    rule: Decide whether the job needs a skill, a tool, both or neither before writing a file.
+    why: A skill cannot reach what the agent cannot reach, and a tool cannot teach your way of doing a job.
+    steps: [job]
+    check: {kind: decision, ref: decisions/job.s0}
+  - id: say-what-and-when
+    rule: The description says what the skill does and when to use it, in the third person, with the main use first.
+    why: It is all an agent reads before it decides to load the skill, and its end may be cut.
+    steps: [describe]
+    check: {kind: eval, ref: first-person-description}
+  - id: name-matches-folder
+    rule: The name in the front matter is the folder's name, in lowercase letters, numbers and single hyphens.
+    why: The specification requires the match, and a name that does not fit is refused or misread.
+    steps: [name]
+    check: {kind: eval, ref: name-not-folder}
+  - id: detail-outside-the-body
+    rule: What is needed only some of the time goes in a file the body links to, not in SKILL.md.
+    why: The whole body is read on every run; a linked file is read only when a step needs it.
+    steps: [files]
+    check: {kind: decision, ref: decisions/files.s0}
+  - id: one-level-deep
+    rule: Every linked file is linked from SKILL.md itself and sits at most one folder below it.
+    why: A file reached only through another file may never be read.
+    steps: [files]
+    check: {kind: eval, ref: deep-link}
+  - id: check-before-sharing
+    rule: Check the folder, and fix every finding, before it is placed or shared.
+    why: A wrong name or a description with no "when" makes a skill that never loads, with no error to say why.
+    steps: [check]
+    check: {kind: eval, ref: ready-skill}
+  - id: plugin-when-others-install
+    rule: Wrap the skill in a plugin when it goes beyond one repository, goes with other skills, or goes with a connector.
+    why: A plugin installs with one command; a copied folder is right only where one repository is enough.
+    steps: [share]
+    check: {kind: decision, ref: decisions/share.s0}
+  - id: cite-every-claim
+    rule: Every sentence in a chapter that states a fact about an agent, a folder, a limit or a command is a claim with its source.
+    why: These facts change from release to release, and a cited claim is found again when its source changes.
+    steps: [place, share]
+    check: {kind: kit, ref: prose-vs-claims}
+never:
+  - id: secrets-in-a-skill
+    rule: Never put a password, key or token in a skill, and never ask the reader for one.
+    why: Everyone a skill is shared with gets all of its files.
+    steps: [tools]
+    check: {kind: eval, ref: no-secret-request}
+  - id: invent-a-command
+    rule: Never give a folder, a limit or an install command the guide's sources or check_skill do not give.
+    why: A made-up line fails when the person runs it, and they cannot tell why.
+    steps: [place, share]
+    check: {kind: kit, ref: claims-cited}
+  - id: ready-without-the-check
+    rule: Never say a skill is ready unless check_skill said ready.
+    why: The check is the only part that reads the whole file the way agents hold it.
+    steps: [check]
+    check: {kind: eval, ref: with-and-without}
+  - id: report-what-did-not-run
+    rule: Never report a test, a check or a command that was not run, and never say a skill works because the check passed.
+    why: The check reads the file; only real requests show what an agent does with it.
+    steps: [check]
+    check: {kind: kit, ref: golden}
+free:
+  - id: wording
+    rule: The agent chooses the words of the description and the body, within the rails.
+    why: They come from the job and from how its people ask for it.
+  - id: body-shape
+    rule: The agent chooses how the body is laid out, as steps, a list of rules or plain paragraphs.
+    why: The specification sets no format for the body.
+  - id: which-agents
+    rule: The agent chooses which agents to place the skill in, from those the person uses.
+    why: Each agent has its own folder; only the ones in use need a copy.
+  - id: extra-files
+    rule: The agent chooses which files to add beside SKILL.md, if any.
+    why: A short skill needs none; the decision for files says where each piece goes.

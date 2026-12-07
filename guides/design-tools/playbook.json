@@ -1,0 +1,139 @@
+{
+ "schemaVersion": "hopper.graphs-playbook.playbook.v1",
+ "playbook": "design-tools",
+ "version": "1.0.0",
+ "supersedes": null,
+ "title": "Design tools an agent uses well",
+ "summary": "Start from what people ask a product to do, offer as few tools as finish those requests, give each a plain name, a title, a description for a newcomer, input and output schemas, errors that say what to try and true hints, then send the list to check_tools until it is ready.",
+ "kind": "playbook-kind:provisioning",
+ "publishedAt": "2026-12-07T12:00:00Z",
+ "authoredBy": "agent (Claude Opus 5.5), from this guide's chapters and sources and the check_tools tool on this site's connector",
+ "parameters": [
+  {
+   "name": "product",
+   "kind": "parameter-kind:text",
+   "required": true,
+   "description": "The product the tools are for, in a few words.",
+   "example": "A notes app"
+  }
+ ],
+ "preconditions": [
+  {
+   "precondition": "connector",
+   "description": "The guide's connector answers and offers check_tools.",
+   "kind": "check-kind:command",
+   "expected": "a list of tools that names check_tools",
+   "command": "curl -s -X POST https://app.guides.hopperlabs.ai/api/mcp/design-tools -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}'"
+  }
+ ],
+ "steps": [
+  {
+   "step": "jobs",
+   "title": "Start from what people ask",
+   "kind": "step-kind:repository",
+   "instruction": "Write down what people ask {product} to do, in their own words, before opening the code. For each request, write what the agent must do to finish it, start to end.",
+   "verification": {
+    "description": "Every request is written as a person would say it.",
+    "kind": "check-kind:human",
+    "expected": "a list of requests, each one a sentence a person would say"
+   },
+   "traps": ["one-tool-per-function"]
+  },
+  {
+   "step": "few",
+   "title": "Keep the list short",
+   "kind": "step-kind:decision",
+   "instruction": "Decide each request with decisions/few.s0. Leave it out when nobody asks for it or its tool would pass any request through. Join it to another tool when it always follows that tool's work or is part of the same job, unless that would put reading and changing in one tool. Otherwise give it a tool of its own.",
+   "verification": {
+    "description": "Send the list to check_tools on the guide's connector.",
+    "kind": "check-kind:api",
+    "expected": "no catch_all or too_many finding"
+   },
+   "traps": ["catch-all-request-tool"]
+  },
+  {
+   "step": "names",
+   "title": "Name each tool plainly",
+   "kind": "step-kind:repository",
+   "instruction": "Name each tool with a verb and the thing it acts on, using only letters, digits, underscore and hyphen, in 64 characters or fewer. Give it a title in ordinary words.",
+   "verification": {
+    "description": "Send the list to check_tools on the guide's connector.",
+    "kind": "check-kind:api",
+    "expected": "no name_form, name_length, name_duplicate or title_missing finding"
+   },
+   "traps": ["name-one-app-refuses"]
+  },
+  {
+   "step": "describe",
+   "title": "Describe it for a newcomer",
+   "kind": "step-kind:repository",
+   "instruction": "Write each description for a newcomer: what the tool does, when to use it and what comes back, in at least three sentences, with what matters most first. Describe the tool; do not give the agent orders.",
+   "verification": {
+    "description": "Send the list to check_tools on the guide's connector.",
+    "kind": "check-kind:api",
+    "expected": "no description_short finding"
+   },
+   "traps": ["description-without-when"]
+  },
+  {
+   "step": "inputs",
+   "title": "Make wrong input hard",
+   "kind": "step-kind:repository",
+   "instruction": "Write each input schema as an object. Name each input for what it holds and describe it in one sentence with an example. List the allowed values with enum, set limits and defaults, and mark what is required. Do not ask for a fact the product already knows. A tool that takes nothing still has a schema.",
+   "verification": {
+    "description": "Send the list to check_tools on the guide's connector.",
+    "kind": "check-kind:api",
+    "expected": "no input_not_object, parameter_undescribed or parameter_vague finding"
+   },
+   "traps": ["input-named-for-its-type"]
+  },
+  {
+   "step": "outputs",
+   "title": "Return what comes next",
+   "kind": "step-kind:repository",
+   "instruction": "Return what the next call needs: each identifier with a readable name beside it, in a bounded amount with a sensible default. Declare an outputSchema, and return results that match it.",
+   "verification": {
+    "description": "Send the list to check_tools on the guide's connector.",
+    "kind": "check-kind:api",
+    "expected": "no output_missing finding"
+   }
+  },
+  {
+   "step": "errors",
+   "title": "Make errors say what to do",
+   "kind": "step-kind:repository",
+   "instruction": "Send back a mistake the agent can fix as a normal result marked isError true, saying what went wrong and what to try next. When nothing is found, return an empty result with a note that says what to try; that is not an error.",
+   "verification": {
+    "description": "Call each tool once with a wrong input and once with a request that finds nothing.",
+    "kind": "check-kind:human",
+    "expected": "each answer says what went wrong or what to try next, and the agent can act on it without asking anyone"
+   }
+  },
+  {
+   "step": "hints",
+   "title": "Say what each tool changes",
+   "kind": "step-kind:decision",
+   "instruction": "Decide each tool's hints with decisions/hints.s0 from what a call really changes: readOnlyHint, destructiveHint, idempotentHint and openWorldHint. Keep reading and changing in separate tools, so each hint is true for the whole tool.",
+   "verification": {
+    "description": "Send the list to check_tools on the guide's connector.",
+    "kind": "check-kind:api",
+    "expected": "no hint_missing finding"
+   },
+   "traps": ["tool-without-hints"]
+  },
+  {
+   "step": "check",
+   "title": "Check the list",
+   "kind": "step-kind:api",
+   "instruction": "Send every tool to check_tools on the guide's connector exactly as written: name, title, description, inputSchema, outputSchema and annotations. Report each finding with its tool and rule. Fix the list and send it again. A clean check reads the list; it does not show that agents use the tools well, so test them with real requests next.",
+   "verification": {
+    "description": "The check's answer for the list as it now is.",
+    "kind": "check-kind:api",
+    "expected": "ready is true"
+   }
+  }
+ ],
+ "traps": [],
+ "notes": [],
+ "cites": []
+}

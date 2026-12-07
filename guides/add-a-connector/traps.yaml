@@ -1,0 +1,54 @@
+- id: tools-outside-the-function
+  title: Tools added outside the function
+  symptom: tools/list answers with no tools, or with only some, though the code adds them all.
+  cause: The tools were added to a server made once, outside the function given to createMcpHandler, which makes a new server for every request.
+  remedy: Make the server and add every tool inside the function, and return the server from it.
+  step: server
+- id: state-kept-in-a-session
+  title: Remembering a client between calls
+  symptom: A second call cannot find what the first call made, or one person sees another's.
+  cause: The server keeps state for a connection, but since revision 2026-07-28 there is no session to keep it in.
+  remedy: Give back a handle, such as a basket number, and take it as an ordinary argument on the next call.
+  step: server
+- id: not-found-error
+  title: An error the agent cannot act on
+  symptom: The agent calls the same tool again and again with the same arguments, or gives up.
+  cause: The tool answered "not found" or threw, so the agent had no words to correct its call with.
+  remedy: Return a result with isError set to true that says what was wrong and the next call to make.
+  step: errors
+- id: local-address-in-apps
+  title: An address on your own computer in Claude's apps
+  symptom: Claude or ChatGPT cannot connect to the server, though curl on your computer gets an answer.
+  cause: Those apps connect from their makers' servers, which cannot reach localhost or a private network.
+  remedy: Host the server at a public https address, or use a tunnel the app supports.
+  step: host
+- id: no-origin-check
+  title: No check on where a request comes from
+  symptom: The server answers requests from any web page, including one that points its own name at the server's address.
+  cause: The package's handler checks neither the Origin header nor the Host header.
+  remedy: Put originValidationResponse and hostHeaderValidationResponse in front of the handler, with the names you serve.
+  step: host
+- id: browser-as-test
+  title: Opening the address in a browser
+  symptom: The browser shows 405, Method Not Allowed, and you think the server is broken.
+  cause: A browser asks with GET, and the address answers only POST.
+  remedy: Send the tools/list request from the guide with curl, and read the tools it lists.
+  step: try
+- id: old-form-refused
+  title: The older request refused
+  symptom: The short request with no version in it gets an error, while the full one works.
+  cause: The server sets legacy to 'reject', so it answers only requests in the 2026-07-28 form.
+  remedy: Send the full request, with the version in its headers and in _meta, or leave legacy at its default.
+  step: try
+- id: url-without-type
+  title: An entry with url and no type
+  symptom: Claude Code skips the server and says it has a url but no type.
+  cause: Claude Code reads an entry with no type as a program to start on your computer.
+  remedy: 'Add "type": "http" to the entry in .mcp.json.'
+  step: clients
+- id: underscore-in-name
+  title: An underscore in the name
+  symptom: Gemini CLI's rules for the server's tools do not apply, without any error.
+  cause: Gemini CLI splits a tool's full name at the first underscore after mcp_, so a name like my_notes is misread.
+  remedy: Use hyphens, such as my-notes, and add the connector again under that name.
+  step: clients

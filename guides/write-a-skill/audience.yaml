@@ -1,0 +1,39 @@
+people:
+  - id: practitioner
+    who: Someone who wants an agent to do a job their way every time
+    why: They keep explaining the same steps, format and rules to their agents
+    wants: One skill folder that their agents load when the job comes up, and that they can share with their team
+    knows: The job and how people ask for it; no programming needed
+  - id: keeper
+    who: Someone who looks after the skills a team uses
+    why: Agents change where they look for skills and how they install plugins
+    wants: To know which step to read again when an agent changes
+    knows: The team's skills and the agents it uses
+agents:
+  - id: claude-code
+    stance: include
+    why: Writes the folder in a project, places it where each agent looks, and runs the plugin commands
+    needs: [shell, files, mcp]
+  - id: codex
+    stance: include
+    why: Writes the folder in a project, places it in .agents/skills/, and adds a plugin marketplace
+    needs: [shell, files, mcp]
+  - id: gemini-cli
+    stance: include
+    why: Writes the folder in a project and places it where Gemini CLI looks
+    needs: [shell, files, mcp]
+  - id: cursor
+    stance: include
+    why: As Grok Build, writes the folder in a project and places it where its Agents Window looks
+    needs: [shell, files, mcp]
+  - id: claude
+    stance: include
+    why: Drafts SKILL.md and checks it through the connector; the person uploads the folder as a ZIP
+    needs: [mcp]
+  - id: chatgpt
+    stance: include
+    why: Drafts SKILL.md and checks it through the connector; the person places or uploads the folder
+    needs: [mcp]
+  - id: webmcp
+    stance: exclude
+    why: The browser tab's tools find the guide and how to connect it; they cannot write, check or place a folder

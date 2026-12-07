@@ -1,0 +1,23 @@
+people:
+  - id: builder
+    who: Someone who wants agents such as Claude, ChatGPT and Codex to do real work with their product
+    why: Agents reach a product through tools, a connector, skills and plugins, and each depends on the one before
+    wants: To know what to make first, and what each guide hands to the next
+    knows: Their product and what people do with it; not necessarily how agents connect to it
+agents:
+  - id: claude-code
+    stance: include
+    why: Works through the five guides in a repository, one after another
+    needs: [shell, files, mcp]
+  - id: codex
+    stance: include
+    why: Works through the five guides in a repository, one after another
+    needs: [shell, files, mcp]
+  - id: claude
+    stance: include
+    why: Tells a person which guide to start with and what comes next, through the guides' connector
+    needs: [mcp]
+  - id: chatgpt
+    stance: include
+    why: Tells a person which guide to start with and what comes next, through the guides' connector
+    needs: [mcp]

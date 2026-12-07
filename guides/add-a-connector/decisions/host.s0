@@ -1,0 +1,14 @@
+// Where does the server run, and must it have sign-in first? Serves the playbook step "host".
+system ConnectorHost version "1.0.0";
+enum Place { "public-address", "own-computer" };
+input in_hosted_apps: Bool;        // people will add it in Claude's or ChatGPT's apps
+input needs_their_computer: Bool;  // a tool needs files or programs on the person's own computer
+input changes_things: Bool;        // a tool changes something
+input shows_private: Bool;         // a tool shows something not everyone may see
+let local: Bool = all(needs_their_computer, not(in_hosted_apps));
+let chosen: Place = if(local, variant("Place", "own-computer"), variant("Place", "public-address"));
+let split: Bool = all(needs_their_computer, in_hosted_apps);
+let sign_in: Bool = any(changes_things, shows_private);
+output place = chosen;
+output split_local_part = split;
+output sign_in_first = sign_in;

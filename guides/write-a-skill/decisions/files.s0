@@ -1,0 +1,12 @@
+// Where does a piece of the skill go? Serves the playbook step "files".
+system SkillFilePlace version "1.0.0";
+enum Place { "skill-md", "references", "scripts", "assets" };
+input every_run: Bool;      // the agent needs it on every run of the job
+input runs_as_code: Bool;   // it is code the agent runs, not text it reads
+input used_as_is: Bool;     // it is a template, an image or data the agent uses as it is
+input body_lines: Number;   // how many lines the SKILL.md body would have with it in
+let too_long: Bool = gt(body_lines, 500);
+let in_body: Bool = all(every_run, not(too_long));
+let chosen: Place = if(runs_as_code, variant("Place", "scripts"), if(used_as_is, variant("Place", "assets"), if(in_body, variant("Place", "skill-md"), variant("Place", "references"))));
+output place = chosen;
+output body_over_limit = too_long;

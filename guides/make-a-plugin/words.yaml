@@ -1,0 +1,28 @@
+- id: plugin-manifest
+  term: Plugin manifest
+  definition: The file that names a plugin and says what it carries, such as .claude-plugin/plugin.json for Claude Code or plugin.json at the plugin root for a portable package.
+  aliases: [plugin.json]
+  also: [plugin, plugin-root, agent-plugins]
+  sources: [cc-manifest-reference, openai-package-plugin]
+- id: plugin-root
+  term: Plugin root
+  definition: The top folder of a plugin, which holds its manifest folder and its parts, and from which every path in the manifest is written.
+  also: [plugin-manifest, marketplace-root]
+  sources: [cc-manifest-reference, cc-create-plugin]
+- id: marketplace-root
+  term: Marketplace root
+  definition: The folder that holds a marketplace's file folder, such as the one holding .claude-plugin/, from which each plugin's relative source is resolved.
+  also: [marketplace, plugin-root]
+  sources: [cc-marketplace-reference, openai-package-plugin]
+- id: hook
+  term: Hook
+  definition: A command a client runs by itself at a point in a session, such as after every edit; a plugin's hooks run with the permissions of the person using it.
+  aliases: [lifecycle hook]
+  also: [plugin]
+  sources: [cc-plugins-overview, openai-package-plugin]
+- id: agent-plugins
+  term: Agent Plugins
+  definition: An open format for plugins, with plugin.json at the plugin root, a skills folder and an mcp.json file, which ChatGPT, Codex and Grok Build load.
+  aliases: [portable plugin]
+  also: [plugin-manifest, plugin]
+  sources: [openai-package-plugin, grok-plugins-reference]

@@ -8,7 +8,7 @@
   chapter_id: rules
 - id: unofficial-source
   question: Can a source be something other than an official standard?
-  answer: Yes, if the claim really comes from it. Say what kind of page it is. The page that describes llms.txt is a proposal by one author, not a standard from a standards body, and it is still the source for what an llms.txt file holds.
+  answer: Yes, if the claim really comes from it. Say what kind of page it is. The page that describes llms.txt calls itself a proposal and names one author, and it is still the source for what an llms.txt file holds.
   chapter_id: sources
 - id: two-sources
   question: Can a rule have more than one source?
@@ -16,9 +16,9 @@
   chapter_id: link
 - id: see-the-picture
   question: What do I need to see the mind map?
-  answer: Any Mermaid viewer. The tool returns the mind map as indented text, which is how Mermaid writes one. Paste the text into the viewer and it draws the picture.
+  answer: A Mermaid viewer. The tool returns the mind map as indented text, which is how Mermaid writes one. Paste the text into the viewer and it draws the picture.
   chapter_id: picture
 - id: agents-use-it
   question: How does an agent use my graph?
-  answer: It reads the same lists you do. Put the words and rules behind a connector tool or in a skill, and the agent answers with the sentence you wrote. On this site the define_word tool reads the list the Words page shows.
+  answer: It reads the same lists you do. Put the words and rules behind a connector tool or in a skill, and the agent answers with the sentence you wrote. On this site the define_word tool answers from the one dictionary every guide's words go into.
   chapter_id: use

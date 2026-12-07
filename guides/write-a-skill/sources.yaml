@@ -19,11 +19,19 @@
     "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview.md",
     "type": "documentation",
     "final_url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview.md",
-    "retrieved_at": "2026-12-06T10:32:53.921Z",
+    "retrieved_at": "2026-12-07T09:32:57Z",
     "sha256": "29342e76285612e3c962022c23580b0e08981f604703a20aaf21d72ebf15e160",
     "content_type": "text/markdown",
     "byte_length": 23896,
-    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
+    "sha256_scope": "The exact bytes the Official Documentation graph captured (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms), the same bytes the address served then. This observation does not date or attest any legal rule.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "anthropic",
+      "set": "platform-agents-and-tools",
+      "page": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+      "capture_digest": "sha256:29342e76285612e3c962022c23580b0e08981f604703a20aaf21d72ebf15e160",
+      "captured_at": "2026-12-07T09:32:57Z"
+    }
   },
   {
     "id": "claude-skill-best-practices",
@@ -32,11 +40,19 @@
     "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices.md",
     "type": "documentation",
     "final_url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices.md",
-    "retrieved_at": "2026-12-06T10:32:53.913Z",
+    "retrieved_at": "2026-12-07T09:32:54Z",
     "sha256": "cb3f49125d6716342b369145655ec8a129a2baeaff3dd56b3087758f9674bd54",
     "content_type": "text/markdown",
     "byte_length": 42405,
-    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
+    "sha256_scope": "The exact bytes the Official Documentation graph captured (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms), the same bytes the address served then. This observation does not date or attest any legal rule.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "anthropic",
+      "set": "platform-agents-and-tools",
+      "page": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices",
+      "capture_digest": "sha256:cb3f49125d6716342b369145655ec8a129a2baeaff3dd56b3087758f9674bd54",
+      "captured_at": "2026-12-07T09:32:54Z"
+    }
   },
   {
     "id": "claude-apps-custom-skills",
@@ -52,17 +68,88 @@
     "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
   },
   {
+    "id": "claude-code-skills",
+    "title": "Claude Code, extend Claude with skills",
+    "publisher": "Anthropic",
+    "url": "https://code.claude.com/docs/en/skills.md",
+    "type": "documentation",
+    "final_url": "https://code.claude.com/docs/en/skills.md",
+    "retrieved_at": "2026-12-07T09:36:21Z",
+    "sha256": "365178ccb761a8dd93ef2b23b5299ac8c3def88430895d74a1fd01423317ccd8",
+    "content_type": "text/markdown",
+    "byte_length": 112240,
+    "sha256_scope": "The exact bytes the Official Documentation graph captured (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms), the same bytes the address served then. This observation does not date or attest any legal rule.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "anthropic",
+      "set": "claude-code",
+      "page": "https://code.claude.com/docs/en/skills",
+      "capture_digest": "sha256:365178ccb761a8dd93ef2b23b5299ac8c3def88430895d74a1fd01423317ccd8",
+      "captured_at": "2026-12-07T09:36:21Z"
+    }
+  },
+  {
     "id": "codex-build-skills",
     "title": "Build skills",
     "publisher": "OpenAI",
     "url": "https://learn.chatgpt.com/docs/build-skills.md",
     "type": "documentation",
     "final_url": "https://learn.chatgpt.com/docs/build-skills.md",
-    "retrieved_at": "2026-12-06T10:32:53.839Z",
+    "retrieved_at": "2026-12-07T09:33:01Z",
     "sha256": "95b5ef4d0581d9eeeee342ef4718e77ed7574fe9c61ae28e1c2bffa4c6bdb411",
     "content_type": "text/markdown",
     "byte_length": 11396,
-    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
+    "sha256_scope": "The exact bytes the Official Documentation graph captured (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms), the same bytes the address served then. This observation does not date or attest any legal rule.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "openai",
+      "set": "codex",
+      "page": "https://learn.chatgpt.com/docs/build-skills",
+      "capture_digest": "sha256:95b5ef4d0581d9eeeee342ef4718e77ed7574fe9c61ae28e1c2bffa4c6bdb411",
+      "captured_at": "2026-12-07T09:33:01Z"
+    }
+  },
+  {
+    "id": "codex-build-plugins",
+    "title": "Codex, build plugins",
+    "publisher": "OpenAI",
+    "url": "https://learn.chatgpt.com/docs/build-plugins.md",
+    "type": "documentation",
+    "final_url": "https://learn.chatgpt.com/docs/build-plugins.md",
+    "retrieved_at": "2026-12-07T09:33:00Z",
+    "sha256": "966c3096c68c03a3bc7060f11c214f07e7ed818ca8aadf49a81ad68b8348c3bf",
+    "content_type": "text/markdown",
+    "byte_length": 15360,
+    "sha256_scope": "The exact bytes the Official Documentation graph captured (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms), the same bytes the address served then. This observation does not date or attest any legal rule.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "openai",
+      "set": "codex",
+      "page": "https://learn.chatgpt.com/docs/build-plugins",
+      "capture_digest": "sha256:966c3096c68c03a3bc7060f11c214f07e7ed818ca8aadf49a81ad68b8348c3bf",
+      "captured_at": "2026-12-07T09:33:00Z"
+    }
+  },
+  {
+    "id": "codex-mcp",
+    "title": "Codex, Model Context Protocol",
+    "publisher": "OpenAI",
+    "url": "https://learn.chatgpt.com/docs/extend/mcp.md",
+    "type": "documentation",
+    "final_url": "https://learn.chatgpt.com/docs/extend/mcp.md",
+    "retrieved_at": "2026-12-07T09:33:11Z",
+    "sha256": "6dc94692c76541d27e25c874cfe33b7bd9370c950880bbb0ec6b507de725f24c",
+    "content_type": "text/markdown",
+    "byte_length": 31950,
+    "sha256_scope": "The exact bytes the Official Documentation graph captured (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms), the same bytes the address served then. This observation does not date or attest any legal rule.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "openai",
+      "set": "codex",
+      "page": "https://learn.chatgpt.com/docs/extend/mcp",
+      "capture_digest": "sha256:6dc94692c76541d27e25c874cfe33b7bd9370c950880bbb0ec6b507de725f24c",
+      "captured_at": "2026-12-07T09:33:11Z"
+    }
   },
   {
     "id": "gemini-cli-skills",
@@ -78,17 +165,67 @@
     "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
   },
   {
+    "id": "grok-build-skills",
+    "title": "Grok Build, skills in the Agents Window",
+    "publisher": "docs.grok.com",
+    "url": "https://docs.grok.com/build/agents-window/skills.md",
+    "type": "documentation",
+    "final_url": "https://docs.grok.com/build/agents-window/skills.md",
+    "retrieved_at": "2026-12-07T09:34:04Z",
+    "sha256": "b913f8bb35496b004815b06e94862991eae6133d1a436a59dcfecf3b63e9f91f",
+    "content_type": "text/markdown",
+    "byte_length": 17423,
+    "sha256_scope": "The exact bytes the Official Documentation graph captured (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms), the same bytes the address served then. This observation does not date or attest any legal rule.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "cursor",
+      "set": "grok-build",
+      "page": "https://docs.grok.com/build/agents-window/skills",
+      "capture_digest": "sha256:b913f8bb35496b004815b06e94862991eae6133d1a436a59dcfecf3b63e9f91f",
+      "captured_at": "2026-12-07T09:34:04Z"
+    }
+  },
+  {
+    "id": "grok-build-skill-fields",
+    "title": "Grok Build, skills, plugins and marketplaces",
+    "publisher": "docs.grok.com",
+    "url": "https://docs.grok.com/build/features/skills-plugins-marketplaces.md",
+    "type": "documentation",
+    "final_url": "https://docs.grok.com/build/features/skills-plugins-marketplaces.md",
+    "retrieved_at": "2026-12-07T09:34:22Z",
+    "sha256": "8aab1df670b5d033ad919481849b408b932a09b1c37686eeca706753d620b0de",
+    "content_type": "text/markdown",
+    "byte_length": 3514,
+    "sha256_scope": "The exact bytes the Official Documentation graph captured (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms), the same bytes the address served then. This observation does not date or attest any legal rule.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "cursor",
+      "set": "grok-build",
+      "page": "https://docs.grok.com/build/features/skills-plugins-marketplaces",
+      "capture_digest": "sha256:8aab1df670b5d033ad919481849b408b932a09b1c37686eeca706753d620b0de",
+      "captured_at": "2026-12-07T09:34:22Z"
+    }
+  },
+  {
     "id": "claude-code-plugin-manifest",
     "title": "Plugin manifest reference",
     "publisher": "Anthropic",
     "url": "https://code.claude.com/docs/en/plugins/manifest-reference.md",
     "type": "documentation",
     "final_url": "https://code.claude.com/docs/en/plugins/manifest-reference.md",
-    "retrieved_at": "2026-12-06T10:32:53.774Z",
+    "retrieved_at": "2026-12-07T09:35:30Z",
     "sha256": "7b23d4eec809e10dc23a7c57eab48982a539a48fa5fd5b4fa8d83480cebf52df",
     "content_type": "text/markdown",
     "byte_length": 43839,
-    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
+    "sha256_scope": "The exact bytes the Official Documentation graph captured (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms), the same bytes the address served then. This observation does not date or attest any legal rule.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "anthropic",
+      "set": "claude-code",
+      "page": "https://code.claude.com/docs/en/plugins/manifest-reference",
+      "capture_digest": "sha256:7b23d4eec809e10dc23a7c57eab48982a539a48fa5fd5b4fa8d83480cebf52df",
+      "captured_at": "2026-12-07T09:35:30Z"
+    }
   },
   {
     "id": "claude-code-create-marketplace",
@@ -97,11 +234,103 @@
     "url": "https://code.claude.com/docs/en/plugins/create-marketplace.md",
     "type": "documentation",
     "final_url": "https://code.claude.com/docs/en/plugins/create-marketplace.md",
-    "retrieved_at": "2026-12-06T10:32:53.787Z",
+    "retrieved_at": "2026-12-07T09:35:26Z",
     "sha256": "8ff75a21144eb153f1ee0f157c3679c177fcb846c74b54bd70793a23b2239885",
     "content_type": "text/markdown",
     "byte_length": 15976,
-    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
+    "sha256_scope": "The exact bytes the Official Documentation graph captured (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms), the same bytes the address served then. This observation does not date or attest any legal rule.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "anthropic",
+      "set": "claude-code",
+      "page": "https://code.claude.com/docs/en/plugins/create-marketplace",
+      "capture_digest": "sha256:8ff75a21144eb153f1ee0f157c3679c177fcb846c74b54bd70793a23b2239885",
+      "captured_at": "2026-12-07T09:35:26Z"
+    }
+  },
+  {
+    "id": "claude-code-plugin-evals",
+    "title": "Claude Code, test plugins with evals",
+    "publisher": "Anthropic",
+    "url": "https://code.claude.com/docs/en/plugin-evals.md",
+    "type": "documentation",
+    "final_url": "https://code.claude.com/docs/en/plugin-evals.md",
+    "retrieved_at": "2026-12-07T09:35:19Z",
+    "sha256": "354331813e032fbf965e21a394236ee1e0ae212c5fb744119f05d4b0df6406dd",
+    "content_type": "text/markdown",
+    "byte_length": 66483,
+    "sha256_scope": "The exact bytes the Official Documentation graph captured (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms), the same bytes the address served then. This observation does not date or attest any legal rule.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "anthropic",
+      "set": "claude-code",
+      "page": "https://code.claude.com/docs/en/plugin-evals",
+      "capture_digest": "sha256:354331813e032fbf965e21a394236ee1e0ae212c5fb744119f05d4b0df6406dd",
+      "captured_at": "2026-12-07T09:35:19Z"
+    }
+  },
+  {
+    "id": "openai-build-plugins",
+    "title": "OpenAI, package your plugin",
+    "publisher": "OpenAI",
+    "url": "https://developers.openai.com/plugins/build/plugins.md",
+    "type": "documentation",
+    "final_url": "https://developers.openai.com/plugins/build/plugins.md",
+    "retrieved_at": "2026-12-07T09:33:31Z",
+    "sha256": "0edfa80603a1d88af838ab69fd65b1e4b029e5099336f49fff7fe82fc63e3707",
+    "content_type": "text/markdown",
+    "byte_length": 41445,
+    "sha256_scope": "The exact bytes the Official Documentation graph captured (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms), the same bytes the address served then. This observation does not date or attest any legal rule.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "openai",
+      "set": "plugins",
+      "page": "https://developers.openai.com/plugins/build/plugins",
+      "capture_digest": "sha256:0edfa80603a1d88af838ab69fd65b1e4b029e5099336f49fff7fe82fc63e3707",
+      "captured_at": "2026-12-07T09:33:31Z"
+    }
+  },
+  {
+    "id": "codex-plugins",
+    "title": "Codex, plugins",
+    "publisher": "OpenAI",
+    "url": "https://learn.chatgpt.com/docs/plugins.md",
+    "type": "documentation",
+    "final_url": "https://learn.chatgpt.com/docs/plugins.md",
+    "retrieved_at": "2026-12-07T09:33:17Z",
+    "sha256": "56b24c7534751ea9639f456836472d45849f480af54125256e1d2ebde7dcc64e",
+    "content_type": "text/markdown",
+    "byte_length": 14389,
+    "sha256_scope": "The exact bytes the Official Documentation graph captured (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms), the same bytes the address served then. This observation does not date or attest any legal rule.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "openai",
+      "set": "codex",
+      "page": "https://learn.chatgpt.com/docs/plugins",
+      "capture_digest": "sha256:56b24c7534751ea9639f456836472d45849f480af54125256e1d2ebde7dcc64e",
+      "captured_at": "2026-12-07T09:33:17Z"
+    }
+  },
+  {
+    "id": "grok-build-plugins",
+    "title": "Grok Build, plugins in the Agents Window",
+    "publisher": "docs.grok.com",
+    "url": "https://docs.grok.com/build/agents-window/plugins.md",
+    "type": "documentation",
+    "final_url": "https://docs.grok.com/build/agents-window/plugins.md",
+    "retrieved_at": "2026-12-07T09:34:00Z",
+    "sha256": "484bec054a66ca1dff2b12b69f0d23965e097d5b1420e0fa8aae4f1d6f880ecb",
+    "content_type": "text/markdown",
+    "byte_length": 21245,
+    "sha256_scope": "The exact bytes the Official Documentation graph captured (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms), the same bytes the address served then. This observation does not date or attest any legal rule.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "cursor",
+      "set": "grok-build",
+      "page": "https://docs.grok.com/build/agents-window/plugins",
+      "capture_digest": "sha256:484bec054a66ca1dff2b12b69f0d23965e097d5b1420e0fa8aae4f1d6f880ecb",
+      "captured_at": "2026-12-07T09:34:00Z"
+    }
   },
   {
     "id": "gemini-cli-extensions",
@@ -115,5 +344,50 @@
     "content_type": "text/plain",
     "byte_length": 1781,
     "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
+  },
+  {
+    "id": "gemini-cli-extensions-reference",
+    "title": "Gemini CLI extensions reference",
+    "publisher": "Google",
+    "url": "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/extensions/reference.md",
+    "type": "documentation",
+    "final_url": "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/extensions/reference.md",
+    "retrieved_at": "2026-12-07T10:15:18Z",
+    "sha256": "edca6ccd04e7134f313c7acbe8496694e548a64923d65db5bbe6aa300fa3f0c5",
+    "content_type": "text/markdown",
+    "byte_length": 12981,
+    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
+  },
+  {
+    "id": "site-skill-renderer",
+    "title": "This site's skill writer: kit/skill.mjs",
+    "publisher": "HopperLabs",
+    "url": "https://github.com/hopperlabs-ai-public-site/hopperlabs-experience-guides/blob/469a0c7ddf1351cf99dbd2776272e627d9f5b955/hopperlabs-experience-guides-site/kit/skill.mjs",
+    "type": "repository-file",
+    "repository": "hopperlabs-ai-public-site/hopperlabs-experience-guides",
+    "commit": "469a0c7ddf1351cf99dbd2776272e627d9f5b955",
+    "path": "hopperlabs-experience-guides-site/kit/skill.mjs",
+    "access": "private repository: readers outside HopperLabs cannot open the address",
+    "retrieved_at": "2026-12-07T10:37:19Z",
+    "sha256": "8bb8e23a0ff73710628c65c2229917ef12728416d7478fab7f5c37808604efae",
+    "content_type": "text/javascript",
+    "byte_length": 2428,
+    "sha256_scope": "The exact bytes of the file at that commit (git show <commit>:<path>). This observation does not date or attest any legal rule."
+  },
+  {
+    "id": "guides-check-skill",
+    "title": "This site's check_skill tool",
+    "publisher": "HopperLabs",
+    "url": "https://github.com/hopperlabs-ai-public-site/hopperlabs-experience-guides/blob/8864d68206ae2118a2850270fba59a2c6764ae91/hopperlabs-experience-guides-connector/src/tools/check-skill.ts",
+    "type": "repository-file",
+    "repository": "hopperlabs-ai-public-site/hopperlabs-experience-guides",
+    "commit": "8864d68206ae2118a2850270fba59a2c6764ae91",
+    "path": "hopperlabs-experience-guides-connector/src/tools/check-skill.ts",
+    "access": "private repository: readers outside HopperLabs cannot open the address",
+    "retrieved_at": "2026-12-07T10:37:19Z",
+    "sha256": "aefc4884004fb8842c13d25b5a275582d944eb73e85eb1af4f0f59bcfb2949d0",
+    "content_type": "text/x-typescript",
+    "byte_length": 6998,
+    "sha256_scope": "The exact bytes of the file at that commit (git show <commit>:<path>). This observation does not date or attest any legal rule."
   }
 ]

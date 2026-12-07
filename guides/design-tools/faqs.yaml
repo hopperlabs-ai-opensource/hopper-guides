@@ -8,7 +8,7 @@
   chapter_id: few
 - id: name-length
   question: How long can a tool name be?
-  answer: The Model Context Protocol specification says 1 to 128 characters. Claude's connector directory allows 64 or fewer. Write to 64 and you meet both. Use only letters, digits, underscore, hyphen and dot.
+  answer: The Model Context Protocol specification says 1 to 128 characters. Claude's connector directory allows 64 or fewer. Write to 64 and you meet both. Use only letters, digits, underscore and hyphen. The specification also allows a dot, but Claude's own API does not.
   chapter_id: names
 - id: description-length
   question: How long should a tool description be?
@@ -16,7 +16,7 @@
   chapter_id: describe
 - id: return-identifiers
   question: Should a tool return identifiers?
-  answer: Yes, the ones the next call needs, each with a readable name beside it. Anthropic's article warns against low-level identifiers on their own. Claude's documentation and OpenAI's page both say to return stable identifiers for follow-up calls.
+  answer: Yes, the ones the next call needs, each with a readable name beside it. Anthropic's article warns against low-level identifiers on their own. Claude's documentation and OpenAI's page both say to return stable identifiers.
   chapter_id: outputs
 - id: hints-safe
   question: Do hints make a tool safe?

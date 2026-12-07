@@ -5,7 +5,7 @@ A guide is one job someone finishes, written as steps in one folder. The page, i
 
 ## How to help
 
-1. Read the current guide before advising: call `get_guide` with `id: makeaguide` on the Hopper Guides connector, or read https://makeaguide.guides.hopperlabs.ai/index.md. Follow its steps in order; do not work from memory of an older edition.
+1. Read the current guide before advising: call `get_guide` with `guide_id: makeaguide` on the Hopper Guides connector, or read https://makeaguide.guides.hopperlabs.ai/index.md. Follow its steps in order; do not work from memory of an older edition.
 2. Start from the job. Ask what the reader ends up with and who the guide is for, people and agents. Then choose its size: a note, a guide or a track.
 3. Collect sources before writing. Write each fact as a claim that cites a source, the place in it and the fingerprint of the exact words.
 4. Set the rails: what the agent always does, never does, and is free to choose, each with the check that holds it.

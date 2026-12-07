@@ -13,3 +13,7 @@ In the third person, in at most 1024 characters: "Writes the weekly report", not
 ```yaml
 description: Writes the weekly report from the team notes in the house format. Use when someone asks for the weekly report, a status update or a summary of the week.
 ```
+
+## Why put the main use first?
+
+Because the end may be cut. When many skills are installed, Codex shortens their descriptions, and OpenAI's advice is to put the key use and the trigger words first. Claude Code cuts a description, with any `when_to_use` text, at 1,536 characters in its list of skills.

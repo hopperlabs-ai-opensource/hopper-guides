@@ -1,0 +1,9 @@
+// Is the job a skill, a tool, both or neither? Serves the playbook step "job".
+system SkillOrTool version "1.0.0";
+enum Shape { "skill", "tool", "skill-and-tool", "neither" };
+input explained_again: Bool;      // you keep explaining to an agent how the job is done
+input agent_gets_it_wrong: Bool;  // asked without a skill, the agent does it differently from your way
+input needs_outside_reach: Bool;  // part of the job needs data or actions the agent cannot reach alone
+let teach: Bool = all(explained_again, agent_gets_it_wrong);
+let chosen: Shape = if(teach, if(needs_outside_reach, variant("Shape", "skill-and-tool"), variant("Shape", "skill")), if(needs_outside_reach, variant("Shape", "tool"), variant("Shape", "neither")));
+output shape = chosen;

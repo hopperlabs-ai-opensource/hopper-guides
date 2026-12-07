@@ -1,13 +1,17 @@
-# Run HopperWorks and MarketGraph PMF
+# Stage changes through HopperWorks
 
-## How do MarketGraph PMF and HopperWorks work together?
+## What is the flywheel?
 
-MarketGraph captures product-market-fit signals—cohort activation, conversion bottlenecks, pricing elasticity, and churn reasons—and feeds them into HopperWorks as structured briefs. Operators and HopperBot roles turn those signals into concrete backlog items and test plans before anything touches production.
+Product Development, then MarketGraph / PMF, then HopperWorks, then H3C and the HopperBot workforce, then KPIs, and round again. MarketGraph measures demand, pricing, conversion and retention across cohorts; HopperWorks turns what it finds into commercial changes a person approves.
 
-- Review cohort telemetry and pricing hypotheses inside MarketGraph PMF workbenches (unlocked at Premium $200/mo).
-- Draft packaging, onboarding, or campaign proposals in HopperWorks with explicit acceptance criteria.
-- Require human sign-off in HopperWorks before updating Clerk Billing plans, public pages, or CRM sequences.
+## What may MarketGraph do on its own?
 
-## Why put HopperWorks between PMF signals and live billing?
+Find an opportunity and propose. It cannot approve outreach or switch on another system: every activation is a proposal that expires, carries its evidence, and starts with its compliance not yet evaluated.
 
-Putting an explicit operating desk between telemetry and commercial changes prevents unreviewed agent edits from changing prices, breaking entitlements, or emailing customers prematurely.
+## What does a proposal look like?
+
+The PMF engine writes it for HopperWorks as a fixed, content-addressed `hopper.pmf.business-proposal.v1`. It never changes `business.json` itself, always needs a person's approval, exposes no secret, and fails if its changes would break the margin floor or let one offer take another's sales.
+
+## Who approves?
+
+A person. Agents stage pricing, budget, hiring and launch decisions in HopperWorks as pending items, and never approve their own spend, billing or releases.

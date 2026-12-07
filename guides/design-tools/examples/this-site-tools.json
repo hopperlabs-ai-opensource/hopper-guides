@@ -1,0 +1,712 @@
+{
+ "about": "This connector's own tools, exactly as its tools/list returned them a moment before, sent to check_tools.",
+ "ran_at": "2026-12-07T10:30:50.680Z",
+ "connector": "https://app.guides.hopperlabs.ai/api/mcp/design-tools",
+ "tool": "check_tools",
+ "arguments": {
+  "tools": [
+   {
+    "name": "list_guides",
+    "title": "List the guides",
+    "description": "List every guide with the job it covers and what you end up with. Start here when you do not know which guide applies. Takes nothing.",
+    "inputSchema": {
+     "type": "object",
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "properties": {},
+     "additionalProperties": false
+    },
+    "outputSchema": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "type": "object",
+     "properties": {
+      "guides": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "title": {
+          "type": "string"
+         },
+         "description": {
+          "type": "string"
+         },
+         "gets": {
+          "type": "string"
+         },
+         "steps": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+         },
+         "url": {
+          "type": "string"
+         },
+         "tools": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "id",
+         "title",
+         "description",
+         "gets",
+         "steps",
+         "url",
+         "tools"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "guides"
+     ],
+     "additionalProperties": false
+    },
+    "annotations": {
+     "readOnlyHint": true,
+     "destructiveHint": false,
+     "idempotentHint": true,
+     "openWorldHint": false
+    }
+   },
+   {
+    "name": "search",
+    "title": "Search the guides",
+    "description": "Find guides, steps, questions and words that match a question in plain language. Returns the best matches with an id for each; pass an id to fetch for the full text, or a guide_id to get_guide for the whole guide.",
+    "inputSchema": {
+     "type": "object",
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "properties": {
+      "query": {
+       "type": "string",
+       "minLength": 2,
+       "maxLength": 300,
+       "description": "What you are looking for, in plain words, such as \"how do I write a tool description\"."
+      },
+      "limit": {
+       "default": 5,
+       "description": "How many matches to return. Default 5.",
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 20
+      }
+     },
+     "required": [
+      "query"
+     ],
+     "additionalProperties": false
+    },
+    "outputSchema": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "type": "object",
+     "properties": {
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "kind": {
+          "type": "string",
+          "enum": [
+           "guide",
+           "step",
+           "question",
+           "word"
+          ]
+         },
+         "guide_id": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "title": {
+          "type": "string"
+         },
+         "url": {
+          "type": "string"
+         },
+         "snippet": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "kind",
+         "guide_id",
+         "title",
+         "url",
+         "snippet"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "items"
+     ],
+     "additionalProperties": false
+    },
+    "annotations": {
+     "readOnlyHint": true,
+     "destructiveHint": false,
+     "idempotentHint": true,
+     "openWorldHint": false
+    }
+   },
+   {
+    "name": "get_guide",
+    "title": "Read a guide",
+    "description": "Read one whole guide as it is now: every step in order with what it does, its words, sources and the tools that belong to it. Use it before advising someone on that job. Set detail to \"full\" to include each step's explanation and example file.",
+    "inputSchema": {
+     "type": "object",
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9-]*$",
+       "description": "A guide id, as list_guides and search return it, such as makeaguide."
+      },
+      "detail": {
+       "default": "outline",
+       "description": "\"outline\" gives each step's title and one sentence. \"full\" adds each step's explanation, example and command.",
+       "type": "string",
+       "enum": [
+        "outline",
+        "full"
+       ]
+      }
+     },
+     "required": [
+      "id"
+     ],
+     "additionalProperties": false
+    },
+    "outputSchema": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      },
+      "description": {
+       "type": "string"
+      },
+      "gets": {
+       "type": "string"
+      },
+      "url": {
+       "type": "string"
+      },
+      "markdown_url": {
+       "type": "string"
+      },
+      "reviewed": {
+       "type": "string"
+      },
+      "review_scope": {
+       "type": "string"
+      },
+      "steps": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "n": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+         },
+         "id": {
+          "type": "string"
+         },
+         "title": {
+          "type": "string"
+         },
+         "does": {
+          "type": "string"
+         },
+         "detail": {
+          "type": "string"
+         },
+         "example": {
+          "type": "object",
+          "properties": {
+           "file": {
+            "type": "string"
+           },
+           "text": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "file",
+           "text"
+          ],
+          "additionalProperties": false
+         },
+         "run": {
+          "type": "string"
+         },
+         "in_full": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "n",
+         "id",
+         "title",
+         "does",
+         "in_full"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "words": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "term": {
+          "type": "string"
+         },
+         "definition": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id",
+         "term",
+         "definition"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "sources": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "title": {
+          "type": "string"
+         },
+         "url": {
+          "type": "string"
+         },
+         "retrieved_at": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "sha256": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         }
+        },
+        "required": [
+         "title",
+         "url",
+         "retrieved_at",
+         "sha256"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "tools": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "does": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "name",
+         "does"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "connector": {
+       "type": "string"
+      },
+      "skill": {
+       "type": "string"
+      },
+      "next": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     },
+     "required": [
+      "id",
+      "title",
+      "description",
+      "gets",
+      "url",
+      "markdown_url",
+      "reviewed",
+      "review_scope",
+      "steps",
+      "words",
+      "sources",
+      "tools",
+      "connector",
+      "skill",
+      "next"
+     ],
+     "additionalProperties": false
+    },
+    "annotations": {
+     "readOnlyHint": true,
+     "destructiveHint": false,
+     "idempotentHint": true,
+     "openWorldHint": false
+    }
+   },
+   {
+    "name": "fetch",
+    "title": "Read one search result",
+    "description": "Read one thing search returned, in full: a guide's outline, a step with its example, a question with its answer, or a word with its meaning. Takes the id exactly as search gave it.",
+    "inputSchema": {
+     "type": "object",
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "properties": {
+      "id": {
+       "type": "string",
+       "minLength": 3,
+       "maxLength": 200,
+       "description": "An id from search, such as step:makeaguide/sources or word:fingerprint."
+      }
+     },
+     "required": [
+      "id"
+     ],
+     "additionalProperties": false
+    },
+    "outputSchema": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
+      },
+      "url": {
+       "type": "string"
+      },
+      "metadata": {
+       "type": "object",
+       "properties": {
+        "kind": {
+         "type": "string"
+        },
+        "guide_id": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "reviewed": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        }
+       },
+       "required": [
+        "kind",
+        "guide_id",
+        "reviewed"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "id",
+      "title",
+      "text",
+      "url",
+      "metadata"
+     ],
+     "additionalProperties": false
+    },
+    "annotations": {
+     "readOnlyHint": true,
+     "destructiveHint": false,
+     "idempotentHint": true,
+     "openWorldHint": false
+    }
+   },
+   {
+    "name": "define_word",
+    "title": "Say what a word means here",
+    "description": "Say what a word means in these guides, in one sentence, with other names for it and the guides that use it. Each word has one meaning across every guide. Use it before using a word such as \"connector\", \"skill\", \"task\" or \"fingerprint\" in an answer.",
+    "inputSchema": {
+     "type": "object",
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "properties": {
+      "word": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 80,
+       "description": "The word or phrase, such as \"fingerprint\" or \"MCP server\". Case does not matter."
+      }
+     },
+     "required": [
+      "word"
+     ],
+     "additionalProperties": false
+    },
+    "outputSchema": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string"
+      },
+      "term": {
+       "type": "string"
+      },
+      "definition": {
+       "type": "string"
+      },
+      "aliases": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "see_also": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "guides": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "url": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "term",
+      "definition",
+      "aliases",
+      "see_also",
+      "guides",
+      "url"
+     ],
+     "additionalProperties": false
+    },
+    "annotations": {
+     "readOnlyHint": true,
+     "destructiveHint": false,
+     "idempotentHint": true,
+     "openWorldHint": false
+    }
+   },
+   {
+    "name": "check_tools",
+    "title": "Check a list of tools",
+    "description": "Check tool definitions for what makes an agent choose the wrong tool or fill one in wrongly: unclear names, short descriptions, undescribed or vaguely named parameters, missing hints about what a tool changes, a catch-all request tool, and too many tools. Use it when someone has written tools for a connector or an API and asks whether an agent will use them well. Send the definitions as the connector lists them. Returns ready, each finding with the tool it is about, and what to fix first. It reads only what you send.",
+    "inputSchema": {
+     "type": "object",
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "properties": {
+      "tools": {
+       "minItems": 1,
+       "maxItems": 200,
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "The tool's name as an agent calls it, such as search_notes."
+         },
+         "title": {
+          "description": "The name a person sees, such as Search notes.",
+          "type": "string",
+          "maxLength": 300
+         },
+         "description": {
+          "type": "string",
+          "maxLength": 20000,
+          "description": "The tool's description, as the agent reads it."
+         },
+         "inputSchema": {
+          "description": "The tool's input schema: a JSON Schema object."
+         },
+         "outputSchema": {
+          "description": "The tool's output schema, when it has one."
+         },
+         "annotations": {
+          "description": "The tool's hints, such as {\"readOnlyHint\": true}."
+         }
+        },
+        "required": [
+         "name",
+         "description",
+         "inputSchema"
+        ]
+       },
+       "description": "The tool definitions to check, in the form a connector's tools/list returns them."
+      }
+     },
+     "required": [
+      "tools"
+     ],
+     "additionalProperties": false
+    },
+    "outputSchema": {
+     "$schema": "https://json-schema.org/draft/2020-12/schema",
+     "type": "object",
+     "properties": {
+      "ready": {
+       "type": "boolean"
+      },
+      "tools_checked": {
+       "type": "integer",
+       "minimum": -9007199254740991,
+       "maximum": 9007199254740991
+      },
+      "findings": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "tool": {
+          "type": "string"
+         },
+         "rule": {
+          "type": "string"
+         },
+         "says": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "tool",
+         "rule",
+         "says"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "next": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "ready",
+      "tools_checked",
+      "findings",
+      "next"
+     ],
+     "additionalProperties": false
+    },
+    "annotations": {
+     "readOnlyHint": true,
+     "destructiveHint": false,
+     "idempotentHint": true,
+     "openWorldHint": false
+    }
+   }
+  ]
+ },
+ "result": {
+  "ready": false,
+  "tools_checked": 6,
+  "findings": [
+   {
+    "tool": "search",
+    "rule": "description_short",
+    "says": "Write at least 3 sentences: what the tool does, when to use it, and what it gives back. This one is 213 characters in 2 sentences."
+   },
+   {
+    "tool": "get_guide",
+    "rule": "parameter_vague",
+    "says": "Rename the parameter \"id\" to say what it holds, such as note_id. An agent fills in a clear name correctly more often."
+   },
+   {
+    "tool": "fetch",
+    "rule": "description_short",
+    "says": "Write at least 3 sentences: what the tool does, when to use it, and what it gives back. This one is 180 characters in 2 sentences."
+   },
+   {
+    "tool": "fetch",
+    "rule": "parameter_vague",
+    "says": "Rename the parameter \"id\" to say what it holds, such as note_id. An agent fills in a clear name correctly more often."
+   }
+  ],
+  "next": "Fix this first, on search: Write at least 3 sentences: what the tool does, when to use it, and what it gives back. This one is 213 characters in 2 sentences."
+ }
+}

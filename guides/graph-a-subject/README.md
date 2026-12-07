@@ -5,6 +5,11 @@ Write a subject you know as sources, words and rules that link to each other, wi
 - Read it: https://graph-a-subject.guides.hopperlabs.ai/ (plain text: https://graph-a-subject.guides.hopperlabs.ai/index.md)
 - Its skill: [`hopper-graph-a-subject`](../../plugins/hopper-guides/skills/hopper-graph-a-subject/SKILL.md)
 - Its connector: `https://app.guides.hopperlabs.ai/api/mcp/graph-a-subject`
+- Edition 2, 2026-12-07: Rewritten to Guide spec v2: who it is for, a dated claim for every fact, rails, the agent's playbook with two decisions, traps from real mistakes and a worked example; sentences no source supported were corrected.
+
+The job: Write down a subject you know as sources, words and rules that link to each other, so people and agents get the same answers about it.
+
+At the end: Three lists that link (sources, words and rules) with no gaps, checked by build_subject_graph, and a mind map made from them.
 
 ## The steps
 
@@ -19,9 +24,17 @@ Write a subject you know as sources, words and rules that link to each other, wi
 ## What this folder holds
 
 - `guide.yaml`: what the guide is: its title, steps, status and review
+- `audience.yaml`: who it is for, people and agents
 - `chapters/`: the steps, as people read them
+- `map.md`: the guide as an outline
+- `playbook.json`: the steps as an agent follows and checks them
+- `decisions/`: the steps that are decisions, as System 0 criteria
+- `rails.yaml`: what an agent always does, never does, and may choose
+- `claims.yaml`: each fact, when it holds, and the passages it rests on
 - `sources.yaml`: the sources, with when each was read and its fingerprint
 - `words.yaml`: the words it uses and what they mean
+- `traps.yaml`: known mistakes and the way out of each
+- `examples/`: worked examples
 - `faqs.yaml`: questions people ask, answered
 - `tasks.yaml`: what the connector does for this guide
 - `evals.yaml`: the tasks an agent using the guide is tested on
@@ -35,4 +48,4 @@ Write a subject you know as sources, words and rules that link to each other, wi
 
 By HopperLabs, under Creative Commons Attribution 4.0 International (CC BY 4.0): see [LICENSE](../../LICENSE) and, for how to give credit, [NOTICE](../../NOTICE).
 
-Made from commit `9f9faae0bffa539e9089590fe2c5ae20c53cd52b` of the guides; do not edit it here, the next edition replaces it.
+Made from commit `2175b129cdf682293fdbc441c3ef3ec7371e4711` of the guides; do not edit it here, the next edition replaces it.

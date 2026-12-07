@@ -4,14 +4,14 @@
     schema:
       type: object
       properties:
-        id: {const: graph-a-subject}
-      required: [id]
+        guide_id: {const: graph-a-subject}
+      required: [guide_id]
       additionalProperties: false
   output_fields: [id, title, steps, words, sources, review_scope]
   target:
     kind: read
     tool: get_guide
-    arguments: {id: graph-a-subject}
+    arguments: {guide_id: graph-a-subject}
 - id: build-graph
   description: Build a graph from a subject's sources, words and rules, list its gaps and return a mind map
   inputs:

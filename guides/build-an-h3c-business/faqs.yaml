@@ -1,20 +1,32 @@
 - id: what-is-h3c
   question: What does H3C stand for?
-  answer: H3C stands for Hopper plus Clerk, Convex, and Cloudflare, paired with Vercel and Stripe. Hopper runs local-first apps and Integration Platform, Clerk owns identity and recurring billing, Convex runs reactive state, Cloudflare handles Workers, D1, R2, and static edge delivery, Vercel hosts public documentation hubs, and Stripe settles direct purchases.
+  answer: Hopper plus Clerk, Convex and Cloudflare, with Vercel and Stripe beside them. Clerk signs members in and runs memberships, Convex holds the desk's state, Cloudflare and Vercel serve the pages, and Stripe takes one-time purchases.
   chapter_id: stack
 - id: prosource-tier-entry
-  question: Which tier includes ProSource commercial kits and the H3C Business Builder Helper Bot?
-  answer: ProSource enters at $200/mo Premium (Business Builder — ProSource Entry), which includes full ProSource commercial kits, hosted hard parts, 15,000 credits/wk, the H3C Business Builder Helper Bot, and HopperWorks / PMF / KPIs workbenches. Ultra ($500/mo; $250/mo Founding) adds turnkey CRM, CDP, Contacts, Rewards, Business Ops, the Full 24-Role AI Workforce, 38,000 credits/wk, and time with Eric.
+  question: Which tier first includes the ProSource kits?
+  answer: Premium, at $200 a month with seven days free. It grants prosource_kits and workforce_h3c_builder, the H3C Business Builder Helper HopperBot, with 15,000 credits a week. Ultra, at $500, grants them too.
+  chapter_id: stack
+- id: founding-price
+  question: Who gets Ultra at $250 a month?
+  answer: The first 100 people invited from the waitlist, for as long as their subscription continues without a break. It grants the same features as Ultra.
   chapter_id: stack
 - id: secret-custody
-  question: Do provider API keys or OAuth tokens live inside Convex?
-  answer: No. Raw provider OAuth tokens and API secrets stay strictly on 127.0.0.1 or inside your own VPC thin runner. Convex stores only credential-free state snapshots, run leases, and quota summaries.
+  question: Where do API keys and tokens go?
+  answer: Into a vault, never into code, a build or a chat. The desk keeps no secret in its repository or its build, Connectors keeps vendor credentials and is the only thing that calls a vendor, and an agent never asks a person to paste one.
   chapter_id: state
+- id: organization-roles
+  question: Which roles does an organization have?
+  answer: In HopperWorks' desk, an admin (org:admin) and everyone else. Admin-only actions are refused to other members with ORG_ADMIN_REQUIRED.
+  chapter_id: identity
 - id: flywheel-governance
-  question: How do MarketGraph PMF and HopperWorks prevent unverified commercial changes?
-  answer: MarketGraph PMF telemetry feeds structured hypotheses into HopperWorks, where operators or HopperBot propose changes with acceptance criteria. Commercial mutations wait for explicit human approval before executing across H3C, and KPI telemetry verifies the result.
+  question: Can an agent change a price on its own?
+  answer: No. MarketGraph and agents only propose. A change to spend, billing, prices or a release is staged in HopperWorks and waits for a person to approve it.
   chapter_id: flywheel
+- id: readiness-check
+  question: What does h3c_readiness_check prove?
+  answer: That your answers cover what the tier needs, nothing more. It works from the answers you give it and looks at nothing live, so prove sign-in, the desk and the page on their own.
+  chapter_id: kpis
 - id: enterprise-hosting
   question: How does Enterprise differ from Ultra?
-  answer: Ultra ($500/mo; $250/mo Founding) gives an individual executive entrepreneur turnkey hosted ops and the Full 24-Role AI Workforce. Enterprise (Custom · Coming Soon) provides a done-for-you dedicated H3C company hosted on your own domain for your entire team.
-  chapter_id: edge
+  answer: Enterprise is priced to order and coming soon, and grants no features yet. What it will bring is your own company on HopperLabs' system, on your own domain, with Ultra for your whole team.
+  chapter_id: stack

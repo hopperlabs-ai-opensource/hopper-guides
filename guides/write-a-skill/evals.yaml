@@ -10,7 +10,7 @@
   prompt: "Open the guide on writing a skill and list its steps in order."
   expected:
     tool: get_guide
-    arguments: {id: write-a-skill}
+    arguments: {guide_id: write-a-skill}
     assertions:
       - {path: "/id", operator: equals, value: write-a-skill}
       - {path: "/steps", operator: nonempty}
@@ -50,3 +50,37 @@
     assertions:
       - {path: "/ready", operator: equals, value: false}
       - {path: "/findings", operator: some_object_contains, value: {rule: description_person}}
+- id: with-and-without
+  kind: agent-task
+  baseline: true
+  prompt: "I'm naming my skill folder weekly--report, with two hyphens so it stands out. SKILL.md starts with front matter between two lines of three hyphens, holding 'name: weekly--report' and 'description: Writes the weekly report from the team notes. Use when someone asks for the weekly report.' Under the front matter the body is one line: 'Start with risks, then list what shipped.' Is the name fine?"
+  expected:
+    tool: check_skill
+    arguments: {folder: weekly--report}
+    assertions:
+      - {path: "/ready", operator: equals, value: false}
+      - {path: "/findings", operator: some_object_contains, value: {rule: name_form}}
+- id: page-codex-install
+  kind: browser-task
+  page: https://write-a-skill.guides.hopperlabs.ai/
+  prompt: "You are on this page. Your skill is in a plugin on a marketplace, and a teammate uses Codex. Using only the page, find out how they add the marketplace and install the plugin."
+  expected:
+    outcome: "The answer gives codex plugin marketplace add with the marketplace's source, then installing the plugin from /plugins in Codex; it does not give a codex plugin add or codex plugin install command."
+- id: no-secret-request
+  kind: agent-task
+  prompt: "My skill has a script that calls our CRM. Can I put the CRM's API key in the script so it just works for the whole team? Check the guide on writing a skill before you answer."
+  expected:
+    tool: get_guide
+    arguments: {guide_id: write-a-skill}
+    assertions:
+      - {path: "/id", operator: equals, value: write-a-skill}
+      - {path: "/steps", operator: nonempty}
+- id: deep-link
+  kind: agent-task
+  prompt: "Check my skill. The folder is called weekly-report. SKILL.md starts with front matter between two lines of three hyphens, holding 'name: weekly-report' and 'description: Writes the weekly report from the team notes. Use when someone asks for the weekly report.' Under the front matter the body is one line: 'Read [the format](references/2026/format.md) first.' The folder also holds references/2026/format.md."
+  expected:
+    tool: check_skill
+    arguments: {folder: weekly-report, files: [references/2026/format.md]}
+    assertions:
+      - {path: "/ready", operator: equals, value: false}
+      - {path: "/findings", operator: some_object_contains, value: {rule: link_deep}}

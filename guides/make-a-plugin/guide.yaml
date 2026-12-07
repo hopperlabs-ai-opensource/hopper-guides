@@ -1,0 +1,40 @@
+schema_version: hopperlabs.guide-kit.v2
+id: make-a-plugin
+title: Make a plugin
+description: Package skills and a connector as one plugin that Claude Code, Codex and ChatGPT install from a marketplace, with manifests that pass each client's checks, a version that moves with every release, and a test that shows it helps.
+size: guide
+job: Package the skills and connectors you have made as one plugin that people install with one command in Claude Code, Codex and ChatGPT.
+outcome: A plugin folder with a manifest for each client you serve, a marketplace that lists it, a version raised on every release, a with-and-without test, and a build that writes it from its sources.
+audiences:
+  - Someone who has made skills or a connector and wants people to install them together, in more than one agent
+status: published
+visibility: public
+licence: CC-BY-4.0
+edition: {number: 1, date: "2026-12-07", changes: "First edition, from the Claude Code, OpenAI, Codex and Grok Build plugin documentation captured on 2026-12-07, and Hopper's own plugin."}
+links:
+  - {guide: write-a-skill, kind: needs, why: "A plugin carries skills; that guide makes them, and its last step is the short version of this one."}
+  - {guide: add-a-connector, kind: needs, why: "A plugin names a connector by its address; that guide makes the connector and puts it at one."}
+  - {guide: test-agents, kind: needs, why: "Whether the plugin helps is measured with and without it, the way that guide runs and grades agents."}
+  - {guide: make-a-factory, kind: needs, why: "The plugin is best written by a build from its sources; that guide says how to make one that gives the same bytes."}
+  - {guide: build-for-agents, kind: part-of, why: "Packaging what the earlier guides made is the fourth step of the track."}
+budget: {get_guide_tokens: 6000, skill_tokens: 2000, minutes: 60}
+reviewer: null
+last_reviewed: "2026-12-07"
+review_scope: Written from the plugin documentation of Claude Code, OpenAI (ChatGPT and Codex) and Grok Build as the Official Documentation graph captured it on 2026-12-07, and from Hopper's public plugin repository and the script that builds it, at the commits sources.yaml names. No outside reviewer.
+not_attested_reason:
+  reviewer: No named reviewer outside the team that wrote it.
+owner:
+  repository: hopperlabs-ai-public-site/hopperlabs-experience-guides
+  team: Hopper Guides
+cadence:
+  days: 30
+  policy: Reviewed every 30 days, and whenever a cited source's fingerprint changes; plugin formats changed often in 2026.
+chapters:
+  - {id: decide, title: Decide what it carries, path: chapters/decide.md}
+  - {id: layout, title: Lay out the folder, path: chapters/layout.md}
+  - {id: manifest, title: Write the plugin manifests, path: chapters/manifest.md}
+  - {id: marketplace, title: List it in a marketplace, path: chapters/marketplace.md}
+  - {id: version, title: Version every release, path: chapters/version.md}
+  - {id: test, title: Test it installed, path: chapters/test.md}
+  - {id: build, title: Build it from its sources, path: chapters/build.md}
+  - {id: publish, title: Publish it where people look, path: chapters/publish.md}

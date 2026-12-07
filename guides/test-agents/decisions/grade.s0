@@ -1,0 +1,13 @@
+// Did one run pass? Serves the playbook step "grade". Extra calls, the order of calls and the answer's wording are
+// not inputs: they never decide a grade.
+system GradeRun version "1.0.0";
+input answer_rule: Bool;     // the test gives a rule for judging the answer itself
+input answer_passes: Bool;   // the agent's answer meets that rule
+input called_tool: Bool;     // some call used the expected tool, by the last part of its name
+input facts_given: Bool;     // that call carried the facts the test names; true when it names none
+input tool_answered: Bool;   // that call has a result and no error
+input facts_hold: Bool;      // every fact the test says must hold in the result holds
+let checks_pass: Bool = all(called_tool, facts_given, tool_answered, facts_hold);
+let passed: Bool = if(answer_rule, answer_passes, checks_pass);
+output run_passed = passed;
+output tool_checks_passed = checks_pass;

@@ -4,14 +4,14 @@
     schema:
       type: object
       properties:
-        id: {const: makeaguide}
-      required: [id]
+        guide_id: {const: makeaguide}
+      required: [guide_id]
       additionalProperties: false
   output_fields: [id, title, steps, words, sources, review_scope]
   target:
     kind: read
     tool: get_guide
-    arguments: {id: makeaguide}
+    arguments: {guide_id: makeaguide}
 - id: check-folder
   description: Check a guide folder and list what is missing, file by file
   inputs:

@@ -1,0 +1,43 @@
+{
+  "position": 9,
+  "atlas": {
+    "activities": [
+      {
+        "id": "agents",
+        "label": "Make it work with agents"
+      }
+    ],
+    "journeys": [
+      {
+        "id": "build-for-agents",
+        "label": "Build for agents",
+        "step": 4
+      }
+    ],
+    "audience": [
+      "Developer",
+      "Product team"
+    ],
+    "inputs": [
+      {
+        "id": "skills-and-connector",
+        "label": "Skills and a connector you have made"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "plugin",
+        "label": "A plugin people install with one command"
+      },
+      {
+        "id": "marketplace",
+        "label": "A marketplace that lists it"
+      }
+    ]
+  },
+  "subject": "Plugins that carry skills and connectors",
+  "app": {
+    "kind": "reader",
+    "projectKey": "make-a-plugin-app"
+  }
+}

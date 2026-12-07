@@ -1,0 +1,39 @@
+people:
+  - id: founder
+    who: Someone starting a business who wants to run it on H3C
+    why: They need to know which tier gives them what, and which parts they wire themselves
+    wants: A tier chosen by the features it grants, and the steps in order
+    knows: Their product and their customers, not necessarily Clerk or Convex
+  - id: operator
+    who: Someone who runs an H3C business day to day
+    why: Prices, plans and changes go through people who approve them, and the numbers have to be read the same way each time
+    wants: To know which changes wait for a person, and which numbers close the loop
+    knows: Their business file and their accounts
+agents:
+  - id: claude-code
+    stance: include
+    why: Reads the owner files, checks the decisions with System 0 and runs the build and deploy commands from its shell
+    needs: [shell, files, mcp, network]
+  - id: codex
+    stance: include
+    why: Reads the owner files, checks the decisions with System 0 and runs the build and deploy commands from its shell
+    needs: [shell, files, mcp, network]
+  - id: cursor
+    stance: include
+    why: Works in the business's repository and runs its commands in the project's terminal
+    needs: [shell, files, mcp]
+  - id: claude
+    stance: include
+    why: Answers which tier fits and what is missing, with get_guide and h3c_readiness_check on the connector; it cannot run commands
+    needs: [mcp]
+  - id: chatgpt
+    stance: include
+    why: Answers which tier fits and what is missing, with get_guide and h3c_readiness_check on the connector; it cannot run commands
+    needs: [mcp]
+  - id: hopperbot
+    stance: include
+    why: Members reach the hosted hub through HopperBot's chat, where every change waits for the connection's approver
+    needs: [mcp]
+  - id: webmcp
+    stance: exclude
+    why: The browser tab's tools find a guide and how to connect it; they cannot wire accounts or run a build

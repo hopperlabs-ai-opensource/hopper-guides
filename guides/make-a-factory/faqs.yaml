@@ -1,0 +1,28 @@
+- id: when-to-build
+  question: When should I build a factory instead of copying by hand?
+  answer: The third time you make the same thing by hand, once you can name what differs between the copies. Before that, copy by hand and write down what changes each time.
+  chapter_id: decide
+- id: factory-or-guide
+  question: Should I build a factory or write a guide?
+  answer: A factory when the copies must be made the same way, file for file. A guide or a checklist when each copy needs judgment more than identical files.
+  chapter_id: decide
+- id: why-pin
+  question: Why name inputs by their fingerprint instead of by version or folder?
+  answer: A version or a folder can hold different bytes tomorrow. A fingerprint names the exact bytes, so the factory can refuse when they change.
+  chapter_id: inputs
+- id: dates
+  question: My output needs a date. How do I keep the renderer deterministic?
+  answer: Take the date from the inputs, such as the commit the template was read at, or fix it in the factory. The time of the run goes in the receipt, not in the copy.
+  chapter_id: render
+- id: what-is-the-manifest-for
+  question: What is the manifest for?
+  answer: It lists every file the factory made with its fingerprint, and the fingerprint of each input. A check compares a copy with it and names any file that changed.
+  chapter_id: manifest
+- id: warning-enough
+  question: Is a warning enough when a check finds drift?
+  answer: No. A check that finds drift should stop with a failing exit code and name the file. A warning scrolls past, and the drifted file ships.
+  chapter_id: check
+- id: fix-by-hand
+  question: Can I fix a generated file by hand?
+  answer: No. The next render puts the mistake back, and the check reports the file as drifted. Change the template or the spec and render again; a copy's own work goes in files the manifest does not list.
+  chapter_id: change

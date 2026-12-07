@@ -1,0 +1,13 @@
+// Which hints are true of this tool? Serves the playbook step "hints".
+system ToolHints version "1.0.0";
+input changes_anything: Bool;     // a call can change anything at all, in your product or outside it
+input only_adds: Bool;            // every change it makes only adds; it never overwrites or deletes
+input repeat_is_harmless: Bool;   // a second call with the same input changes nothing more
+input reaches_outside: Bool;      // it reaches things outside your product, such as the web
+let read_only: Bool = not(changes_anything);
+let destructive: Bool = all(changes_anything, not(only_adds));
+let idempotent: Bool = any(read_only, repeat_is_harmless);
+output readOnlyHint = read_only;
+output destructiveHint = destructive;
+output idempotentHint = idempotent;
+output openWorldHint = reaches_outside;

@@ -1,0 +1,153 @@
+{
+  "schemaVersion": "hopper.graphs-playbook.playbook.v1",
+  "playbook": "make-a-factory",
+  "version": "1.0.0",
+  "supersedes": null,
+  "title": "Make a factory: one template, pinned inputs, a deterministic renderer, a manifest and checks that refuse",
+  "summary": "Turn something made by hand three times into a factory. Decide first; pin every input by fingerprint; keep one template and put what differs in a spec; render the same bytes for the same inputs; list every file made in a manifest; make checks refuse and name the file; keep a receipt of each run; change the template or spec and render again, never the generated file.",
+  "kind": "playbook-kind:provisioning",
+  "publishedAt": "2026-12-07T00:00:00Z",
+  "authoredBy": "agent (Claude Opus 5.5), from reading Hopper's product renderer, Workforce renderer and guide kit on 2026-12-07",
+  "parameters": [
+    {
+      "name": "thing",
+      "kind": "parameter-kind:text",
+      "required": true,
+      "description": "What the factory makes, in a few words.",
+      "example": "a product repository"
+    },
+    {
+      "name": "copies-by-hand",
+      "kind": "parameter-kind:number",
+      "required": true,
+      "description": "How many copies of the thing have been made by hand so far.",
+      "example": "3"
+    }
+  ],
+  "preconditions": [
+    {
+      "precondition": "copies-can-be-read",
+      "description": "The copies made by hand can be opened side by side, so what differs between them can be named.",
+      "kind": "check-kind:human",
+      "expected": "a list of the copies and, for each, what differs from the others"
+    },
+    {
+      "precondition": "inputs-are-committed",
+      "description": "Every file the factory will read is committed, so it can be named by commit and fingerprint.",
+      "kind": "check-kind:command",
+      "expected": "nothing listed",
+      "command": "git status --short"
+    }
+  ],
+  "steps": [
+    {
+      "step": "decide",
+      "title": "Decide whether to build one",
+      "kind": "step-kind:decision",
+      "instruction": "Run decisions/decide.s0 for {thing} with copies_made_by_hand = {copies-by-hand}, differences_named and checklist_would_do. Build only when decision is build-now; on wait-for-more-copies keep copying by hand and noting what differs; on write-a-guide write a guide instead.",
+      "verification": {
+        "description": "The decision was made from the three inputs, and the answer is recorded.",
+        "kind": "check-kind:human",
+        "expected": "build-now, wait-for-more-copies or write-a-guide, with the inputs that gave it"
+      },
+      "traps": ["built-too-early"]
+    },
+    {
+      "step": "inputs",
+      "title": "Pin every input",
+      "kind": "step-kind:repository",
+      "instruction": "List what the factory reads: the template, the spec, and anything else. Read only committed bytes. Name each input by its SHA-256, refuse to run when one differs, and write each input's fingerprint into what the factory makes.",
+      "verification": {
+        "description": "Changing one byte of an input makes the factory refuse, naming the input.",
+        "kind": "check-kind:command",
+        "expected": "a failing exit code and the name of the changed input"
+      },
+      "traps": ["input-from-a-working-folder"]
+    },
+    {
+      "step": "template",
+      "title": "Keep one template",
+      "kind": "step-kind:repository",
+      "instruction": "Make one template from the copies, with a placeholder for each thing the spec fills in. Put what differs between copies in the spec; keep extra files for one kind of copy as an overlay. Make the renderer refuse output that still holds a placeholder. Leave out anything the place a copy lands forbids, such as git hooks.",
+      "verification": {
+        "description": "One template exists; a spec missing a value makes the render refuse.",
+        "kind": "check-kind:command",
+        "expected": "a refusal naming the unfilled placeholder"
+      },
+      "traps": ["template-installs-what-is-forbidden"]
+    },
+    {
+      "step": "render",
+      "title": "Make the renderer deterministic",
+      "kind": "step-kind:cli",
+      "instruction": "Write no time from the clock into the output; take any date from the inputs or fix it in the factory. Sort every list and every object key in plain ASCII order before writing or fingerprinting. Render the same inputs twice, into two different empty folders, and compare the fingerprints.",
+      "verification": {
+        "description": "Two renders of the same inputs, in two folders, are byte for byte the same.",
+        "kind": "check-kind:command",
+        "expected": "the same tree fingerprint for both renders"
+      },
+      "traps": ["clock-in-the-output", "order-follows-the-locale"]
+    },
+    {
+      "step": "manifest",
+      "title": "List every file it made",
+      "kind": "step-kind:repository",
+      "instruction": "Write a manifest with each copy: the renderer and its version, the fingerprint of each input, every file made with its path, fingerprint and mode, and one fingerprint over that list. Files the manifest does not list belong to the copy.",
+      "verification": {
+        "description": "Every file the renderer wrote is in the manifest with the fingerprint of its bytes.",
+        "kind": "check-kind:repository",
+        "expected": "no file written by the renderer is missing from the manifest, and every listed fingerprint matches"
+      }
+    },
+    {
+      "step": "check",
+      "title": "Make the checks refuse",
+      "kind": "step-kind:check",
+      "instruction": "Write a check that compares a copy with its manifest without changing anything. On any difference it stops with a failing exit code and names the file. The factory also refuses to write over a folder it did not make. When the check refuses something that looks fine, fix the input or the factory, never the check. To compare a copy with its manifest, send both, by fingerprint and mode, to check_factory_manifest on this guide's connector; the copy is as made only when it says ready.",
+      "verification": {
+        "description": "Changing one generated file makes the check fail and name that file.",
+        "kind": "check-kind:command",
+        "expected": "a failing exit code and the changed file's path"
+      },
+      "traps": ["drift-shown-as-a-warning"]
+    },
+    {
+      "step": "receipts",
+      "title": "Keep a receipt of each run",
+      "kind": "step-kind:check",
+      "instruction": "For each run, keep a receipt: the fingerprints of what went in and what came out, the result, and the time of the run. Write a new receipt only when an input or a result changed.",
+      "verification": {
+        "description": "A second run with nothing changed writes no new receipt.",
+        "kind": "check-kind:command",
+        "expected": "the held receipt is unchanged"
+      }
+    },
+    {
+      "step": "change",
+      "title": "Change the template, then render again",
+      "kind": "step-kind:decision",
+      "instruction": "Run decisions/change.s0 with every_copy_needs_it, value_differs_by_copy and file_in_manifest. Put the change where change_goes_in says. When render_again is true, render into an empty folder, compare with the copy and its manifest, review the difference and apply it. Never edit a file the manifest lists.",
+      "verification": {
+        "description": "The check passes on the changed copy, and the change is in the template, the spec or a file the copy owns.",
+        "kind": "check-kind:command",
+        "expected": "the check passes with no drift"
+      },
+      "rollback": {
+        "instruction": "Keep the copy as it was until the reviewed render is applied; to undo, apply the previous render, which the earlier manifest describes."
+      },
+      "traps": ["generated-file-fixed-by-hand", "rendered-over-the-copy"]
+    }
+  ],
+  "traps": [
+    "built-too-early",
+    "input-from-a-working-folder",
+    "template-installs-what-is-forbidden",
+    "clock-in-the-output",
+    "order-follows-the-locale",
+    "drift-shown-as-a-warning",
+    "generated-file-fixed-by-hand",
+    "rendered-over-the-copy"
+  ],
+  "notes": [],
+  "cites": []
+}

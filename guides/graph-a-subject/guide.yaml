@@ -1,13 +1,22 @@
-schema_version: hopperlabs.guide-kit.v1
+schema_version: hopperlabs.guide-kit.v2
 id: graph-a-subject
 title: Turn a subject into a graph
 description: Write a subject you know as sources, words and rules that link to each other, with a picture of it and a list of what is missing.
+size: guide
+job: Write down a subject you know as sources, words and rules that link to each other, so people and agents get the same answers about it.
+outcome: Three lists that link (sources, words and rules) with no gaps, checked by build_subject_graph, and a mind map made from them.
+visibility: public
+licence: CC-BY-4.0
+edition: {number: 2, date: "2026-12-07", changes: "Rewritten to Guide spec v2: who it is for, a dated claim for every fact, rails, the agent's playbook with two decisions, traps from real mistakes and a worked example; sentences no source supported were corrected."}
+links:
+  - {guide: makeaguide, kind: part-of, why: "Making a guide keeps its sources and words the way this guide keeps a subject's."}
+budget: {get_guide_tokens: 2000, skill_tokens: 2000, minutes: 45}
 audiences:
   - Someone who knows a subject, such as a product, a body of rules or a field, and wants people and agents to get the same answers about it
 status: published
 reviewer: null
-last_reviewed: "2026-12-06"
-review_scope: Written from the primary pages listed as sources, read 2026-12-06, and from this site's own files. No outside reviewer.
+last_reviewed: "2026-12-07"
+review_scope: Written from the pages listed as sources, read 2026-12-06 and 2026-12-07, and from this site's own files at commit 9f9faae, and checked against them when the site is built. No outside reviewer.
 not_attested_reason:
   reviewer: No named reviewer outside the team that wrote it.
 owner:

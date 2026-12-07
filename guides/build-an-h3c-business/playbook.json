@@ -1,0 +1,172 @@
+{
+ "schemaVersion": "hopper.graphs-playbook.playbook.v1",
+ "playbook": "build-an-h3c-business",
+ "version": "1.0.0",
+ "supersedes": null,
+ "title": "Build an H3C business",
+ "summary": "Choose a tier by the features it grants, wire Clerk sign-in and billing, keep the desk's state in Convex with credentials in a vault, publish on Cloudflare and Vercel with a fingerprint of the page, connect services through Integration Platform's change gate, stage commercial changes in HopperWorks for a person to approve, and measure the loop by its KPIs.",
+ "kind": "playbook-kind:configuration",
+ "publishedAt": "2026-12-07T12:00:00Z",
+ "authoredBy": "agent (Claude Opus 5.5), from the owner files of HopperLabs' business, the H3C site, HopperWorks, the Playbook graph, MarketGraph and Integration Platform at the commits in sources.yaml",
+ "parameters": [
+  {
+   "name": "business",
+   "kind": "parameter-kind:text",
+   "required": true,
+   "description": "The folder of your business's repository, holding its business.json.",
+   "example": "/path/to/your-business"
+  },
+  {
+   "name": "deployment",
+   "kind": "parameter-kind:identifier",
+   "required": true,
+   "description": "The Convex deployment that runs your desk.",
+   "example": "your-desk-deployment"
+  },
+  {
+   "name": "site",
+   "kind": "parameter-kind:text",
+   "required": true,
+   "description": "Your site's folder, built for Cloudflare.",
+   "example": "/path/to/your-site"
+  },
+  {
+   "name": "site-host",
+   "kind": "parameter-kind:text",
+   "required": true,
+   "description": "The domain your site is served on.",
+   "example": "h3c.example.com"
+  },
+  {
+   "name": "folder",
+   "kind": "parameter-kind:text",
+   "required": true,
+   "description": "This guide's folder, as an absolute path, for checking its decisions from a System 0 checkout.",
+   "example": "/path/to/hopperlabs-experience-guides/hopperlabs-experience-guides-site/guides/build-an-h3c-business"
+  }
+ ],
+ "preconditions": [
+  {
+   "precondition": "accounts-signed-in",
+   "description": "Clerk, Convex, Cloudflare, Vercel and Stripe accounts, each signed in through its own program or a provider door on this computer, with credentials kept in a vault. Nobody is asked to paste a key.",
+   "kind": "check-kind:human",
+   "expected": "each account opens without a pasted secret"
+  },
+  {
+   "precondition": "business-file",
+   "description": "A business.json in the business's repository that names the plans, their prices, credits and features, the Clerk realm and the Convex deployment.",
+   "kind": "check-kind:human",
+   "expected": "the file exists and names every plan's features"
+  }
+ ],
+ "steps": [
+  {
+   "step": "stack",
+   "title": "Choose your tier on the ladder",
+   "kind": "step-kind:decision",
+   "instruction": "List the features the business needs and choose the plan with decisions/stack.s0: Premium or Ultra for prosource_kits and workforce_h3c_builder, Ultra for workforce_executive_fleet and hosted_turnkey_ops. Read prices and credits from business.json.",
+   "verification": {
+    "description": "The decision passes System 0's checker, run from its checkout.",
+    "kind": "check-kind:command",
+    "expected": "exit 0, inputs needs_apps, needs_prosource, needs_hosted_ops and founding_invite, outputs plan and builds_h3c",
+    "command": "node src/cli.ts check {folder}/decisions/stack.s0"
+   },
+   "traps": [
+    "quoting-the-site-copy"
+   ]
+  },
+  {
+   "step": "identity",
+   "title": "Wire Clerk sign-in and billing",
+   "kind": "step-kind:repository",
+   "instruction": "In {business}/business.json, set customer sign-in to an emailed code and a passkey with no password, let members create organizations, name Clerk Billing as the billing authority for memberships and Stripe for one-time purchases, and give each plan its features. Gate products on features.",
+   "verification": {
+    "description": "A test member signs in with an emailed code, and a page gated on a feature opens only on a plan that grants it.",
+    "kind": "check-kind:human",
+    "expected": "sign-in works without a password; the feature gate follows the plan"
+   },
+   "traps": [
+    "checking-the-plan-name"
+   ]
+  },
+  {
+   "step": "state",
+   "title": "Keep the desk's state in Convex",
+   "kind": "step-kind:cli",
+   "instruction": "Deploy the desk's Convex functions to {deployment} with Clerk's issuer as the sign-in provider and convex as the audience, using Clerk's default session token. Keep every credential in a vault or with Connectors; put none in the repository, the build or the transcript.",
+   "command": "cd {business} && CONVEX_DEPLOYMENT=dev:{deployment} bunx convex dev --once",
+   "verification": {
+    "description": "A signed-in call reaches the desk, and a call with no session is refused.",
+    "kind": "check-kind:human",
+    "expected": "the signed-in call answers; the anonymous one is refused"
+   },
+   "traps": [
+    "custom-token-template",
+    "pasted-secret"
+   ]
+  },
+  {
+   "step": "edge",
+   "title": "Publish on Cloudflare and Vercel",
+   "kind": "step-kind:cli",
+   "instruction": "Build the site for Cloudflare, writing .well-known/hopper-site.json with the SHA-256 of index.html and a _headers file with the security headers, then deploy it with wrangler on {site-host}.",
+   "command": "cd {site} && bun run build:cloudflare && wrangler deploy -c wrangler.jsonc",
+   "verification": {
+    "description": "The SHA-256 of the live page equals the digest in its marker.",
+    "kind": "check-kind:command",
+    "expected": "the two digests are the same",
+    "command": "curl -s https://{site-host}/ | shasum -a 256; curl -s https://{site-host}/.well-known/hopper-site.json"
+   },
+   "traps": [
+    "live-is-not-the-build"
+   ],
+   "rollback": {
+    "instruction": "Roll the Cloudflare deployment back to the previous version.",
+    "command": "cd {site} && wrangler rollback -c wrangler.jsonc"
+   }
+  },
+  {
+   "step": "integration",
+   "title": "Connect through Integration Platform",
+   "kind": "step-kind:decision",
+   "instruction": "Connect each service once through Integration Platform. Offer reads only when marked read-only with an output schema, and changes only when named exactly. Decide with decisions/integration.s0 which changes go on and which wait for a person; set ask for spend, billing, prices and releases.",
+   "verification": {
+    "description": "The decision passes System 0's checker, run from its checkout.",
+    "kind": "check-kind:command",
+    "expected": "exit 0, outputs outcome and needs_person",
+    "command": "node src/cli.ts check {folder}/decisions/integration.s0"
+   },
+   "traps": [
+    "auto-policy-on-a-price"
+   ]
+  },
+  {
+   "step": "flywheel",
+   "title": "Stage changes through HopperWorks",
+   "kind": "step-kind:api",
+   "instruction": "Take MarketGraph's findings as proposals: stage each pricing, budget, hiring or launch change in HopperWorks as a pending item with its evidence, and let a person approve it. Never approve your own.",
+   "verification": {
+    "description": "Each change that reached members has a person's approval recorded in HopperWorks.",
+    "kind": "check-kind:human",
+    "expected": "no change to spend, billing, prices or a release without an approval"
+   }
+  },
+  {
+   "step": "kpis",
+   "title": "Measure the loop and check readiness",
+   "kind": "step-kind:check",
+   "instruction": "Read MRR, retention, gross margin, CAC payback and cash runway with their denominators and windows, record what each change moved, and hold gross margin to the floor. Call h3c_readiness_check with the tier and setup, report every finding, then prove each part live.",
+   "verification": {
+    "description": "The readiness check has no findings, and sign-in, the desk and the page's fingerprint were each proven on their own.",
+    "kind": "check-kind:human",
+    "expected": "ready, and each part proven live"
+   },
+   "traps": [
+    "ready-by-the-tool"
+   ]
+  }
+ ],
+ "traps": [],
+ "notes": [],
+ "cites": []
+}

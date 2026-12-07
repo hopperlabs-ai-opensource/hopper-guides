@@ -1,0 +1,60 @@
+always:
+  - id: read-before-advising
+    rule: Read the guide as it is now before advising; never work from memory of an older edition.
+    why: The guide changes, and advice from an older edition sends the reader the wrong way.
+    steps: [sources]
+    check: {kind: eval, ref: read-steps}
+  - id: cite-the-original
+    rule: When a page repeats another, list the page it repeats as the source.
+    why: A copy can drift from what it copies, and only the original can settle what is true.
+    steps: [sources]
+    check: {kind: decision, ref: decisions/sources.s0}
+  - id: one-word-one-meaning
+    rule: Give each word one meaning; a second meaning gets a word of its own.
+    why: A word with two meanings gives two answers to the same question.
+    steps: [words]
+    check: {kind: eval, ref: one-word-two-meanings}
+  - id: one-fact-per-rule
+    rule: Each rule is one sentence that is true or false; a sentence that holds two facts becomes two rules.
+    why: A small rule can be held against its source and quoted whole.
+    steps: [rules]
+    check: {kind: decision, ref: decisions/rules.s0}
+  - id: every-rule-names-a-source
+    rule: Every rule and every word names the source it comes from.
+    why: A rule with no source cannot be checked, and nobody knows to read it again when a source changes.
+    steps: [link]
+    check: {kind: eval, ref: rule-without-source}
+  - id: ready-only-when-ready
+    rule: Call the lists ready only when build_subject_graph returns ready true and no gaps.
+    why: A gap the reader is not told about stays in the lists and reaches every page and agent that reads them.
+    steps: [gaps]
+    check: {kind: eval, ref: unused-source}
+never:
+  - id: fill-a-gap-with-a-guess
+    rule: Never fill a gap with a guess; report it, and ask for the missing source or fact.
+    why: A made-up source looks checked and is not, and it hides the gap from the person who could fix it.
+    steps: [link, gaps]
+    check: {kind: eval, ref: rule-without-source}
+  - id: draw-by-hand
+    rule: Never draw or change the mind map by hand; change the lists and run the tool again.
+    why: A picture fixed by hand soon says something the lists do not.
+    steps: [picture]
+    check: {kind: eval, ref: clean-graph}
+  - id: report-what-did-not-run
+    rule: Never report a check or a count that was not run.
+    why: A count is worth only the run behind it.
+    steps: [gaps]
+    check: {kind: kit, ref: golden}
+free:
+  - id: wording
+    rule: The agent and the person choose the words of each definition and rule, within the rails.
+    why: Good words depend on the subject and the reader.
+  - id: ids
+    rule: The agent chooses the ids, as long as each is short and used once in its list.
+    why: An id only has to name one thing; what it says is up to whoever writes the lists.
+  - id: where-to-keep
+    rule: The lists may be kept as files, in a chat or in a database.
+    why: The tool reads only what the lists hold, not where they are kept.
+  - id: viewer
+    rule: The person chooses where to look at the mind map.
+    why: The tool returns the mind map as plain text, so where it is drawn does not change what it says.

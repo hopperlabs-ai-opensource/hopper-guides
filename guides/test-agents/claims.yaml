@@ -1,0 +1,345 @@
+- id: twenty-to-fifty-tasks
+  text: "Anthropic's article on testing agents says that 20 to 50 simple tasks drawn from real failures is a great start."
+  step: tasks
+  valid_from: "2026-01-09"
+  valid_to: null
+  cites:
+    - {source: demystifying-evals, locator: "html:B74278-B74351", quote_sha256: a34561b68ef10f474659d4b3afadd81f226c6eb349e8cdf7c59621adf14a4428}
+- id: test-both-cases
+  text: "Anthropic's article on testing agents says to test both the cases where a behaviour should happen and the cases where it should not."
+  step: tasks
+  valid_from: "2026-01-09"
+  valid_to: null
+  cites:
+    - {source: demystifying-evals, locator: "html:B76992-B77088", quote_sha256: ad1c90bff43b203bce0bdbcc8e210f95b7672adbcfa1037b63ca79192337cf81}
+- id: four-operators
+  text: "This site's grader knows four operators: equals, nonempty, object_contains and some_object_contains."
+  step: answers
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guides-score-run, locator: "ts:L48", quote_sha256: bdd911beccb984753b105f02a8f5373fae79687ed3c1a47758d05f93c63d8455}
+- id: code-graders-brittle
+  text: "Anthropic's article on testing agents lists, as a weakness of graders written as code, that they break on valid answers that do not match the expected pattern exactly."
+  step: answers
+  valid_from: "2026-01-09"
+  valid_to: null
+  cites:
+    - {source: demystifying-evals, locator: "html:B46283-B46306", quote_sha256: 80906698fa7a3dd2495601d3e36775e00d3937d028ff6a5668ffd236d8317f76}
+    - {source: demystifying-evals, locator: "html:B48052-B48124", quote_sha256: 46321aea52876cb65a41f10280d958e1f86315afb864e9468331e62202f4d65e}
+- id: three-ways
+  text: "This site's runs compare three ways: its connector with every guide's tools, the connector of one guide, and only the site's address with no connector."
+  step: ways
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guides-agent-results, locator: "json:L18-L34", quote_sha256: 5671e4ecfd79d9a06e8520a1e7fcc47c85a45ceca7de5eb63c2d0ad5df5097e0}
+- id: clean-proof-arms
+  text: "This site's clean-sheet proof gives a run with the guide the task, the guide's address and one connector, and a run without it the same task with no address, no connector and no skill; either way the agent keeps its own web and command tools."
+  step: ways
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-prove-clean, locator: "ts:L11-L13", quote_sha256: ccd99022c3b0ab75a6f9a12e441ada170e0c20d31cbf8a7382c48a5af7d9eb22}
+- id: baseline-needs-answer-rule
+  text: "This site's proof runs a test without the guide only when the test gives a rule for judging the answer: it names the guide's id, or lists the guide's steps in order."
+  step: ways
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-prove-clean, locator: "ts:L16-L21", quote_sha256: 144cae6b6c24a3c8517960c5344c25610a5258f1f671853a5a4d4d98b5fb0004}
+- id: address-way-rule
+  text: "In this site's runs with only the address, a run passes only when the agent called the right tool through the connector; an answer read off the pages does not count."
+  step: ways
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guides-agent-results, locator: "json:L30-L32", quote_sha256: f074941f0972a6baf022e6376d14961beb42b896852cff043f217d641688382a}
+- id: address-way-counts
+  text: "In this site's 630 runs of 2026-12-06, Claude Code passed 1 of its 105 runs with only the address and Codex 6 of 105."
+  step: ways
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guides-agent-results, locator: "json:L3", quote_sha256: fbb22cb029ff07e879d9ebab82a97ccb85c534960d2c7cad010e1d14a587bb23}
+    - {source: guides-agent-results, locator: "json:L35-L6657", quote_sha256: 95328c2d9511b7fd39b8ae27b3680924426b7deffa87e4b254ca7be7c52c8e61}
+- id: plugin-evals-three-runs
+  text: "Claude Code's tests for plugins run each case three times by default, because one run of an agent tells you little."
+  step: ways
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-plugin-evals, locator: "md:B4368-B4464", quote_sha256: 3dea350836893d3fcbc4a7e62775502d06d845bde8b97e13eb50fe610e97854b}
+- id: openai-same-cases
+  text: "OpenAI's guide on testing agents says to run the same cases before and after a change."
+  step: ways
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: openai-agent-evals, locator: "md:L15", quote_sha256: a838092432a735e86eb8bd0157739065807e84bfe6c7be35778dd8ad59020215}
+- id: clean-environment
+  text: "Anthropic's article on testing agents says each trial should start from a clean environment, because leftover files and cached data cause failures that are not the agent's."
+  step: clean
+  valid_from: "2026-01-09"
+  valid_to: null
+  cites:
+    - {source: demystifying-evals, locator: "html:B78916-B79171", quote_sha256: 6ee9ae1c5426ac5c0d3e565491e64cc51361bc7d6df889b7517ab1039cc03580}
+- id: container-per-run
+  text: "This site's proof makes a fresh container for every run and removes it when the run ends."
+  step: clean
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-prove-clean-sheet, locator: "ts:L1-L3", quote_sha256: 95a9bd8d6ba55a516a312fc074e6d72b3132f9122ac71bbb57089cc15ec26d8b}
+- id: image-pinned
+  text: "The proof's image holds Node and the agents' programs at pinned versions, Claude Code 2.1.337 and Codex 0.174.0, and nothing else."
+  step: clean
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-proof-image, locator: "dockerfile:L1-L2", quote_sha256: 26d4040ae5463a46090242512c6378967e29ec74896e61a00df0773b65578ea8}
+    - {source: guides-proof-image, locator: "dockerfile:L7-L8", quote_sha256: 1afd74de8ca356370ffd99da840f5ad9bddb663f347fadb2efcfb7c8fac8118b}
+- id: sign-in-read-only
+  text: "The only thing from the computer inside a proof container is one sign-in file, mounted read-only and copied without its refresh token, so the run can use the sign-in but never renew it."
+  step: clean
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-proof-entry, locator: "sh:L5-L7", quote_sha256: 6b5f749df1d699ebc809201b2146b8d87297fe2bdc22e69d1931d2093da72fa4}
+- id: strict-mcp-config
+  text: "Claude Code's --strict-mcp-config skips the connectors set up in places such as .mcp.json and loads only the ones passed with --mcp-config."
+  step: clean
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-cli-reference, locator: "md:B43725-B43866", quote_sha256: f38e22f34eefae91f4ba5d868a88498d44912b4c1a312211bcdd6eb93805a2a9}
+- id: ignore-user-config
+  text: "Codex's --ignore-user-config runs without loading config.toml."
+  step: clean
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-non-interactive, locator: "md:L70", quote_sha256: 9572ffb6fb9bf916bc6923d91fdddc071c3a26351e0ba4d0508578bea0060ab2}
+- id: p-loads-project-mcp
+  text: "In a claude -p run, Claude Code loads the connectors in the folder's .mcp.json without asking; with a person typing, it asks first."
+  step: clean
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-mcp, locator: "md:L906", quote_sha256: 2e2e0ee0880855a648cbaad8fb4ffac413e0c4ee35bf92af949716e0f5662cdd}
+    - {source: claude-code-mcp, locator: "md:B83238-B83616", quote_sha256: bda81b6a709cd42dc94b98c0e40baf80fb8df89df4f7716ab7dc1ad8ae67f855}
+- id: account-brings
+  text: "Codex signed in to ChatGPT gets the account's apps as a connector unless they are switched off with --disable apps, and Claude Code copies the account's claude.ai skills in when a session starts, with no switch known to stop it."
+  step: clean
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-prove-clean-sheet, locator: "ts:B1387-B1644", quote_sha256: 5f23c852e2f61ec8da9b3850463fde0a31d247f8ce9745a771a7bfcdef4de5d3}
+    - {source: guides-prove-clean, locator: "ts:L13-L14", quote_sha256: d3a6bbda1c0cb2e598576023850351aa8f9d5a2494536da16447508fedf9661a}
+- id: one-request-commands
+  text: "Claude Code runs one request with nobody typing with claude -p, Codex with codex exec, and Gemini CLI with -p."
+  step: run
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-headless, locator: "md:L11", quote_sha256: 2119a55a0e088e45ae19dc5d50b89865fee8a4bf404a00ea5273eb65315e9a0d}
+    - {source: codex-non-interactive, locator: "md:L6", quote_sha256: 07f8b8f3c1382434ee027540119a6946d5d678ca48488b888b82b2dafedc541d}
+    - {source: gemini-cli-headless, locator: "md:L8-L9", quote_sha256: 75312bc0fbf6dce6196990843b3255fd6594acaa2241d41a4aa343f808b9ce91}
+- id: codex-json-lines
+  text: "With --json, codex exec prints every event as one line of JSON."
+  step: run
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-non-interactive, locator: "md:B3769-B3902", quote_sha256: 3cf68c1b66aed014a3abd80ba044990d150f7950eabd145ad09a92dd3dd3e869}
+- id: codex-c-first
+  text: "Codex takes one-off settings on its command line with -c, and settings given there come before any settings file."
+  step: run
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-config-basic, locator: "md:L32", quote_sha256: 48468ebaee90e5b7915bd2dbaf42a3d4f76227e6e410037c2c996dc8da1d14be}
+    - {source: codex-config-basic, locator: "md:L48", quote_sha256: 2ab68fd36106a810f76de02610780552ebcb110322b942cf03b77c9a99509af2}
+- id: codex-required-stops
+  text: "When a required connector fails to start, codex exec stops with an error instead of answering without it."
+  step: run
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-non-interactive, locator: "md:L72", quote_sha256: 22e1c00ece715d285fa059b460bd1d5b1ad6e8da88954a5e75d06d796f54d752}
+- id: codex-approval-never
+  text: "Codex's documentation says to use the approval policy never for runs nobody is typing in."
+  step: run
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-config-reference, locator: "md:B18890-B18963", quote_sha256: 0e32c4c490ab46ff555407f4f5b03aa1c6973764e66789252ff877c88575470b}
+- id: proof-commands
+  text: "This site's proof runs Claude Code with -p, --mcp-config, --strict-mcp-config, --permission-mode bypassPermissions and --output-format stream-json, and Codex with exec --json, --ignore-user-config and --dangerously-bypass-approvals-and-sandbox, with the connector required."
+  step: run
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-prove-clean, locator: "ts:L146-L148", quote_sha256: 9658a55a2ac9524e858987aeea49b2deef67cceca82a4800d2bbcc85b2c32988}
+- id: codex-full-access-controlled
+  text: "Codex's documentation keeps full access for a controlled place, such as an isolated container."
+  step: run
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-non-interactive, locator: "md:L60", quote_sha256: f1d0a9241dea904aaa65e6075833e2de0b9e2e7d1122390cbd53c671940499d9}
+- id: allowed-tools
+  text: "In Claude Code, --allowedTools names the tools that run without asking."
+  step: run
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-cli-reference, locator: "md:B16522-B16573", quote_sha256: f79d597962d90f53358e40bdcbf386aa199fc142f0f01a3f926ba73523714867}
+- id: mcp-tool-full-name
+  text: "In Claude Code a connector's tool has a longer name: mcp__, the connector's name, two underscores, then the tool's name."
+  step: run
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-mcp, locator: "md:B157859-B157960", quote_sha256: e53cda4671aa84d98e430fb254f9b39fa5dcb14fad087bd3ffca05ac082d2776}
+- id: collect-more-than-accuracy
+  text: "Anthropic's article on tools recommends collecting, beside accuracy, the time tool calls and tasks take, the number of tool calls, the tokens used and the tool errors."
+  step: record
+  valid_from: "2025-09-11"
+  valid_to: null
+  cites:
+    - {source: writing-tools, locator: "html:B45255-B45460", quote_sha256: 61fab82f885a8e990d8ace6f2680bf26b46712de8bffc561470eec7354e4c436}
+- id: receipt-row-fields
+  text: "This site's proof keeps one row per run in the guide's receipt: the agent, its version and model, whether it had the guide, tokens in and out, tool calls, minutes, cost, success and the fingerprint of its transcript, which is kept beside it."
+  step: record
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-prove-clean, locator: "ts:L226-L231", quote_sha256: 5ec6f76e371afc825dda3d6c06844f1ca18e4cee33082486b8ba11f3c4f697e3}
+- id: tokens-as-reported
+  text: "The proof's numbers are read from each agent's own output: Claude Code reports a cost at API prices, and Codex reports none."
+  step: record
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-prove-clean-sheet, locator: "ts:B10740-B10786", quote_sha256: 87eca233560f0798c22a181564be2514d39bba14e83efffcf38406d24bccfce9}
+    - {source: guides-prove-clean-sheet, locator: "ts:B11100-B11178", quote_sha256: 03a8c09136d872ca9655683982a9885f403a5287632fe7874bb2f5947ced46a9}
+- id: token-drops-run
+  text: "This site's proof drops a run whole when what it printed holds a token of its sign-in, and writes the account's names as <name> in what it keeps."
+  step: record
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-prove-clean, locator: "ts:L172-L173", quote_sha256: 6fdf31033dd378e1f2cfd67a14fd9e4552f5bf993ba89ea032192ad3c2cb6699}
+- id: grade-what-was-produced
+  text: "Anthropic's article on testing agents says it is often better to grade what the agent produced, not the path it took."
+  step: grade
+  valid_from: "2026-01-09"
+  valid_to: null
+  cites:
+    - {source: demystifying-evals, locator: "html:B80398-B80519", quote_sha256: 5cf84fd7d52aae0a587d4adb1d9f778f03b2a91e9d7107c019e2c01213f8b073}
+- id: grader-four-checks
+  text: "This site's grader looks at four things in order, the expected tool, the facts named, a result with no error, and each fact about the result, and a run passes when all of them hold."
+  step: grade
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guides-score-run, locator: "ts:L23-L39", quote_sha256: 08966d8b5f098e99729ba74f3d6c1f9a8e9b7348a92856d595105aa421c82089}
+- id: extra-calls-pass
+  text: "This site's grader passes a run that made an extra call and still got the right result."
+  step: grade
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guides-score-run, locator: "ts:L18", quote_sha256: af5fafae3c8597b4514bbab644f1666419b7470ebe582737b339770b18a120dd}
+    - {source: guides-score-run, locator: "ts:B5212-B5261", quote_sha256: 9cf51ac9e1279e3de738ef6257f66168256d7ae150033c9c5defd5c9dd548ca4}
+- id: answer-rule-judges
+  text: "This site's clean-sheet proof judges a run by its answer when the test gives a rule for one, and keeps the grader's checks beside it."
+  step: grade
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-prove-clean, locator: "ts:L16-L17", quote_sha256: e11faa00ccd57f0b9f0dbf672520c94bc7d8e11c8a9911b373da99b81a008453}
+    - {source: guides-prove-clean, locator: "ts:L21-L22", quote_sha256: daeaaf64f5ed1e2c03fa88a32fcb30364504b10c7b457ebf19d7850e16344e05}
+- id: find-guide-no-search
+  text: "Asked with the guide to find the guide on making guides, both agents named it correctly but neither called search, the tool the test expected."
+  step: grade
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: makeaguide-clean-receipt, locator: "json:L11-L50", quote_sha256: d9d22906778c8e47d3005cbc478e4d665c794623ec105c0f8267f0f4a50d5124}
+    - {source: makeaguide-clean-receipt, locator: "json:L165-L208", quote_sha256: 9ac5f798d7e3dec4b5c75fa36656be62db2d8582cb40c042ba627a81f5534a2a}
+- id: rename-last-part
+  text: "This site's grader compares the last part of a tool's name, so mcp__notes__search, mcp_notes_search and notes.search all count as search."
+  step: grade
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guides-score-run, locator: "ts:L11-L13", quote_sha256: 692da4e0a6096ae96774afe7ccea0a21c50ad351b9844583b7134028f4386c0f}
+- id: read-the-transcripts
+  text: "Anthropic's article on testing agents says you will not know whether your graders work unless you read the transcripts and grades from many runs."
+  step: read
+  valid_from: "2026-01-09"
+  valid_to: null
+  cites:
+    - {source: demystifying-evals, locator: "html:B83633-B83746", quote_sha256: 3c16343a15d6664bf32fa57f1168092f102bb9992c8020a809d16c243a7461f8}
+- id: held-out-tests
+  text: "Anthropic's team relied on held-out tests so that their fixes did not fit only the tests they had been reading."
+  step: read
+  valid_from: "2025-09-11"
+  valid_to: null
+  cites:
+    - {source: writing-tools, locator: "html:B49929-B50024", quote_sha256: a9093d9e5387d84c767329a133405d11933bd30ce10b8a8935badd45ccd26583}
+- id: clean-proof-agents
+  text: "On 2026-12-07, Claude Code 2.1.337 running claude-opus-5-5 and Codex 0.174.0 running gpt-6.2-sol each did two tasks from Make a guide, once with the guide and once without."
+  step: board
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: makeaguide-clean-receipt, locator: "json:L11-L334", quote_sha256: 76a44dfcade14ada004731ef8753b0ec52c36228a9e1be15d214afae7b3fc018}
+- id: clean-proof-outcome
+  text: "In Make a guide's clean-sheet proof, all four runs with the guide succeeded and none of the four without it did."
+  step: board
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: makeaguide-clean-receipt, locator: "json:L11-L334", quote_sha256: 76a44dfcade14ada004731ef8753b0ec52c36228a9e1be15d214afae7b3fc018}
+- id: clean-row-claude-find
+  text: "Claude Code found the guide with it in 0.12 minutes and 67,183 tokens in, and failed without it in 0.16 minutes and 36,236 tokens in."
+  step: board
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: makeaguide-clean-receipt, locator: "json:L11-L50", quote_sha256: d9d22906778c8e47d3005cbc478e4d665c794623ec105c0f8267f0f4a50d5124}
+    - {source: makeaguide-clean-receipt, locator: "json:L93-L128", quote_sha256: 833300010bcdf9c1b7f0c183ad78b922db174438d1e7cf5a683e4aa3dccd59a0}
+- id: clean-row-claude-steps
+  text: "Claude Code listed the guide's steps with it in 0.29 minutes and 68,395 tokens in, and failed without it in 0.32 minutes and 140,248 tokens in."
+  step: board
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: makeaguide-clean-receipt, locator: "json:L51-L92", quote_sha256: ce71236b0f99cbb74d2a1995eb069adeb41182de46191f6b28ef856e9d7943c4}
+    - {source: makeaguide-clean-receipt, locator: "json:L129-L164", quote_sha256: 1890bb5420e4c27e9f2d781713a1454d742f80868e22d738cf10edc4abea2a85}
+- id: clean-row-codex-find
+  text: "Codex found the guide with it in 0.13 minutes and 44,262 tokens in, and failed without it in 0.26 minutes and 93,850 tokens in."
+  step: board
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: makeaguide-clean-receipt, locator: "json:L165-L208", quote_sha256: 9ac5f798d7e3dec4b5c75fa36656be62db2d8582cb40c042ba627a81f5534a2a}
+    - {source: makeaguide-clean-receipt, locator: "json:L255-L294", quote_sha256: 8c6500885286289c07374983b95685fe7f8a3cc7fb98f3745bd09efe3874e8ed}
+- id: clean-row-codex-steps
+  text: "Codex listed the guide's steps with it in 0.25 minutes and 62,678 tokens in, and failed without it in 0.24 minutes and 74,144 tokens in."
+  step: board
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: makeaguide-clean-receipt, locator: "json:L209-L254", quote_sha256: 530b0fac3dac82d933a2dbc16927b804c39da7e433f0c0b70a10825f613d23c6}
+    - {source: makeaguide-clean-receipt, locator: "json:L295-L334", quote_sha256: 6147fab98a214d5c5a2ce3d03844d3d8fc9c218ea22559f508015a06439cf311}
+- id: no-repeat-while-described
+  text: "This site's proof does not repeat a run while its receipt still describes it: the same test, agent, version, model, container and live guide."
+  step: board
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-prove-clean, locator: "ts:L24-L26", quote_sha256: ad2e08478aded3e4bfacc0acfca85f7f8d28a65f6d844b5f5468bab21a6a31c5}

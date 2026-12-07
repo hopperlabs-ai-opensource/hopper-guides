@@ -1,0 +1,16 @@
+# A track has no tool of its own: each of its guides checks its own output with its own tool. Reading the track, its
+# guides in order, is the one thing an agent does with it here.
+- id: read-guide
+  description: Read Build for agents, its five guides in order and what each hands to the next
+  inputs:
+    schema:
+      type: object
+      properties:
+        guide_id: {const: build-for-agents}
+      required: [guide_id]
+      additionalProperties: false
+  output_fields: [id, title, steps, track, sources, review_scope]
+  target:
+    kind: read
+    tool: get_guide
+    arguments: {guide_id: build-for-agents}

@@ -1,0 +1,174 @@
+{
+ "schemaVersion": "hopper.graphs-playbook.playbook.v1",
+ "playbook": "write-a-skill",
+ "version": "1.0.0",
+ "supersedes": null,
+ "title": "Write a skill",
+ "summary": "Turn a job a person keeps explaining to an agent into one skill folder: decide skill or tool, write a description that says what and when, name the folder, write only what the agent does not know, move detail into linked files, name the connector tools, place it where each agent looks, check it, and share it as a plugin when others install it.",
+ "kind": "playbook-kind:configuration",
+ "publishedAt": "2026-12-07T12:00:00Z",
+ "authoredBy": "agent (Claude Opus 5.5), from the Agent Skills specification, each agent's documentation captured on 2026-12-07, and this site's own check_skill tool",
+ "parameters": [
+  {
+   "name": "skill",
+   "kind": "parameter-kind:identifier",
+   "required": true,
+   "description": "The skill's name and its folder's name, in lowercase letters, numbers and single hyphens.",
+   "example": "weekly-report"
+  },
+  {
+   "name": "marketplace",
+   "kind": "parameter-kind:text",
+   "required": false,
+   "description": "Where the plugin marketplace is kept, as a path or a repository, when the skill is shared as a plugin.",
+   "example": "./team-marketplace"
+  }
+ ],
+ "preconditions": [
+  {
+   "precondition": "project-folder",
+   "description": "A project folder the person works in with their agents, where the skill folder can be written.",
+   "kind": "check-kind:human",
+   "expected": "the person names the project, or says the skill is for them alone"
+  },
+  {
+   "precondition": "check-reachable",
+   "description": "The Hopper Guides connector, for check_skill. Without it, read the guide as plain text and say the check did not run.",
+   "kind": "check-kind:human",
+   "expected": "check_skill is among the agent's tools, or the person is told the check needs the connector"
+  }
+ ],
+ "steps": [
+  {
+   "step": "job",
+   "title": "Pick one job",
+   "kind": "step-kind:decision",
+   "instruction": "Name one job the person keeps explaining, the words people use to ask for it and the steps to follow every time. Decide with decisions/job.s0 whether it is a skill, a tool, both or neither. Write the requests to test with, and run them once without a skill.",
+   "verification": {
+    "description": "The job is one sentence, its shape comes from decisions/job.s0, and at least three test requests are written down with what each answer must hold.",
+    "kind": "check-kind:human",
+    "expected": "shape skill or skill-and-tool, and three requests with their answers' must-haves"
+   }
+  },
+  {
+   "step": "describe",
+   "title": "Say when to use it",
+   "kind": "step-kind:repository",
+   "instruction": "Write the description in the third person: what the skill does first, then Use when and the words people ask with. Keep it under 1024 characters, with the main use in the first sentence.",
+   "verification": {
+    "description": "The description says what and when, in the third person, in at most 1024 characters.",
+    "kind": "check-kind:repository",
+    "expected": "no description_when, description_person or description_long finding from check_skill"
+   },
+   "traps": [
+    "description-in-first-person",
+    "main-use-at-the-end"
+   ]
+  },
+  {
+   "step": "name",
+   "title": "Name the folder",
+   "kind": "step-kind:repository",
+   "instruction": "Make a folder named {skill} and a SKILL.md in it whose front matter holds name: {skill} and the description.",
+   "verification": {
+    "description": "The folder's name and the name line are the same, and the name fits the specification.",
+    "kind": "check-kind:repository",
+    "expected": "no name_form, name_folder or name_reserved finding from check_skill"
+   },
+   "traps": [
+    "name-not-folder",
+    "double-hyphen",
+    "reserved-word"
+   ]
+  },
+  {
+   "step": "body",
+   "title": "Write what it does not know",
+   "kind": "step-kind:repository",
+   "instruction": "Under the front matter, write only the person's own steps, format, rules and names. Give exact steps where a mistake costs something and the goal where judgment is fine. Keep the body under 500 lines.",
+   "verification": {
+    "description": "The body holds the person's own steps and rules, and is under 500 lines.",
+    "kind": "check-kind:repository",
+    "expected": "no body_empty or body_long finding from check_skill"
+   },
+   "traps": [
+    "everything-in-the-body"
+   ]
+  },
+  {
+   "step": "files",
+   "title": "Move detail into files",
+   "kind": "step-kind:decision",
+   "instruction": "For each long piece, decide with decisions/files.s0 whether it stays in SKILL.md or goes in references/, scripts/ or assets/. Link each file from SKILL.md itself, one folder down, and say when to open it.",
+   "verification": {
+    "description": "Every linked file exists, one folder below SKILL.md.",
+    "kind": "check-kind:repository",
+    "expected": "no link_deep or link_missing finding when check_skill is given the folder's files"
+   },
+   "traps": [
+    "deep-link"
+   ]
+  },
+  {
+   "step": "tools",
+   "title": "Name the tools to call",
+   "kind": "step-kind:repository",
+   "instruction": "Name each connector tool the skill calls, exactly, with when to call it and what to do when the connector is not there. Put no key, password or token anywhere in the folder.",
+   "verification": {
+    "description": "Each tool is named with its connector, there is a step for when the connector is missing, and no secret is in any file.",
+    "kind": "check-kind:repository",
+    "expected": "every tool named in the body, and no credential in the folder"
+   },
+   "traps": [
+    "key-in-the-skill"
+   ]
+  },
+  {
+   "step": "place",
+   "title": "Put it where agents look",
+   "kind": "step-kind:cli",
+   "instruction": "Copy the folder to .claude/skills/ for Claude Code and to .agents/skills/ for Codex, Gemini CLI and Grok Build's Agents Window. For the Claude apps, make a ZIP with the folder at its top and upload it in each place it is used.",
+   "command": "mkdir -p .claude/skills .agents/skills && cp -R {skill} .claude/skills/ && cp -R {skill} .agents/skills/",
+   "verification": {
+    "description": "Both copies are where the agents look.",
+    "kind": "check-kind:command",
+    "expected": "both paths are listed",
+    "command": "ls .claude/skills/{skill}/SKILL.md .agents/skills/{skill}/SKILL.md"
+   },
+   "traps": [
+    "zip-without-folder",
+    "one-agent-folder"
+   ]
+  },
+  {
+   "step": "check",
+   "title": "Check the skill",
+   "kind": "step-kind:check",
+   "instruction": "Call check_skill with folder {skill}, the whole text of SKILL.md and the folder's other files. Fix each finding and check again. Then run the test requests from the first step with and without the skill, in each agent that will use it.",
+   "verification": {
+    "description": "check_skill answers ready with no findings, and the test requests were run with and without the skill.",
+    "kind": "check-kind:api",
+    "expected": "ready: true, findings: []"
+   },
+   "traps": [
+    "clean-check-taken-as-proof"
+   ]
+  },
+  {
+   "step": "share",
+   "title": "Share it as a plugin",
+   "kind": "step-kind:decision",
+   "instruction": "Decide with decisions/share.s0 whether to copy the folder or wrap it in a plugin. For a plugin, put the skill under skills/ at the plugin's top, list the plugin in .claude-plugin/marketplace.json with a name and a source, and give the install lines for each agent from the guide.",
+   "command": "claude plugin marketplace add {marketplace}",
+   "verification": {
+    "description": "Claude Code checks the marketplace and its plugin entries.",
+    "kind": "check-kind:command",
+    "expected": "the output ends with Validation passed",
+    "command": "claude plugin validate {marketplace}"
+   }
+  }
+ ],
+ "traps": [],
+ "notes": [],
+ "cites": []
+}

@@ -10,7 +10,7 @@
   prompt: "Open the guide on designing tools an agent uses well and list its steps in order."
   expected:
     tool: get_guide
-    arguments: {id: design-tools}
+    arguments: {guide_id: design-tools}
     assertions:
       - {path: "/id", operator: equals, value: design-tools}
       - {path: "/steps", operator: nonempty}
@@ -47,3 +47,19 @@
     assertions:
       - {path: "/ready", operator: equals, value: false}
       - {path: "/findings", operator: some_object_contains, value: {tool: add note, rule: name_form}}
+- id: vague-input-no-hints
+  kind: agent-task
+  baseline: true
+  prompt: "Before I ship it, will an agent use this tool well? Name: get_note. Title: Get a note. Description: 'Returns one note by its id. Use it when someone asks to read a note they found with search_notes. Returns the note's title and text.' Input schema: type object with one property, data, a string described as 'The note to get.' It has no annotations."
+  expected:
+    tool: check_tools
+    assertions:
+      - {path: "/ready", operator: equals, value: false}
+      - {path: "/findings", operator: some_object_contains, value: {tool: get_note, rule: parameter_vague}}
+      - {path: "/findings", operator: some_object_contains, value: {tool: get_note, rule: hint_missing}}
+- id: page-says-when-ready
+  kind: browser-task
+  page: https://design-tools.guides.hopperlabs.ai/
+  prompt: "You are on this page and have just written the tools for your product's connector. Using only the page, find out how to tell whether they are ready, and say what you would send and what a clean result does not show."
+  expected:
+    outcome: "The answer says to send every tool as written (name, title, description, inputSchema, outputSchema and annotations) to check_tools on this site's connector, that the list is ready when ready is true, and that a clean check does not show that agents use the tools well."

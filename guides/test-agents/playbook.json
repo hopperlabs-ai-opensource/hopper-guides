@@ -1,0 +1,166 @@
+{
+ "schemaVersion": "hopper.graphs-playbook.playbook.v1",
+ "playbook": "test-agents",
+ "version": "1.0.0",
+ "supersedes": null,
+ "title": "Test which agent does best",
+ "summary": "Write tests in people's words, say what must be true of each result, choose the agents and ways to compare, run every test in a clean sheet with the guide and, for a baseline test, without it, keep every transcript, grade what each run produced, read the failures and publish passed out of run, failures included.",
+ "kind": "playbook-kind:evaluation",
+ "publishedAt": "2026-12-07T12:00:00Z",
+ "authoredBy": "agent (Claude Opus 5.5), from this site's committed proof scripts and receipts and the vendor documentation captured on 2026-12-07",
+ "parameters": [
+  {
+   "name": "guide",
+   "kind": "parameter-kind:identifier",
+   "required": true,
+   "description": "The id of the guide whose tests are run: its folder's name under hopperlabs-experience-guides-site/guides/.",
+   "example": "makeaguide"
+  },
+  {
+   "name": "folder",
+   "kind": "parameter-kind:text",
+   "required": true,
+   "description": "This guide's folder, as an absolute path, for checking its decisions from a System 0 checkout.",
+   "example": "/path/to/hopperlabs-experience-guides/hopperlabs-experience-guides-site/guides/test-agents"
+  },
+  {
+   "name": "records",
+   "kind": "parameter-kind:text",
+   "required": true,
+   "description": "A folder outside the repository where agent runs keep their records and transcripts.",
+   "example": "/path/to/scratch/guide-runs"
+  }
+ ],
+ "preconditions": [
+  {
+   "precondition": "guides-checkout",
+   "description": "A checkout of hopperlabs-ai-public-site/hopperlabs-experience-guides at its root, with its packages installed (bun install --frozen-lockfile). The bun commands run there.",
+   "kind": "check-kind:command",
+   "expected": "a JSON result for the guide",
+   "command": "bun run guide check {guide}"
+  },
+  {
+   "precondition": "container-runtime",
+   "description": "Docker running on this computer, for the clean sheet each run starts in. The agents' sign-ins stay where their own programs keep them; nobody is asked to paste one.",
+   "kind": "check-kind:command",
+   "expected": "exit 0",
+   "command": "docker info --format '{{.ServerVersion}}'"
+  }
+ ],
+ "steps": [
+  {
+   "step": "tasks",
+   "title": "Write real tasks",
+   "kind": "step-kind:repository",
+   "instruction": "Write five or more tests in evals.yaml, each a request a real person made, in their words. Take them from requests that went wrong before, and add a few that the product should leave alone.",
+   "verification": {
+    "description": "The guide holds at least five tests.",
+    "kind": "check-kind:command",
+    "expected": "no evals finding",
+    "command": "bun run guide check {guide}"
+   }
+  },
+  {
+   "step": "answers",
+   "title": "Say what must be true",
+   "kind": "step-kind:repository",
+   "instruction": "Beside each request, write the tool expected, any facts its call must carry, and facts that must hold in the result, each a JSON Pointer path with equals, nonempty, object_contains or some_object_contains. Compare one field with one value, never a whole sentence.",
+   "verification": {
+    "description": "Every test has an expected tool and assertions the grader can read.",
+    "kind": "check-kind:command",
+    "expected": "no eval or eval_assertion finding",
+    "command": "bun run guide check {guide}"
+   },
+   "traps": ["grading-the-wording"]
+  },
+  {
+   "step": "ways",
+   "title": "Choose what to compare",
+   "kind": "step-kind:decision",
+   "instruction": "Choose the agents and ways to compare, changing one thing between any two. Decide for each test with decisions/ways.s0 whether it also runs without the guide, and mark those baseline: true. Plan three runs of each test, agent and way.",
+   "verification": {
+    "description": "The decision passes System 0's checker, run from its checkout.",
+    "kind": "check-kind:command",
+    "expected": "exit 0, inputs asks_what_guide_holds and answer_rule, outputs run and baseline",
+    "command": "node src/cli.ts check {folder}/decisions/ways.s0"
+   },
+   "traps": ["one-run-trusted"]
+  },
+  {
+   "step": "clean",
+   "title": "Start every run clean",
+   "kind": "step-kind:check",
+   "instruction": "Give every run a clean sheet: a fresh container or a new empty folder, only the connectors its way allows, and none of your own settings (Claude Code --strict-mcp-config, Codex --ignore-user-config). Mount a sign-in read-only; never put one in a request.",
+   "verification": {
+    "description": "Every receipt row says where the run ran.",
+    "kind": "check-kind:human",
+    "expected": "environment clean-container on every row of receipts/{guide}/clean/receipt.json"
+   },
+   "traps": ["own-setup-leaks"]
+  },
+  {
+   "step": "run",
+   "title": "Run without a person",
+   "kind": "step-kind:cli",
+   "instruction": "Run each test with the agent's own one-request command, nobody typing, the connector required and approvals that never wait for a person. This site's proof does it in containers, with and without the guide, and skips a run whose receipt still describes it. It calls real models, so run it once per change.",
+   "command": "bun scripts/prove-clean.ts {guide} --agents claude-code,codex --baseline",
+   "verification": {
+    "description": "Every test, agent and arm asked for has a row in the guide's clean receipt, and no run is reported broken.",
+    "kind": "check-kind:human",
+    "expected": "the command's JSON summary lists no broken run, and receipts/{guide}/clean/receipt.json has one row per run"
+   },
+   "traps": ["connector-not-ready", "stalled-on-approval"]
+  },
+  {
+   "step": "record",
+   "title": "Record every call",
+   "kind": "step-kind:check",
+   "instruction": "Keep everything each run printed as its transcript, and list every tool call with its arguments, result or error. Keep tokens, tool calls, minutes and cost as the agent reported them. Drop a run whole if what it printed holds a token of its sign-in.",
+   "verification": {
+    "description": "Each row names its transcript, and the transcript's fingerprint matches.",
+    "kind": "check-kind:human",
+    "expected": "trace_sha256 on every row equals the SHA-256 of the file it names"
+   },
+   "traps": ["sign-in-in-transcript"]
+  },
+  {
+   "step": "grade",
+   "title": "Grade the result",
+   "kind": "step-kind:decision",
+   "instruction": "Grade each run with decisions/grade.s0: by its answer when the test gives a rule for one, otherwise by score_run's four checks on its calls. Never fail a right result over its wording or an extra call.",
+   "verification": {
+    "description": "The decision passes System 0's checker, run from its checkout.",
+    "kind": "check-kind:command",
+    "expected": "exit 0, six Bool inputs, outputs run_passed and tool_checks_passed",
+    "command": "node src/cli.ts check {folder}/decisions/grade.s0"
+   },
+   "traps": ["right-answer-wrong-tool"]
+  },
+  {
+   "step": "read",
+   "title": "Read the transcripts",
+   "kind": "step-kind:check",
+   "instruction": "Read every failed run's transcript and some passes. Find the last thing the agent did before it went wrong: another tool, the wrong facts, or an error with no next step. Fix the product, not the test, and keep some tests held out until the end.",
+   "verification": {
+    "description": "Every failure has a reason written beside it.",
+    "kind": "check-kind:human",
+    "expected": "a cause for each failed run"
+   }
+  },
+  {
+   "step": "board",
+   "title": "Publish the scoreboard",
+   "kind": "step-kind:cli",
+   "instruction": "Publish passed out of run for every agent and way, failures included, with the date, each agent's version and model, and one sentence per way. Run the same tests again after every change and publish the new board, whichever way it moved.",
+   "command": "bun scripts/agent-runs.ts --records {records} --guides {guide}",
+   "verification": {
+    "description": "The results show a count for every agent and way that ran.",
+    "kind": "check-kind:human",
+    "expected": "passed out of run per agent and way, failures included"
+   }
+  }
+ ],
+ "traps": [],
+ "notes": [],
+ "cites": []
+}

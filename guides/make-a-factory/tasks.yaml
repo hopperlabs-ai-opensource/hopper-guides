@@ -1,0 +1,50 @@
+- id: read-guide
+  description: Read Make a factory, its steps, words and sources
+  inputs:
+    schema:
+      type: object
+      properties:
+        guide_id: {const: make-a-factory}
+      required: [guide_id]
+      additionalProperties: false
+  output_fields: [id, title, steps, words, sources, review_scope]
+  target:
+    kind: read
+    tool: get_guide
+    arguments: {guide_id: make-a-factory}
+- id: check-manifest
+  description: Check a copy a factory made against its manifest, file by file, and say whether it is still as made
+  inputs:
+    schema:
+      type: object
+      properties:
+        manifest:
+          type: object
+          description: What the factory wrote down when it made the copy.
+          properties:
+            files:
+              type: array
+              description: Every file the manifest lists, in its order, each with path, sha256 and, when known, mode.
+              items: &file
+                type: object
+                properties:
+                  path: {type: string, description: "From the copy's top folder, with forward slashes."}
+                  sha256: {type: string, description: "SHA-256 of the file's bytes: 64 hexadecimal characters, or sha256:<hex>."}
+                  mode: {type: [integer, string], description: "The file's mode, such as 420 or \"0644\". Only the permission bits are compared."}
+                required: [path, sha256]
+                additionalProperties: false
+            whole_copy_sha256: {type: string, description: "The fingerprint the manifest records for the whole copy, such as a generation record's renderedTreeDigest."}
+          required: [files]
+          additionalProperties: false
+        on_disk:
+          type: array
+          description: Every file in the copy now, as measured, leaving out .git.
+          items: *file
+        manifest_path: {type: string, description: "Where the manifest itself sits in the copy, such as .hopper-generation.json."}
+        unlisted_allowed: {type: boolean, description: "True (the default) when files the manifest does not list are the copy's own; false for a fresh render."}
+      required: [manifest, on_disk]
+      additionalProperties: false
+  output_fields: [ready, drifted, missing, unlisted, mode_changed, whole_copy_match, next]
+  target:
+    kind: generic
+    tool: check_factory_manifest

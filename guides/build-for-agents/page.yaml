@@ -1,0 +1,37 @@
+# How the page shows this track. The Guide Kit does not read this file. Each step is done in full by one guide
+# (more), so the page links it and the shelf shows the five guides under the track, in its order.
+position: 10
+colour: slate
+gets: Tools, a connector, a skill and a plugin agents use, and a test that says which agent does the work best
+makes: {label: "A product agents use", note: "five guides, in order"}
+from:
+  - Your product, and what people ask it to do
+to:
+  - {label: A short list of tools, note: each one well described}
+  - {label: A connector, note: at a public address}
+  - {label: A skill, note: it says when to use the tools}
+  - {label: A plugin, note: it carries both}
+  - {label: A scoreboard, note: with and without them}
+steps:
+  - chapter: design-tools
+    does: Design a short list of tools, each with a name, a description, its inputs and its outputs, and check it.
+    more: [design-tools]
+  - chapter: add-a-connector
+    does: Put the tools behind one public address that every client adds once.
+    more: [add-a-connector]
+  - chapter: write-a-skill
+    does: Write the skill whose description says when to use the tools, and check it.
+    more: [write-a-skill]
+  - chapter: make-a-plugin
+    does: Package the skill and the connector as one plugin, listed in a marketplace for each client.
+    more: [make-a-plugin]
+  - chapter: test-agents
+    does: Run the same tasks with and without the plugin, then go back to the guide whose part did not help.
+    more: [test-agents]
+keep:
+  - A short list of tools, checked
+  - A connector at a public address, added to each client once
+  - A skill whose description says when to use it
+  - A plugin with a version that moves on every release
+  - A scoreboard from the same tasks run with and without them
+words: [size, tool, connector, mcp, skill, plugin, marketplace, baseline, scoreboard, agent]

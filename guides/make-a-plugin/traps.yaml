@@ -1,0 +1,84 @@
+- id: plugin-for-one-part
+  title: A plugin made for one part nobody else gets
+  symptom: One skill or one connector is wrapped in a manifest and a marketplace, and every session carries the plugin's skill names and descriptions.
+  cause: The parts were packaged with no reason to package them, such as several parts used together, people to share them with, many projects or releases.
+  remedy: Keep a single part where its client finds it on its own, and decide with decisions/decide.s0 before writing a manifest.
+  step: decide
+- id: part-inside-claude-plugin
+  title: A part was saved inside .claude-plugin/
+  symptom: The plugin installs, but a skill, command or hook in it never appears.
+  cause: Only plugin.json belongs in .claude-plugin/; parts saved there do not load.
+  remedy: Move skills/, commands/, hooks/ and the rest to the plugin root, beside .claude-plugin/.
+  step: layout
+- id: url-without-type
+  title: A connector entry has a url and no type
+  symptom: The plugin loads without its connector, and Claude Code reports that the server has a url but no type.
+  cause: An entry with no type is read as a local stdio server, so the url is ignored and the entry skipped.
+  remedy: Give every remote entry its type, such as http in .mcp.json, and a transport type in the portable mcp.json.
+  step: manifest
+- id: path-not-in-the-plugin
+  title: A manifest names a path that is not there
+  symptom: claude plugin validate reports Path not found, or a path that escapes the plugin directory, and the part does not load.
+  cause: The path was written without ./, points outside the plugin root with .., or names a file that was moved or never added.
+  remedy: Write every component path from the plugin root starting with ./, keep it inside the root, and check that the file is in the folder.
+  step: manifest
+- id: secret-in-the-manifest
+  title: A key or token is written into the package
+  symptom: A connector entry or header in the plugin holds a real credential, and every install and the public repository now has it.
+  cause: The connection was set up by pasting what worked locally into the manifest.
+  remedy: Revoke the credential, take it out, and use the client's own sign-in, a sensitive userConfig option or a ${VAR} placeholder instead.
+  step: manifest
+- id: codex-entry-without-policy
+  title: The Codex marketplace entry has no policy or category
+  symptom: The entry names a source and a description and nothing else, as Hopper's own did until its build was changed on 2026-12-07.
+  cause: The Claude Code marketplace file was copied to .agents/plugins/marketplace.json, and Claude Code does not ask for those fields.
+  remedy: Give each Codex entry policy.installation, policy.authentication and category, and check the file with check_plugin.
+  step: marketplace
+- id: source-from-the-wrong-folder
+  title: A relative source was written from .claude-plugin/
+  symptom: The marketplace adds, but installing the plugin fails or Codex skips the entry.
+  cause: Relative sources resolve from the marketplace root, the folder that holds .claude-plugin/, not from .claude-plugin/ itself.
+  remedy: Write each source from the marketplace root, starting with ./, and install once from a local marketplace to see it resolve.
+  step: marketplace
+- id: version-never-raised
+  title: The version stayed the same across releases
+  symptom: People run claude plugin update and are told they already have the latest version, while the repository has moved on.
+  cause: plugin.json sets a version and the releases did not change it, as Hopper's 0.1.0 stayed across its first three commits.
+  remedy: Raise the version in every release, or leave it out in a git-hosted marketplace so the commit is the version; decide with decisions/version.s0.
+  step: version
+- id: renamed-plugin
+  title: A published plugin was renamed
+  symptom: People who had the plugin lose it, and the new name installs as a different plugin.
+  cause: Installs are recorded under name@marketplace, so a new name is a new plugin.
+  remedy: Put the old name back, add a renames entry in the marketplace to move installs, and change displayName for the label.
+  step: version
+- id: tested-the-folder-not-the-install
+  title: The test ran against the working folder, not an install
+  symptom: The plugin works on the author's computer and fails for people who install it, or a change does not show up in ChatGPT.
+  cause: Loading a folder for one session skips the marketplace, and ChatGPT loads the installed copy from its cache.
+  remedy: Install from a local marketplace, start a new session, and test that.
+  step: test
+- id: helps-no-more-than-nothing
+  title: The plugin passes its cases and adds nothing
+  symptom: Every case passes with the plugin, and Δ is near zero.
+  cause: The agent does as well without the plugin, often because it never chooses the plugin's skill.
+  remedy: Read the case's tool_used grader; if the skill was not chosen, rewrite its description and run the cases again with and without.
+  step: test
+- id: edited-the-built-copy
+  title: The built plugin was edited by hand
+  symptom: A fix made in the public repository disappears at the next release.
+  cause: The build replaces everything it owns in the output folder.
+  remedy: Make the change in the sources the build reads, and build again.
+  step: build
+- id: readme-outside-the-plugin
+  title: The README is not at the plugin root
+  symptom: The repository has a README, but the plugin folder people install has none.
+  cause: The README was written for the repository, which is the marketplace root, not for the plugin folder.
+  remedy: Add a README.md inside the plugin root as well, saying what the plugin carries and how to use it.
+  step: publish
+- id: hooks-in-a-directory-submission
+  title: A plugin with hooks was sent to OpenAI's directory
+  symptom: The submission is not eligible for the public directory.
+  cause: Plugins with lifecycle hooks are for manual installs in Codex desktop only.
+  remedy: Move the behaviour into skills, or offer the plugin for manual install and submit a version without hooks.
+  step: publish

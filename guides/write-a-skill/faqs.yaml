@@ -7,8 +7,8 @@
   answer: A skill is instructions an agent loads when a job comes up. A connector is an address that offers tools an agent calls. A skill can name a connector's tools, so the agent knows which to call and when.
   chapter_id: tools
 - id: one-folder-all
-  question: Does one skill work in Claude, Codex and Gemini?
-  answer: The SKILL.md is the same. The place differs. Codex and Gemini CLI both read .agents/skills/<name>/SKILL.md. Claude Code reads .claude/skills/<name>/SKILL.md. The Claude apps take the folder as a ZIP file.
+  question: Does one skill work in Claude, Codex, Gemini and Grok Build?
+  answer: The SKILL.md is the same. The place differs. Codex, Gemini CLI and Grok Build's Agents Window all read .agents/skills/<name>/SKILL.md. Claude Code reads .claude/skills/<name>/SKILL.md. The Claude apps take the folder as a ZIP file.
   chapter_id: place
 - id: not-loading
   question: Why does my skill not load when I ask for the job?
@@ -20,5 +20,5 @@
   chapter_id: body
 - id: commands-run
   question: Were the plugin commands on this page run?
-  answer: The Claude Code and Codex commands come from each program's own help text, read on 2026-12-06 with Claude Code 2.1.337 and codex-cli 0.174.0. Gemini CLI was not installed where this page was written, so what it says about extensions comes from Gemini CLI's documentation and was not run.
+  answer: No. The plugin and marketplace commands for Claude Code and Codex, and what the page says about Grok Build and Gemini CLI, come from each one's current documentation, read on 2026-12-07, and were not run for this edition. What was run is the check, on the example skill beside this guide.
   chapter_id: share

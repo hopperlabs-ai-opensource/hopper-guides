@@ -1,0 +1,42 @@
+# How the page shows this guide. The Guide Kit does not read this file.
+position: 8
+colour: slate
+gets: A factory that makes the same thing the same way every time, and refuses when something has drifted
+makes: {label: "A factory", note: "one template, one renderer"}
+from:
+  - Three copies made by hand
+  - What differs between them
+to:
+  - {label: One template, note: what every copy starts from}
+  - {label: A spec per copy, note: what differs}
+  - {label: A renderer, note: "same inputs, same bytes"}
+  - {label: A manifest, note: every file and its fingerprint}
+  - {label: Checks that refuse, note: and name the file}
+  - {label: A receipt per run, note: what went in and what came out}
+steps:
+  - chapter: decide
+    does: Build one the third time you make the same thing by hand, once you can name what differs.
+    show: {path: guides/make-a-factory/decisions/decide.s0, after: "system BuildAFactory", lines: 10}
+  - chapter: inputs
+    does: Name every input by its fingerprint, and refuse to run when the bytes differ.
+  - chapter: template
+    does: Keep one template with placeholders; put what differs between copies in the spec.
+  - chapter: render
+    does: Same inputs, same bytes. Keep the clock out, sort what you list, render twice and compare.
+  - chapter: manifest
+    does: Write down every file the factory made, with its fingerprint, and the fingerprint of each input.
+  - chapter: check
+    does: A check that finds drift stops and names the file. It never only warns.
+    show: {path: connector/src/tools/check-factory-manifest.ts, after: "name: 'check_factory_manifest'", lines: 3}
+  - chapter: receipts
+    does: Keep a record of each run by fingerprint, and write a new one only when something changed.
+  - chapter: change
+    does: Never fix a generated file by hand. Change the template or the spec, and render again.
+    show: {path: guides/make-a-factory/decisions/change.s0, after: "system WhereAChangeGoes", lines: 13}
+keep:
+  - One template, and a spec for each copy
+  - A renderer that gives the same bytes for the same inputs
+  - A manifest of every file it made
+  - Checks that refuse and name the file
+  - A receipt for every run
+words: [factory, template, spec, renderer, pin, fingerprint, deterministic, manifest, drift, receipt]

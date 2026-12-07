@@ -1,0 +1,43 @@
+people:
+  - id: tool-builder
+    who: Someone about to give an agent tools, through a connector or any other way of calling tools
+    why: Their agent picks the wrong tool, or fills a tool in wrong, and they want the list to be the reason it gets it right
+    wants: A short list of tools with plain names, titles, descriptions, schemas and true hints, and a check that finds what is left
+    knows: What their product does and what people ask it to do; enough programming to write a tool's definition
+  - id: tool-reviewer
+    who: Someone reviewing a list of tools before it is published, such as for a connector directory
+    why: They need to say what an agent would get wrong, tool by tool, and point to where each rule comes from
+    wants: Each finding with the tool and the rule it names, and the page each rule rests on
+    knows: How tools are defined; not necessarily the product behind them
+agents:
+  - id: claude-code
+    stance: include
+    why: Reads and edits tool definitions in a repository and sends them to check_tools on the guide's connector
+    needs: [files, mcp]
+  - id: codex
+    stance: include
+    why: Reads and edits tool definitions in a repository and sends them to check_tools on the guide's connector
+    needs: [files, mcp]
+  - id: gemini-cli
+    stance: include
+    why: Reads and edits tool definitions in a repository and sends them to check_tools on the guide's connector
+    needs: [files, mcp]
+  - id: cursor
+    stance: include
+    why: Reads and edits tool definitions in a project and sends them to check_tools on the guide's connector
+    needs: [files, mcp]
+  - id: claude
+    stance: include
+    why: Checks tool definitions pasted into a chat by sending them to check_tools through the connector
+    needs: [mcp]
+  - id: chatgpt
+    stance: include
+    why: Checks tool definitions pasted into a chat by sending them to check_tools through the connector
+    needs: [mcp]
+  - id: browser
+    stance: include
+    why: Reads the guide's page and says what to send to the check and when a list is ready; it does not call the tool
+    needs: [browser]
+  - id: webmcp
+    stance: exclude
+    why: The browser tab's tools find a guide and how to connect it; they cannot call check_tools

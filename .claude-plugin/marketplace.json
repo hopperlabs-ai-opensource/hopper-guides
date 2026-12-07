@@ -4,13 +4,14 @@
     "name": "HopperLabs"
   },
   "metadata": {
-    "description": "Six guides on making your product usable by AI agents, each with its skill, and one connector with the tools that check your work."
+    "description": "Eleven guides on making your product usable by AI agents, each with its skill, and one connector with the tools that check your work."
   },
   "plugins": [
     {
       "name": "hopper-guides",
       "source": "./plugins/hopper-guides",
-      "description": "Six guides on making your product usable by AI agents, each with its skill, and one connector with the tools that check your work."
+      "description": "Eleven guides on making your product usable by AI agents, each with its skill, and one connector with the tools that check your work.",
+      "category": "Developer Tools"
     }
   ]
 }

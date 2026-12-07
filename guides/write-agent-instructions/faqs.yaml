@@ -1,0 +1,24 @@
+- id: agents-or-claude
+  question: Do I write AGENTS.md or CLAUDE.md?
+  answer: AGENTS.md, as the one shared file. Codex and Grok Build read it, and so does Claude Code when no CLAUDE.md is in the way. Add a CLAUDE.md only to import it with @AGENTS.md and hold a few Claude-only lines.
+  chapter_id: claude
+- id: claude-ignores-it
+  question: Why does Claude Code ignore my AGENTS.md?
+  answer: Usually because a CLAUDE.md or CLAUDE.local.md is in the start folder or above it, so Claude Code reads that instead. Put @AGENTS.md on the first line of CLAUDE.md, outside any code. A sentence that tells Claude to read AGENTS.md is not enough.
+  chapter_id: claude
+- id: skill-or-instructions
+  question: What is the difference between an instruction file and a skill?
+  answer: An instruction file is read in every session and holds facts for the whole repository. A skill loads only when its job comes up and holds the steps for that job. A rule with no exceptions belongs in neither; make it a hook.
+  chapter_id: decide
+- id: how-long
+  question: How long can the file be?
+  answer: Aim for under 200 lines for Claude Code. Keep what Codex reads under 32 KiB together; one of its pages counts the limit across the files, another per file. Grok Build advises keeping each rule under 500 lines. Shorter files are followed more reliably.
+  chapter_id: limits
+- id: monorepo
+  question: Can each package have its own instructions?
+  answer: Yes. Put an AGENTS.md in the package with only its own lines. Claude Code and Grok Build's Agents Window read it when they work in that folder; Codex reads it when it is started there.
+  chapter_id: nested
+- id: gemini
+  question: Does Gemini CLI read AGENTS.md?
+  answer: Not by default; it reads GEMINI.md. Name AGENTS.md in context.fileName in .gemini/settings.json, or keep a GEMINI.md with @./AGENTS.md on a line of its own. Send both to the check with gemini-cli among the agents.
+  chapter_id: root

@@ -30,3 +30,8 @@
   aliases: [held-out set]
   also: [test]
   sources: [writing-tools]
+- id: baseline
+  term: Baseline
+  definition: A run of the same test without the guide, so what an agent does with the guide can be compared with what it does alone.
+  aliases: [without the guide]
+  also: [run, test]

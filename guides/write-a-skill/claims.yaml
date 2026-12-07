@@ -1,0 +1,405 @@
+- id: skill-is-a-folder
+  text: "A skill is a folder that holds at least a SKILL.md file."
+  step: job
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: agent-skills-specification, locator: "md:L11", quote_sha256: b8e4194228c87d227973e9e4b7ee571a5eead30da5148cfc2422d127ac0cadd2}
+- id: body-loads-on-use
+  text: "An agent loads a skill's SKILL.md body when it activates the skill."
+  step: job
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: agent-skills-specification, locator: "md:L248", quote_sha256: f2f923166a428df0bc83a637c4375afb1f75586e8ab89c783edc4309027da319}
+- id: app-versus-skill
+  text: "OpenAI describes an app as connecting ChatGPT to other services, and a skill as the instructions for a task."
+  step: job
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-build-plugins, locator: "md:L23", quote_sha256: 139845aadac2970739e78d9f6be5330a33ec0d12792c3f905a50eb4228367738}
+- id: evaluations-first
+  text: "Anthropic's advice is to build evaluations before writing extensive instructions."
+  step: job
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-skill-best-practices, locator: "md:L750", quote_sha256: 86f36d9164354d050ca16cfbe709f275d6533009a199db1761b076988b28e42f}
+- id: baseline-without-skill
+  text: "Anthropic's advice starts by running the model on representative tasks without a skill and noting what it misses."
+  step: job
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-skill-best-practices, locator: "md:L754", quote_sha256: 67879d9fc1f9cc39e6d10b3d811c8f08e3d0832be8e42f67bb4e6cfb4f1277ab}
+- id: startup-name-description
+  text: "At startup an agent loads only the name and description of each skill."
+  step: describe
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: agent-skills-specification, locator: "md:L247", quote_sha256: a1dfc6c3c938e2be7bb83dc1771d2070b449e1268d9ad1566338e5dfa1647047}
+    - {source: codex-build-skills, locator: "md:L33-L35", quote_sha256: 5b63452b0636786b4b8e0a05ee5bcc03cf16ea660aa6373206158aca565486bc}
+- id: description-what-and-when
+  text: "A description is 1 to 1024 characters and should say what the skill does and when to use it."
+  step: describe
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: agent-skills-specification, locator: "md:L105-L106", quote_sha256: 87e997fa9fe956ad81225ceabd018b13b187e096c5919052c6ed41387857e925}
+- id: third-person-description
+  text: "Anthropic's advice is to write the description in the third person, because it is put into the system prompt."
+  step: describe
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-skill-best-practices, locator: "md:L206", quote_sha256: 6479f3a51d959655288e9e3a2a81ab279f3efd14a28e5a27c0ed9641c224fddb}
+- id: codex-shortens-descriptions
+  text: "When many skills are installed, Codex shortens skill descriptions first."
+  step: describe
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-build-skills, locator: "md:L39-L41", quote_sha256: 0f9c0912bc176a619a6e4ec524047e687d06fdcc90fb79b4f92ef09334b14bc3}
+- id: front-load-trigger-words
+  text: "OpenAI's advice is to put the key use case and trigger words first, so a host can still match a shortened description."
+  step: describe
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-build-skills, locator: "md:L101-L103", quote_sha256: e05593e4ec01f92fdf71ae2b67bf8b7a87609152fd994d3b4337b13ed2cf02b3}
+- id: claude-code-1536
+  text: "Claude Code cuts a skill's description, with its when_to_use text, at 1,536 characters in its list of skills."
+  step: describe
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-skills, locator: "md:L427-L428", quote_sha256: f0eb9bba8fc72cebc7581e5f24c7ca886546a7394cc1f6283edc029b00b022d8}
+- id: name-form
+  text: "A skill name is 1 to 64 lowercase letters, numbers and hyphens, with no hyphen at the start or end and no two in a row, and it must match its folder."
+  step: name
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: agent-skills-specification, locator: "md:L65-L69", quote_sha256: d437d7c916ccb1a375f6bc068347ce5b320a87884d26ce93489ef418537c89da}
+- id: reserved-words
+  text: "In Anthropic's products a skill name cannot contain the words anthropic or claude."
+  step: name
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-agent-skills-overview, locator: "md:L247", quote_sha256: 83ffabb5c0c3f066615efbc3085548ebb53fbe791d3831c5c24660eb8535f9d8}
+- id: spec-requires-name-description
+  text: "The specification requires name and description in the front matter."
+  step: name
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: agent-skills-specification, locator: "md:L30-L31", quote_sha256: 00fce8e7f27b9cce6bf010d7c5fba6f8746f79928f536e1e0c9f20bb8e7de5cb}
+- id: codex-requires-name-description
+  text: "Codex requires a skill's SKILL.md to include name and description."
+  step: name
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-build-skills, locator: "md:L48", quote_sha256: b65ecdbdf6936b0d5f807b9738362a0198aa0259cc61430c93b2a40eab06bc04}
+- id: name-defaults-to-folder
+  text: "Claude Code and Grok Build use the folder's name when a skill has no name field."
+  step: name
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-skills, locator: "md:L426", quote_sha256: 66bccb343d1bb42ff731ad4afc07760092071c5311eeb36fb1135963f0760453}
+    - {source: grok-build-skill-fields, locator: "md:L24", quote_sha256: 09e6d9104f42ef0a0e620f65b200846f14900b4a53bde21b36d459a799218f55}
+- id: front-matter-is-yaml
+  text: "A SKILL.md file holds YAML front matter followed by Markdown."
+  step: name
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: agent-skills-specification, locator: "md:L24", quote_sha256: f853cec8b06d12d45a0a6db16d76dbbca618e0bc3a5962b72368accfc96aee77}
+- id: only-missing-context
+  text: "Anthropic's advice is to add only the context Claude does not already have."
+  step: body
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-skill-best-practices, locator: "md:L26", quote_sha256: 7dc5e665db239da022dfc36d7558b59a5023bbaa0205d4bec387260af05abd6e}
+- id: bridge-and-field
+  text: "Anthropic compares a step that must be exact to a narrow bridge with cliffs on both sides, and a step with many good ways to an open field."
+  step: body
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-skill-best-practices, locator: "md:L131-L132", quote_sha256: 2960644370bd13b3af04295505836c7e923bda9c852c352f46db4d29d91c7e5e}
+- id: under-500-lines
+  text: "The specification says to keep SKILL.md under 500 lines, and recommends under 5000 tokens for its instructions."
+  step: body
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: agent-skills-specification, locator: "md:L248", quote_sha256: f2f923166a428df0bc83a637c4375afb1f75586e8ab89c783edc4309027da319}
+    - {source: agent-skills-specification, locator: "md:L251", quote_sha256: e3108bf61c15ea2e600e299cc6c0c55c34fcd90ffc9b8bcdb436cc860edd3791}
+- id: whole-file-loaded
+  text: "The agent loads the whole SKILL.md once it has decided to use the skill."
+  step: body
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: agent-skills-specification, locator: "md:L209", quote_sha256: 4909e40d52deb6524406937a3bd6df295746980d4ef1f39ccb05a9404f38d60a}
+- id: optional-folders
+  text: "The specification names scripts/, references/ and assets/ as optional folders in a skill."
+  step: files
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: agent-skills-specification, locator: "md:L13-L19", quote_sha256: dc314d42be6fe422369afbaaa1e6552a8d079c4d6a152179daf66217aeb99461}
+- id: resources-on-demand
+  text: "Files in a skill's folders are loaded only when a task needs them."
+  step: files
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: agent-skills-specification, locator: "md:L249", quote_sha256: 23e8da7b0b8a0486a81f1efed216aa59962d7536efd0429ebadc9f05da44a55e}
+    - {source: claude-skill-best-practices, locator: "md:L22", quote_sha256: 972f7fa3c7d10f14a7fc3baad5a363c885f597fe467d7d317f8b7b9e21507c65}
+- id: relative-paths
+  text: "Files are linked from SKILL.md with paths relative to the skill's folder."
+  step: files
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: agent-skills-specification, locator: "md:L255", quote_sha256: 452cb6e4bfc5fe71bcbe72000184d6fed7b19c52232cb0f818e3d83325a03cf2}
+- id: one-level-deep
+  text: "The specification says to keep file references one level deep from SKILL.md."
+  step: files
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: agent-skills-specification, locator: "md:L264", quote_sha256: d5be80f97982aa1d18ede6e234cb206c0fbb9d6ef3ef70f0d1a95cb15be5edde}
+- id: mcp-reaches-other-systems
+  text: "The Model Context Protocol lets ChatGPT and Codex use tools and information from other systems."
+  step: tools
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-mcp, locator: "md:L5", quote_sha256: 2dcbaaa08f4cbf3b63387ac21aecca829b221c0eb447416be1c2d1106ec09891}
+- id: no-credentials-in-skill
+  text: "Anthropic's advice is to keep keys and passwords out of a skill, because everyone it is shared with gets its files, and to use a connector so each person signs in."
+  step: tools
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: claude-apps-custom-skills, locator: "md:L213", quote_sha256: a4c9aad2eb08e3af55b62002038f968292495f4c9bb35c5e5f38e8730594c815}
+- id: tools-from-tasks
+  text: "This site writes each guide's skill from the guide's tasks, so the skill cannot name a tool the connector does not have."
+  step: tools
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: site-skill-renderer, locator: "mjs:L1-L3", quote_sha256: 537cf1020b6ee63670c02ffb9b2772644280fd17079bce59fff2021539885400}
+- id: allowed-tools-experimental
+  text: "The specification's allowed-tools field is an optional, experimental list of pre-approved tools separated by spaces."
+  step: tools
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: agent-skills-specification, locator: "md:L186-L189", quote_sha256: 9f661d41ccbf1f978120b09cc6ba0cf68adfdd64ca218f93394b6160b337a424}
+- id: claude-code-allowed-tools
+  text: "In Claude Code, allowed-tools names tools Claude can use without asking once the skill is invoked."
+  step: tools
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-skills, locator: "md:L433", quote_sha256: 88f33caa2f4ab770a1b3e88b1c633b3c3a961561250d494ee91f22b390f9b4ec}
+- id: grok-allowed-tools
+  text: "In Grok Build, allowed-tools neither grants nor restricts tools."
+  step: tools
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-build-skill-fields, locator: "md:L28", quote_sha256: ed40424eedc5b1eb74afe840973e94b6a655cbe7402e40416161ae0edde9c8f6}
+- id: claude-code-skill-places
+  text: "Claude Code reads skills from .claude/skills/ in a project and from ~/.claude/skills/ for one person."
+  step: place
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-skills, locator: "md:L164-L165", quote_sha256: 1f33f440c3f2e25b8aba0de0cd83b26458c11a17c3949b80736dca554d76e81f}
+- id: codex-skill-places
+  text: "Codex reads skills from .agents/skills in the folder it starts in and each folder above it up to the repository root, and from ~/.agents/skills."
+  step: place
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-build-skills, locator: "md:L138", quote_sha256: 78ade0ad1d8225f42b4e8befe64a0387cb0578277c96426c3604658d590ae5ef}
+    - {source: codex-build-skills, locator: "md:L145", quote_sha256: 385708e05b8c40ac3c17ed2876ba16c3d5cee4509bec84740ae677e1d18369fc}
+- id: gemini-skill-places
+  text: "Gemini CLI reads workspace skills from .gemini/skills/ or the .agents/skills/ alias."
+  step: place
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: gemini-cli-skills, locator: "md:L46-L47", quote_sha256: e8a3e59944144cadfa6145103981de98ad3747757fc088876b8934dcd95b2299}
+- id: grok-skill-places
+  text: "Grok Build's Agents Window reads project skills from .agents/skills/ and .cursor/skills/."
+  step: place
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-build-skills, locator: "md:L62", quote_sha256: 577a360c2b1f299c9ff92a2dbabcc05608f41d7da946effe2f9830b3e0ad7cef}
+- id: grok-loads-claude-folders
+  text: "Grok Build also loads skills from Claude's and Codex's folders, such as .claude/skills/."
+  step: place
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-build-skills, locator: "md:L87", quote_sha256: f32f9df4a091d94b674abe91eb0ff920ac7bd41870412c8e0e999b2f8ec42574}
+- id: zip-with-folder
+  text: "The Claude apps take a skill as a ZIP file whose top level is the skill's folder."
+  step: place
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: claude-apps-custom-skills, locator: "md:L217", quote_sha256: 804be3475cf45930574b712a3687f2191bd9eb192e4426598e180eb131d304de}
+- id: no-sync-claude-ai-api
+  text: "A skill uploaded to claude.ai is not available through the API, and one uploaded through the API is not on claude.ai."
+  step: place
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-agent-skills-overview, locator: "md:L310-L313", quote_sha256: 3b987fb49974f7407657c0861418633dbe13ed2d1cfc5ea13b5c420a7e1777bc}
+- id: claude-code-synced-skills
+  text: "Claude Code, signed in with a claude.ai account, downloads that account's skills into ~/.claude/skills/synced/."
+  step: place
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-skills, locator: "md:L252", quote_sha256: a3d572e97e86f4fd9e80c2296b9bf4661b239fc2b043c40ba395e2816a45d8fa}
+- id: claude-code-parent-folders
+  text: "Claude Code loads project skills from .claude/skills/ in the folder it starts in and in every parent folder up to the repository root."
+  step: place
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-skills, locator: "md:L182", quote_sha256: 09f6a23d007559d35143461feef12177963adcf1c5f46304dbe6cd88aa612ec9}
+- id: check-reads-text
+  text: "This site's check reads only the text it is sent, and checks it against the Agent Skills specification and two naming rules of Anthropic's apps."
+  step: check
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guides-check-skill, locator: "ts:L1-L2", quote_sha256: e4720d8dc41c86f9309d5d1bf9c94cc9693f3a0f2243d860bae3d93f50944ab1}
+- id: check-what-it-checks
+  text: "The check looks at the front matter, the name against the folder, the description's length and wording, the body's length and every link."
+  step: check
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guides-check-skill, locator: "ts:L35-L57", quote_sha256: 2f19af9849eb9cfc2e775ea2676ecf49503a4c8c15e0e41681ce00572b9c58cb}
+- id: check-answers-ready
+  text: "The check answers ready when it has no findings, and gives one finding for each thing to fix."
+  step: check
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guides-check-skill, locator: "ts:L28-L31", quote_sha256: 4be3e0cb07bde4c26760be07e5792e112652b23a4c530383d61dd36ae22065fb}
+- id: skills-ref-validate
+  text: "The specification names skills-ref validate as a way to check a skill."
+  step: check
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: agent-skills-specification, locator: "md:L268-L271", quote_sha256: 6bd037c22361b9051ec5c09f90773df06c65cb170a70354a840b1d4af0dbb56b}
+- id: test-every-model
+  text: "Anthropic's advice is to test a skill with every model you plan to use it with."
+  step: check
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-skill-best-practices, locator: "md:L136", quote_sha256: ec2eb611709deb1f8b5f21ffd3eaa702fad10264bf57c3d6940a4f424758bf34}
+- id: plugin-eval-baseline
+  text: "claude plugin eval runs each case with the plugin and again with no plugin loaded, and the difference between the two scores is what the plugin contributed."
+  step: check
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-plugin-evals, locator: "md:L9", quote_sha256: 27de40780ff84c79f41d4afcf56d82f0db44618f866f868aec17ce6d311b3ee5}
+    - {source: claude-code-plugin-evals, locator: "md:L50", quote_sha256: 073f7cf5537156a0724933fbea8a82fa5409ab6daa296d93c6f7c02a86870a1b}
+- id: manifest-optional
+  text: "In Claude Code a plugin's manifest is optional; it is kept at .claude-plugin/plugin.json, and name is its only required key."
+  step: share
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-plugin-manifest, locator: "md:L30", quote_sha256: 5c38a17f7e461ff8680af5c0eb1429f1ed29446e48d699119e9da26fd7b59354}
+    - {source: claude-code-plugin-manifest, locator: "md:L34", quote_sha256: 28218d38c256e108325dadb1a771aaca056bd2028fd06690386742d5d0bcf950}
+    - {source: claude-code-plugin-manifest, locator: "md:L120", quote_sha256: 80bf77d7109f3345ab3d7ab15c6fa779e3f9f31d5449741ab870967c90cf7dcb}
+- id: skills-at-plugin-root
+  text: "Claude Code expects a plugin's skills/ folder at the plugin's root, not inside .claude-plugin/."
+  step: share
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-plugin-manifest, locator: "md:L34", quote_sha256: 28218d38c256e108325dadb1a771aaca056bd2028fd06690386742d5d0bcf950}
+- id: plugin-when
+  text: "OpenAI's advice is to package skills as a plugin to share them beyond one repository, to bundle two or more, or to ship one with a connector."
+  step: share
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-build-skills, locator: "md:L151-L153", quote_sha256: f526d0724d94c0a1937e5f8294fd3e24e961e4746c86deb0f34fc22f36dcb33e}
+    - {source: codex-build-skills, locator: "md:L157-L160", quote_sha256: afe61320f08437638c040771aa257eb1ae196acfec1a39b035786c3b5a65faa8}
+- id: marketplace-file
+  text: "A Claude Code marketplace file at .claude-plugin/marketplace.json needs a name, an owner and a plugins list, and each plugin entry needs a name and a source."
+  step: share
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-create-marketplace, locator: "md:L48", quote_sha256: d51b19618ff6f3b1871c6621185b7074b838897475a20ae83886456130021809}
+    - {source: claude-code-create-marketplace, locator: "md:L50", quote_sha256: 1d6a513f70ca1eb9af79501c6b01da9f5a3a80d9c8ddd10bac33c5201d0bdc7a}
+- id: claude-plugin-commands
+  text: "Claude Code adds a marketplace with claude plugin marketplace add, and installs a plugin with claude plugin install and the plugin@marketplace id."
+  step: share
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-create-marketplace, locator: "md:L84", quote_sha256: b7ef954eb9685c1557a4804928fc28942f623968b95a64fa592329585bcd03b0}
+    - {source: claude-code-create-marketplace, locator: "md:L89-L92", quote_sha256: 81df09188e2cb247c1b146f70250327a85549bce94af02af7b845f5aa5ceccea}
+- id: codex-marketplace-add
+  text: "Codex adds a marketplace with codex plugin marketplace add."
+  step: share
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-build-plugins, locator: "md:L184-L186", quote_sha256: 4f2bbd08f39000d770a1b6d13702631466bf894a2cd8f0ae2c989757a39ca809}
+- id: codex-plugins-browser
+  text: "In Codex CLI, /plugins opens the plugin browser, where a plugin is installed from a configured marketplace."
+  step: share
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-plugins, locator: "md:L54-L56", quote_sha256: 06f6cc75ffda8e6948d030bf3abd426c3bae5ef2acf7339d4997d367dc44ea9a}
+- id: portable-plugin-json
+  text: "A portable Agent Plugins package has a plugin.json at its root that declares the Agent Plugins schema, for OpenAI and for Grok Build alike."
+  step: share
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-build-plugins, locator: "md:L14-L15", quote_sha256: a58770230d2b337d3f5456be960569089bd8a8ce61c0194774b683c21f9dbaab}
+    - {source: grok-build-plugins, locator: "md:L286", quote_sha256: 96d44415ca8a8b2fe6c21ee3255811e1eccaea9160040d800e423a59ebd2fed0}
+- id: gemini-extension-json
+  text: "Every Gemini CLI extension has a gemini-extension.json file in its root folder."
+  step: share
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: gemini-cli-extensions-reference, locator: "md:L130-L131", quote_sha256: 553f3aea4bdd9d7bad4a06b54e9ae3e0d128125f2b2d0062960a74f286a7a2cd}
+- id: gemini-extension-skills
+  text: "A Gemini CLI extension can carry skills, in a skills/ folder."
+  step: share
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: gemini-cli-extensions, locator: "md:L3-L4", quote_sha256: b677ac47cdee9451bb7e4bac1797db7f4befff2b830a1c65b19006e33ce666d0}
+    - {source: gemini-cli-extensions-reference, locator: "md:L272-L274", quote_sha256: 75cbc86052a32d901d0cc6de06c41570043fbc829a99f9bed53deed003a994e5}

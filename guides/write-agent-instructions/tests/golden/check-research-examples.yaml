@@ -1,0 +1,16 @@
+# A worked example: the six-line AGENTS.md of a public HopperLabs repository (hopperlabs-ai-opensource/hopper-research-code-implementations,
+# commit 3a2d311), with no CLAUDE.md beside it. Every agent the guide covers reads it at the start of a session, and nothing in it
+# needs changing. Not run through the connector yet: the guide is a draft, so its tool is held back.
+id: check-research-examples
+task_id: check-agent-instructions
+inputs:
+  files:
+    AGENTS.md: "# Research examples\nOwns original educational implementations, tests and distributable browser demos.\nDoes not own paper text, Showcase editorial content, a production agent runtime,\nor claims of benchmark reproduction. Keep examples dependency-free and bounded.\nRun npm run check before committing. Work on main. Never add hosted CI workflows.\nDo not execute user-supplied code or make model/provider calls in browser demos.\n"
+expected:
+  fields: [guide_id, ready, start_folder, files_checked, agents, findings, good_file, claims, next]
+  values: {guide_id: write-agent-instructions, ready: true, start_folder: ".", files_checked: 1}
+  assertions:
+    - {path: "/findings", operator: equals, value: []}
+    - {path: "/agents/2", operator: object_contains, value: {agent: grok-build-terminal, files: [{file: AGENTS.md, reads: at-start, claim: grok-terminal-names}]}}
+    - {path: "/agents/3", operator: object_contains, value: {agent: grok-build-agents-window, files: [{file: AGENTS.md, reads: at-start, claim: grok-aw-agents-md}]}}
+execution: {status: not_run}

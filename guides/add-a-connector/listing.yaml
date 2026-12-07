@@ -12,6 +12,11 @@
         "id": "make-a-guide",
         "label": "Make a guide",
         "step": 4
+      },
+      {
+        "id": "build-for-agents",
+        "label": "Build for agents",
+        "step": 2
       }
     ],
     "audience": [

@@ -1,0 +1,402 @@
+- id: h3c-letters
+  text: "The H3C site's README spells H3C as Hopper plus Clerk, Convex and Cloudflare, with Vercel and Stripe, and names the site h3c.hopperlabs.ai."
+  step: stack
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: h3c-site-readme, locator: "md:L1-L3", quote_sha256: 5588f9c78609fdd8fff7a861313db5a5d0d0570ed20ac2f266253dd07fe503f1}
+- id: h3c-site-sole-source
+  text: "The repository hopper-site-h3c is the only source of the site h3c.hopperlabs.ai."
+  step: stack
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: h3c-site-agents, locator: "md:L5", quote_sha256: b91900bcebe55345fb60781766c30d704aacd678396ca3cc27cf338ec8453cb9}
+- id: billing-authority-clerk
+  text: "HopperLabs' business file names Clerk Billing as the authority for billing, in US dollars, with Free as the plan a member starts on."
+  step: stack
+  valid_from: "2026-10-08"
+  valid_to: null
+  cites:
+    - {source: hopperlabs-business-file, locator: "json:L215-L219", quote_sha256: 65f3c612d06d623fbf2b0938b985ccf87812ad427013077b4a65b4859bfd47a1}
+- id: free-tier
+  text: "Free costs nothing and lets a member sign in and open the free apps, the free books and Open Source."
+  step: stack
+  valid_from: "2026-11-30"
+  valid_to: null
+  cites:
+    - {source: hopperlabs-business-file, locator: "json:L223-L234", quote_sha256: d23f990efad8a176e3ee1c63f48970ba0a42037b09b126cd65121876f0dcc4c9}
+- id: pro-tier
+  text: "Pro costs $20 a month and gives the apps, the standard courses, the Personal Helper HopperBot and 1,500 HopperChat credits a week."
+  step: stack
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: hopperlabs-business-file, locator: "json:L237-L248", quote_sha256: e1e13f72387c2cb1838b5e054d9054fc75ed068ddb536f183aeb2608264290ce}
+- id: premium-tier
+  text: "Premium costs $200 a month with seven days free, and gives ProSource commercial kits and H3C reference blueprints, the H3C Business Builder Helper HopperBot, the HopperWorks, Product-Market Fit and KPIs workbenches, and 15,000 credits a week."
+  step: stack
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: hopperlabs-business-file, locator: "json:L256-L268", quote_sha256: 43b0c8fa2732b1d484e7625a320434d02e7b69b3d63c3ff6341e66659c7fe657}
+- id: ultra-tier
+  text: "Ultra costs $500 a month and gives the 24-role Executive AI Workforce Fleet, hosted CRM, CDP, Contacts, Rewards and Business Operations, a monthly one-on-one call with Eric while Ultra has under 100 members, and 38,000 credits a week."
+  step: stack
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: hopperlabs-business-file, locator: "json:L283-L299", quote_sha256: d6f33247462d53e2a43df57e082ed3aaea2d912572591ef7e04fa85ca0af51b7}
+- id: ultra-has-premium-features
+  text: "Ultra grants every feature Premium grants, and adds workforce_executive_fleet and hosted_turnkey_ops."
+  step: stack
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: hopperlabs-business-file, locator: "json:L274-L280", quote_sha256: 6d137e7c411ddcf9260f0caebc212b66f33be7d68d39151f4d0d63e313fddfb1}
+    - {source: hopperlabs-business-file, locator: "json:L300-L308", quote_sha256: 716e86f2c4346aea8d23d736f2017b7e6cb2e839261a723a44044ebb41ee84ac}
+- id: enterprise-tier
+  text: "Enterprise is priced to order, is coming soon, and grants no features yet."
+  step: stack
+  valid_from: "2026-10-10"
+  valid_to: null
+  cites:
+    - {source: hopperlabs-business-file, locator: "json:L329-L343", quote_sha256: adb606ff627274839658a7ff45ab916871057398370d56ed2fc6603f0005577c}
+- id: ultra-founding
+  text: "Ultra's founding price is $250 a month for the first 100 people invited from the waitlist, for as long as the subscription continues without a break, with the same features as Ultra."
+  step: stack
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: hopperlabs-business-file, locator: "json:L311-L326", quote_sha256: 57ed7ecc55dab138a650ae31becccf07fe1d5e0df0d5060253b8612950d50eb8}
+    - {source: hopperlabs-money-policy, locator: "md:L24", quote_sha256: 30eddda5f9cf952a04413cb75dcd995f88112f3b2af795b35b1ac81b46412967}
+- id: builder-features
+  text: "Pro grants desktop_apps, web_apps and workforce_personal_helper; Premium adds prosource_kits and workforce_h3c_builder."
+  step: stack
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: hopperlabs-money-policy, locator: "md:L22-L23", quote_sha256: 4211e9b26e404d85f6ce4c7a59e7ca3a785766449f084963287f1e220d437692}
+- id: two-h3c-playbooks
+  text: "The Playbook graph holds a playbook to build and deploy an H3C business on Premium and one to run the flywheel across several companies on Ultra."
+  step: stack
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: playbook-build-h3c, locator: "json:L6", quote_sha256: bc3afdcdf9ee861e854e17c3c8a122d6f75e8553b41369894653938e20c15303}
+    - {source: playbook-flywheel, locator: "json:L6", quote_sha256: b6e9245815cd53feff2c103fdc064045e8177ca07ff1682325f30eb0db5a22af}
+- id: clerk-issuer
+  text: "HopperLabs' members sign in through the Clerk issuer https://clerk.hopperlabs.ai in production."
+  step: identity
+  valid_from: "2026-10-09"
+  valid_to: null
+  cites:
+    - {source: hopperlabs-business-file, locator: "json:B3986-B4026", quote_sha256: 1c482cd96e2bf9132d731bc9661e1765b8cd159de677b57eb66434625bfa8d40}
+- id: sign-in-methods
+  text: "HopperLabs' members sign in with a code sent by email or a passkey, never a password, and anyone may sign up."
+  step: identity
+  valid_from: "2026-11-06"
+  valid_to: null
+  cites:
+    - {source: hopperlabs-business-file, locator: "json:L110-L116", quote_sha256: 89a48794b6ffbbc0a5dc83cedae45ad2b65f996d692aee1412eb263c9266dd4b}
+- id: people-and-organizations
+  text: "A HopperLabs member may be a person or an organization, admission is open, and members create organizations themselves."
+  step: identity
+  valid_from: "2026-11-15"
+  valid_to: null
+  cites:
+    - {source: hopperlabs-business-file, locator: "json:L101-L107", quote_sha256: ae456d5ed81f70e1bf87cce5515b0af9745b41407dc7df0d5b979d5a6a9f9562}
+- id: desk-org-roles
+  text: "HopperWorks' desk refuses someone outside the organization with ORG_ACCESS_DENIED, and refuses an admin-only action to anyone whose role is not org:admin with ORG_ADMIN_REQUIRED."
+  step: identity
+  valid_from: "2026-11-23"
+  valid_to: null
+  cites:
+    - {source: desk-org-access, locator: "ts:L71-L75", quote_sha256: 717b660759591df9eb08eacfe3bb39098d0c463f8b4bb4b7698ce5b6c82bbcd6}
+- id: two-payment-lanes
+  text: "HopperLabs keeps recurring memberships and one-time purchases in two separate payment lanes."
+  step: identity
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: hopperlabs-money-policy, locator: "md:L19", quote_sha256: 40aa5d0ef0ba4f31cce7750e923b6562bf85844d9dc9f80b41a2c5d4c9a102de}
+- id: clerk-billing-terms
+  text: "Clerk Billing runs HopperLabs' memberships month to month, paid ahead, cancelled to the end of the month, with no refunds."
+  step: identity
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: hopperlabs-business-file, locator: "json:B12711-B12875", quote_sha256: 1f6d88a43afdc794799b0e87f0d9fe7b6a9b0c5a455c79e2fe7855eae9456a9e}
+- id: stripe-one-time
+  text: "Stripe takes HopperLabs' one-time purchases: books, courses, credit packs and Ultra calls."
+  step: identity
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: hopperlabs-business-file, locator: "json:B12974-B13061", quote_sha256: 48112fa6530f289e28151c88a3bd6c64464b8ae0aa4fe258e48ef80e6852469f}
+- id: active-plans-only
+  text: "Only active plan items grant a member's features."
+  step: identity
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: hopperlabs-money-policy, locator: "md:B2229-B2273", quote_sha256: 61d4f934dbc4368e4b4d76d7ad313ed8e3980ad69afdcbd904a504103d8899a1}
+- id: features-not-plan-names
+  text: "HopperLabs' products check features, never plan names, so a plan can be priced or renamed without touching product code."
+  step: identity
+  valid_from: "2026-10-08"
+  valid_to: null
+  cites:
+    - {source: hopperlabs-business-file, locator: "json:B13198-B13308", quote_sha256: 428d1aca3dd9f726b181519da83b8de4df8f9c09ddb7e89e79e6bc3ea204becb}
+- id: desk-is-convex
+  text: "HopperWorks' desk runs as the Convex project hopperworks-desk."
+  step: state
+  valid_from: "2026-10-08"
+  valid_to: null
+  cites:
+    - {source: hopperlabs-business-file, locator: "json:B3396-B3444", quote_sha256: 847bf16c00f1f5cd361bbcff73749ab90c364443c9d10b56c6c9716854cf2272}
+- id: desk-what-members-see
+  text: "At hopperworks.io a member signs in, sees the apps offered to them, downloads them, and sees their plan."
+  step: state
+  valid_from: "2026-10-08"
+  valid_to: null
+  cites:
+    - {source: desk-readme, locator: "md:L3-L4", quote_sha256: 33b833bc3e8c73f2671e6478aa32b3eb40b272e86fddd2cff4944bcdc20fedc3}
+- id: dev-and-prod-deployments
+  text: "HopperLabs' business file names one Convex deployment for development and another for production."
+  step: state
+  valid_from: "2026-10-10"
+  valid_to: null
+  cites:
+    - {source: hopperlabs-business-file, locator: "json:L119-L121", quote_sha256: ce54f6205d2e33a9cb1b2cbfc86a7944e2adf06e1ffa49dda0f018243c5a5ca4}
+    - {source: hopperlabs-business-file, locator: "json:B3455-B3509", quote_sha256: 764446bbdae185a517d2534f1c2125f983c5a52c7fb4f76c0037c2e543d4a470}
+    - {source: hopperlabs-business-file, locator: "json:L156-L158", quote_sha256: c56ebf9f574fc52b00b09b988977e5e7b96cda0301fa057178041a8aeaf54495}
+    - {source: hopperlabs-business-file, locator: "json:B4875-B4930", quote_sha256: db84a8c7c77d4afb251f30c220b9b928be22e7adb3398af75dcbb2a04fff94da}
+- id: desk-settings-from-business-file
+  text: "The desk takes its Clerk realm, Convex deployment, audiences and plan from business.json, and no setting is typed twice."
+  step: state
+  valid_from: "2026-10-08"
+  valid_to: null
+  cites:
+    - {source: desk-readme, locator: "md:L8-L10", quote_sha256: 76172ce93c00b6dd3eccf00290e41c4ef6fbd7a18b8f11b0c50678d26d372e2b}
+- id: convex-trusts-clerk
+  text: "The desk names Clerk's issuer as its sign-in provider with convex as the audience, and relies on Clerk's default session token because custom token templates leave out the session id."
+  step: state
+  valid_from: "2026-11-06"
+  valid_to: null
+  cites:
+    - {source: desk-convex-auth, locator: "ts:L1-L2", quote_sha256: 2d9bdddf2a166fa03497dda61724b86ccd89a53fa2f33684c8ccfd7a90f7aaf8}
+    - {source: desk-convex-auth, locator: "ts:L6", quote_sha256: 58560dcb1dd703b38491e69c556ce2256af3cc7ad8ac5c0d4366e2fb9903fe51}
+- id: desk-no-secret
+  text: "The desk keeps no secret in its repository or its build."
+  step: state
+  valid_from: "2026-10-08"
+  valid_to: null
+  cites:
+    - {source: desk-readme, locator: "md:B730-B779", quote_sha256: 5140b9a197cb525eebcc15617975d2b7a6cf7f2f4a4300de7752192e90398ef6}
+- id: connectors-keep-credentials
+  text: "Connectors keeps every credential in its vault and is the only thing that calls a vendor."
+  step: state
+  valid_from: "2026-12-03"
+  valid_to: null
+  cites:
+    - {source: integration-platform-architecture, locator: "md:B2956-B3053", quote_sha256: 7cfa66a4f9ddbefc3910ef1df9f3919cc0162b4dce1f6fe8456697f62b3b0b23}
+- id: no-credential-on-one-computer
+  text: "Since an owner direction of 2026-11-15, no credential may depend on one computer: the copy everything follows must be reachable securely from any computer and from a phone."
+  step: state
+  valid_from: "2026-11-15"
+  valid_to: null
+  cites:
+    - {source: hopperworks-hosted-vault, locator: "md:L3-L4", quote_sha256: 9c06fa004da8cbe95336ad023af278d429c7ccc66fa1b4d13f4085704276f48c}
+- id: never-ask-to-paste
+  text: "HopperWorks' operating rules say never to ask the owner to paste API tokens, host keys or passwords, and to use the custody doors instead."
+  step: state
+  valid_from: "2026-12-03"
+  valid_to: null
+  cites:
+    - {source: hopperworks-how-we-operate, locator: "md:L29", quote_sha256: 9c636360d4f0743335c20bb13e4ede1d403a62e3ee1e78a0ba2d176c1b232209}
+    - {source: hopperworks-how-we-operate, locator: "md:L31", quote_sha256: 3fa6941e57b466eea6727c7d52267b748b77b2ad7db29edda844adca9e016fda}
+- id: h3c-on-cloudflare
+  text: "The H3C site is served by Cloudflare as static files on its own domain, h3c.hopperlabs.ai."
+  step: edge
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: h3c-site-wrangler, locator: "json:L4-L12", quote_sha256: 1df786ddb2c583f66c271ba5b7575f5c67b6f9ea9d79758731012f232c9fa22a}
+    - {source: h3c-site-readme, locator: "md:L7", quote_sha256: 23144d0b5ec44533111bd1a19241105e80be8d6731d0d2b4ccc21f18bbd75f07}
+- id: guides-on-vercel
+  text: "This guide's site, build-an-h3c-business.guides.hopperlabs.ai, is deployed to Vercel."
+  step: edge
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-h3c-deploy, locator: "json:L3", quote_sha256: bf093163ab5be62524d6710d7a6eb0e34d1b80e021be787502058fb7c22cd2a9}
+    - {source: guides-h3c-deploy, locator: "json:L12-L14", quote_sha256: 10e3f896d1772145742eaebd62e5e94f2476a4907ecd9fa41c05d0e56c628c1d}
+- id: build-cloudflare-command
+  text: "The H3C site's Cloudflare build runs with bun run build:cloudflare."
+  step: edge
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: h3c-site-package, locator: "json:L10", quote_sha256: 2016d0f3351e77015dab3faf4de54802796808e60fc7927def21af94ac96881b}
+- id: wrangler-assets
+  text: "The H3C site's wrangler.jsonc serves the folder ./output/site and adds a trailing slash to page addresses."
+  step: edge
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: h3c-site-wrangler, locator: "json:L5-L6", quote_sha256: 83aeb5c99be090f4bef7252277b201bfed33819f3b2ff006ac926eb9c57740a4}
+- id: site-marker
+  text: "The H3C site's build writes .well-known/hopper-site.json holding the SHA-256 of its index.html."
+  step: edge
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: h3c-site-cloudflare-build, locator: "js:L80", quote_sha256: e5396a7b75e00770277e5db7d49f1e06bde5222c4f93ee86fe34910731f9debf}
+    - {source: h3c-site-cloudflare-build, locator: "js:L82-L90", quote_sha256: 3b15b00127713bb51569504fd3b6597ac143b07104568ee9c6ad40007399c788}
+- id: security-headers
+  text: "The H3C site's build writes a _headers file that sends a Content-Security-Policy, Strict-Transport-Security, X-Frame-Options: DENY and X-Content-Type-Options: nosniff."
+  step: edge
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: h3c-site-cloudflare-build, locator: "js:L98-L103", quote_sha256: 4c80c4adf3f5f8f0c2ebb2b86548b9206113908d0cdd47cdef6e4b3fbacb4b85}
+    - {source: h3c-site-cloudflare-build, locator: "js:L116", quote_sha256: 21b2043e8ae98c5fc9164ff2762c5d92b1eee2a932d34e1f3f2905289bcd5f48}
+- id: no-inline-scripts
+  text: "The H3C site allows no inline script tags, no .vercel.app addresses and no blocking sensitive terms."
+  step: edge
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: h3c-site-agents, locator: "md:B759-B846", quote_sha256: 2a1f6627bdba331615f4c3dfabc2527a094f67dd4f2876f1e0d4de6e062f710c}
+- id: blocking-terms-stop-build
+  text: "The H3C site's build stops on a sensitive term marked as blocking, and reports the others without stopping."
+  step: edge
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: h3c-site-cloudflare-build, locator: "js:L118-L128", quote_sha256: b7045f94d2bd5eef3f66b30a2c66bb1931e99ec81448407b37faecac5022b19b}
+- id: connect-once
+  text: "With Integration Platform you build a connection to a service once, and every Hopper app, bot and agent uses it through the hub, each able to do only what it was given."
+  step: integration
+  valid_from: "2026-12-04"
+  valid_to: null
+  cites:
+    - {source: integration-platform-readme, locator: "md:L3-L4", quote_sha256: b64032cd440c7a0533849b5a88103d7078d0a7ae1d4855a88e322d863c5186b6}
+- id: hub-holds-no-key
+  text: "Integration Platform's hub never holds, asks for or shows a key or token, and every call it answers is journalled and returns a signed receipt."
+  step: integration
+  valid_from: "2026-12-03"
+  valid_to: null
+  cites:
+    - {source: integration-platform-architecture, locator: "md:B2178-B2294", quote_sha256: e644ecc48bb0691c9867e2aa165af43ef9d06726500fd28b422608957b5ce233}
+- id: reads-and-changes-offered
+  text: "The hub offers a read only when its owner marks it read-only and gives an output schema, and a change only when the owner's entry names it exactly."
+  step: integration
+  valid_from: "2026-12-03"
+  valid_to: null
+  cites:
+    - {source: integration-platform-architecture, locator: "md:B2624-B2760", quote_sha256: ed95ea331e9db6f7e316f0a3d96a087d9caae82001afca9ea9890c717b616beb}
+- id: change-gate
+  text: "The hub's change gate reads the policy for the environment (simulation, test or live): auto lets the change go on, ask answers APPROVAL_REQUIRED and waits for a person, and a destructive change also needs a typed phrase."
+  step: integration
+  valid_from: "2026-12-03"
+  valid_to: null
+  cites:
+    - {source: integration-platform-architecture, locator: "md:L86-L91", quote_sha256: ae0ac4807158ffa59e7b3a9bd8e52a719b29ae739c8d9974674e59d5c6d81e5e}
+- id: hosted-hub-approver
+  text: "In the hosted hub, used by members through HopperBot's chat, a change waits for the connection's one approver, and setting HUB_CHANGES_PAUSED stops every change at once while reads go on."
+  step: integration
+  valid_from: "2026-12-03"
+  valid_to: null
+  cites:
+    - {source: integration-platform-architecture, locator: "md:B4230-B4282", quote_sha256: be67097ee1d6aacc4f750bc73d4c5175d51811dac8dd5f9987b272e81e006f36}
+    - {source: integration-platform-architecture, locator: "md:B4285-B4408", quote_sha256: 5599fa17bf4549f0e0ce81d17f11d7b43c6ce4b60d39c3622a7ce05d9b805ecf}
+- id: idempotency-key
+  text: "Each change carries an idempotencyKey, and the same key sent again returns the first outcome, so nothing is changed twice."
+  step: integration
+  valid_from: "2026-12-03"
+  valid_to: null
+  cites:
+    - {source: integration-platform-architecture, locator: "md:L84-L85", quote_sha256: 15eda9a7e9b788b5b5a8502b50c1984bba973a9746e9cfb4437d4e02d0b49078}
+- id: flywheel-order
+  text: "The H3C site gives the flywheel as Product Development, MarketGraph / PMF, HopperWorks, H3C and the HopperBot workforce, then KPIs."
+  step: flywheel
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: h3c-site-content, locator: "json:B2064-B2168", quote_sha256: 62884223665e4afb98b0095b838a2ac6ed85d26d36677f6b2679fe456703c382}
+- id: marketgraph-measures
+  text: "In the flywheel, MarketGraph measures demand, pricing, conversion and retention across cohorts, and HopperWorks turns that into commercial changes a person approves."
+  step: flywheel
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: h3c-site-content, locator: "json:B2405-B2471", quote_sha256: eb3895b9f11c11bbde2f3b1ab5a7a580040ffaa56d8d7684a755c010e28d30c5}
+    - {source: h3c-site-content, locator: "json:B2575-B2679", quote_sha256: 4df19f603dd6241526ff1a3d031ecdc44cdff76061a91529963cb6a4c2b9f4ca}
+- id: marketgraph-cannot-activate
+  text: "MarketGraph can discover a commercial opportunity but cannot approve outreach or activate another system; every activation is an expiring, evidence-backed proposal whose compliance starts as not evaluated."
+  step: flywheel
+  valid_from: "2026-07-30"
+  valid_to: null
+  cites:
+    - {source: marketgraph-readme, locator: "md:L20-L23", quote_sha256: a4d98186ba3b63ad90c8209fab87b53d5d31dfd2edaf38260180049073cab6b6}
+- id: pmf-proposal
+  text: "The PMF engine emits a fixed, content-addressed hopper.pmf.business-proposal.v1 for HopperWorks that never changes business.json itself, requires a person's approval, exposes no secret, and fails if it would break the margin floor or the anti-cannibalization rule."
+  step: flywheel
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: marketgraph-pmf-rules, locator: "js:L824-L826", quote_sha256: 9edb52841286ce63681bcc94a8a04dd9e7b4b32b6090c954723b4e795f48e954}
+- id: agents-never-self-approve
+  text: "In the flywheel playbook, agents stage pricing, budget, hiring and launch decisions in HopperWorks as pending items, and never approve their own spend, billing or releases."
+  step: flywheel
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: playbook-flywheel, locator: "json:L83", quote_sha256: 2984d009fa8561cd5813c4bcb0501666fa5fa7e69fd17311e8c050dea08713c8}
+- id: flywheel-kpis
+  text: "The flywheel playbook reads MRR, retention, gross margin, CAC payback and cash runway for each company, with explicit denominators and observation windows."
+  step: kpis
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: playbook-flywheel, locator: "json:L57", quote_sha256: 7803cf2ba99f141bff9db34a9248af2a56ccf426e83e34f374401e85d897b785}
+- id: margin-floor
+  text: "HopperLabs' business file sets a margin floor of 70%."
+  step: kpis
+  valid_from: "2026-10-10"
+  valid_to: null
+  cites:
+    - {source: hopperlabs-business-file, locator: "json:L408-L409", quote_sha256: 31f3d94c40ebbea623ab5e8cd5c97982e094b39dbeaf4fe6684a18f11b836194}
+- id: change-finished
+  text: "The flywheel playbook confirms the Clerk entitlements still hold and records the KPI changes for a company before it moves to the next one."
+  step: kpis
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: playbook-flywheel, locator: "json:L134", quote_sha256: 65c97e751358bad4982cdf5b4f29f6378ae020d2d143b1f9e1548e796e946c24}
+- id: readiness-inputs
+  text: "h3c_readiness_check takes a tier and eight yes-or-no answers, for Clerk, Convex, Cloudflare, Vercel, Stripe, Integration Platform, MarketGraph PMF and KPI telemetry."
+  step: kpis
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-h3c-readiness, locator: "ts:L84-L94", quote_sha256: 144b923e97cdb4b17a1070b020d8e4677229c61c70bd970315e96d2d1a7a7557}
+- id: readiness-from-answers
+  text: "h3c_readiness_check works out its answer from the answers given to it alone and looks at nothing live: Free needs nothing, Pro needs only Clerk, Premium, Ultra and Enterprise need all eight, and Enterprise is reported as coming soon."
+  step: kpis
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-h3c-readiness, locator: "ts:L4", quote_sha256: 3f24e3172d6fbebf61b334126df27c6b7b12498e883692c51bef9c1ad9534ab6}
+    - {source: guides-h3c-readiness, locator: "ts:L57-L59", quote_sha256: ea53c7431f5b70556c68ff9414b99fce84231338aacbb036ffa2ede5bd8a597f}
+- id: readiness-from-business-file
+  text: "h3c_readiness_check's prices, credits and features are copied from HopperLabs' business file at one commit, and it returns that file's repository, commit, path and SHA-256 as source."
+  step: kpis
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-h3c-readiness, locator: "ts:L2-L3", quote_sha256: 5a7f53a44e90244c8d01ed7f859d8650de7fd931b065da14cb3c4a3c9c334e6c}
+    - {source: guides-h3c-readiness, locator: "ts:L10-L14", quote_sha256: 86647ce7935d5bc8dc960017cece74d568f3ced711659ebbc6080ab2b651edd8}
+    - {source: guides-h3c-readiness, locator: "ts:L74", quote_sha256: 2ef7fe416f3e0c21ecf8430e27796f87f009e56820a54ce40e66fdbf62cdc2c1}

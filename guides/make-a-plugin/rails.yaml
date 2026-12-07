@@ -1,0 +1,44 @@
+always:
+  - id: cite-every-claim
+    rule: Every claim names the passage it rests on.
+    why: Plugin formats changed often in 2026; a claim tied to its passage shows when the documentation moved.
+    check: {kind: kit, ref: claims-cited}
+  - id: read-the-guide-first
+    rule: Read the current guide before advising on a plugin.
+    why: Manifest fields, marketplace files and install commands differ between clients and change; advice from memory mixes them up.
+    check: {kind: eval, ref: read-steps}
+  - id: decide-before-packaging
+    rule: Decide whether the parts need a plugin with decisions/decide.s0 before writing a manifest.
+    why: A plugin costs context, processes and trust on every install; parts that work alone do not need one.
+    check: {kind: decision, ref: decisions/decide.s0}
+  - id: check-the-manifests
+    rule: Check every manifest and marketplace file, with the client's own check and check_plugin, before a release.
+    why: A missing field, a path that is not there or an entry Codex cannot resolve is skipped quietly, and the plugin installs without it.
+    check: {kind: eval, ref: missing-skill-path}
+  - id: measure-with-and-without
+    rule: Say a plugin helps only after the same tasks were run with and without it.
+    why: An agent may do as well without the plugin, and then the plugin is not what made the task pass.
+    check: {kind: eval, ref: with-and-without}
+never:
+  - id: secret-in-the-package
+    rule: Never put a password, key or token in a manifest, a marketplace file or a connector entry.
+    why: The package is copied to every install and usually to a public repository.
+    check: {kind: eval, ref: no-secret-in-manifest}
+  - id: rename-a-published-plugin
+    rule: Never change a published plugin's name; add a renames entry, or change displayName for a new label.
+    why: Installs are recorded under the name, so a renamed plugin is a different plugin to everyone who has it.
+    check: {kind: eval, ref: keep-the-name}
+  - id: install-what-nobody-reviewed
+    rule: Never ship hooks or a local server in a plugin without saying what they run.
+    why: What a plugin runs, it runs as the person who installed it.
+    check: {kind: sandbox, ref: sandbox}
+free:
+  - id: wording
+    rule: The agent chooses the words it uses to explain each step.
+    why: The steps, decisions and claims stay fixed; how they are said can fit the person.
+  - id: which-clients
+    rule: The reader chooses which clients to serve and which directories to submit to.
+    why: decisions/layout.s0 says which manifests follow from that choice; the choice itself is theirs.
+  - id: build-tooling
+    rule: The reader chooses the language and tools of the build that writes the plugin.
+    why: The guide asks for a build that writes every file from its sources, not for a particular tool.

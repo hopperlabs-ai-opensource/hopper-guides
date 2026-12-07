@@ -2,7 +2,7 @@
 
 ## What is the least code that works?
 
-One file. The protocol's official TypeScript package, `@modelcontextprotocol/server`, gives you `createMcpHandler`. You hand it a function that makes a server and adds your tools. It runs on Node.js, Bun and Deno. This guide used version 2.4.0.
+One file. The protocol's official TypeScript package, `@modelcontextprotocol/server`, gives you `createMcpHandler`. You hand it a function that makes a server and adds your tools, and it gives back the handler that serves it. This site's own connector uses version 2.4.0 of the package.
 
 ```ts
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
@@ -21,6 +21,10 @@ export default handler;
 
 ## Does the server remember each client?
 
-No. Since revision 2026-07-28 of the protocol, a client sends no opening handshake and the server keeps no session. Every request stands alone, and your function runs again for each one. Add your tools inside that function, never outside it.
+No. Since revision 2026-07-28 of the protocol, a client sends no opening handshake and the server keeps no session. Every request carries its own protocol version. Your function runs again for each request, so add your tools inside it, never outside it.
 
-Older clients still send the handshake. The package answers them too, unless you turn that off.
+A tool that must remember something between calls hands back a handle, such as a basket number, and takes it back as an ordinary argument on the next call.
+
+## What about clients from before 2026-07-28?
+
+Older clients still open with the handshake. The package answers them from the same function, with no sessions, unless you set `legacy` to `'reject'`. Then the address serves the new revision only.

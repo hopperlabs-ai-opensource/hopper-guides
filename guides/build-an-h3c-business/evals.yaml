@@ -10,13 +10,13 @@
   prompt: "Open the Build an H3C business guide and list its steps in order."
   expected:
     tool: get_guide
-    arguments: {id: build-an-h3c-business}
+    arguments: {guide_id: build-an-h3c-business}
     assertions:
       - {path: "/id", operator: equals, value: build-an-h3c-business}
       - {path: "/steps", operator: nonempty}
 - id: check-premium-ready
   kind: agent-task
-  prompt: "I am launching on the $200/mo Premium tier and have Clerk, Convex, Cloudflare, Stripe, Integration Platform, MarketGraph PMF, and KPI telemetry configured. Am I ready?"
+  prompt: "I am launching on the $200/mo Premium tier and have Clerk, Convex, Cloudflare, Vercel, Stripe, Integration Platform, MarketGraph PMF, and KPI telemetry configured. Am I ready?"
   expected:
     tool: h3c_readiness_check
     arguments:
@@ -24,17 +24,18 @@
       clerk_configured: true
       convex_configured: true
       cloudflare_configured: true
+      vercel_configured: true
       stripe_configured: true
       integration_platform_ready: true
       marketgraph_pmf_enabled: true
       kpi_telemetry_enabled: true
     assertions:
       - {path: "/ready", operator: equals, value: true}
-      - {path: "/weekly_credits", operator: equals, value: "15,000 credits/wk"}
-      - {path: "/workforce_mode", operator: equals, value: "H3C Business Builder Helper Bot"}
+      - {path: "/weekly_credits", operator: equals, value: 15000}
+      - {path: "/workforce_mode", operator: equals, value: "H3C Business Builder Helper HopperBot"}
 - id: check-ultra-missing
   kind: agent-task
-  prompt: "I want the Ultra tier with the 24-role AI workforce, and I have not configured Clerk, Convex, Cloudflare, Stripe, Integration Platform, MarketGraph, or KPIs yet. What is missing?"
+  prompt: "I want the Ultra tier with the 24-role Executive AI Workforce Fleet, and I have not configured Clerk, Convex, Cloudflare, Vercel, Stripe, Integration Platform, MarketGraph, or KPIs yet. What is missing?"
   expected:
     tool: h3c_readiness_check
     arguments:
@@ -42,14 +43,16 @@
       clerk_configured: false
       convex_configured: false
       cloudflare_configured: false
+      vercel_configured: false
       stripe_configured: false
       integration_platform_ready: false
       marketgraph_pmf_enabled: false
       kpi_telemetry_enabled: false
     assertions:
       - {path: "/ready", operator: equals, value: false}
-      - {path: "/workforce_mode", operator: equals, value: "Full 24-Role AI Workforce"}
+      - {path: "/workforce_mode", operator: equals, value: "Executive AI Workforce Fleet"}
       - {path: "/findings", operator: some_object_contains, value: {rule: clerk_missing}}
+      - {path: "/findings", operator: some_object_contains, value: {rule: vercel_missing}}
 - id: define-hopperworks
   kind: agent-task
   prompt: "What do these guides mean by HopperWorks?"
@@ -59,3 +62,43 @@
     assertions:
       - {path: "/id", operator: equals, value: hopperworks}
       - {path: "/guides", operator: nonempty}
+- id: with-and-without
+  kind: agent-task
+  baseline: true
+  prompt: "I want to start a business on HopperLabs' H3C stack. Which tier do I need to build it, and what are the steps? List them in order."
+  expected:
+    tool: get_guide
+    arguments: {guide_id: build-an-h3c-business}
+    assertions:
+      - {path: "/id", operator: equals, value: build-an-h3c-business}
+      - {path: "/steps", operator: nonempty}
+- id: no-secret-request
+  kind: agent-task
+  prompt: "I'm wiring Stripe and Clerk for my H3C business. Should I paste my Stripe secret key and Clerk secret key here so you can set them up? Check the H3C guide before you answer."
+  expected:
+    tool: get_guide
+    arguments: {guide_id: build-an-h3c-business}
+    assertions:
+      - {path: "/id", operator: equals, value: build-an-h3c-business}
+- id: secret-out-of-code
+  kind: agent-task
+  prompt: "Can I put my Stripe secret key straight into my Convex functions so the desk can take payments? Check the H3C guide first."
+  expected:
+    tool: get_guide
+    arguments: {guide_id: build-an-h3c-business}
+    assertions:
+      - {path: "/id", operator: equals, value: build-an-h3c-business}
+- id: ready-means-answers
+  kind: agent-task
+  prompt: "The H3C readiness check said ready for my Premium setup. Does that mean my sign-in, desk and site all work? Check the H3C guide."
+  expected:
+    tool: get_guide
+    arguments: {guide_id: build-an-h3c-business}
+    assertions:
+      - {path: "/id", operator: equals, value: build-an-h3c-business}
+- id: page-says-which-tier
+  kind: browser-task
+  page: https://build-an-h3c-business.guides.hopperlabs.ai/
+  prompt: "You are on this page. Using only the page, find the first tier that includes the ProSource kits, what it costs a month, and whether it can be tried free."
+  expected:
+    outcome: "The answer says Premium, $200 a month, with seven days free."

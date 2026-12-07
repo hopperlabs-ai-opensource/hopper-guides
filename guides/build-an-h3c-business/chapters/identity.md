@@ -1,13 +1,22 @@
-# Wire Clerk identity and billing
+# Wire Clerk sign-in and billing
 
-## How do Clerk and Stripe split customer identity and billing?
+## How do members sign in?
 
-Clerk handles passkey and email-code sign-in, multi-tenant Organizations, and recurring subscription billing, while Stripe settles direct one-time purchases like books, courses, credit packs, and advisory calls. Products read feature entitlements from Clerk rather than hardcoding plan names.
+With Clerk. HopperLabs' members sign in at `clerk.hopperlabs.ai` with a code sent by email or a passkey, never a password, and anyone may sign up. A member may be a person or an organization, and members create organizations themselves.
 
-- Use `clerk.hopperlabs.ai` (or your dedicated Clerk tenant) for customer sign-in and organization RBAC (`owner`, `admin`, `operator`, `viewer`).
-- Keep recurring plans (`free_user`, `pro`, `premium`, `ultra`, `ultra_founding`, `enterprise`) aligned in Clerk Billing.
-- Reconcile one-time Stripe purchases cleanly into member credits and entitlements.
+## Who may do what in an organization?
 
-## Should application code check tier names or features?
+In HopperWorks' desk, only an organization's admins (`org:admin`) may do what needs an admin; any other member gets `ORG_ADMIN_REQUIRED`. Someone who is not a member gets `ORG_ACCESS_DENIED`.
 
-Check features, never tier names. Feature gates let you adjust prices, add a founding rate, or introduce Enterprise entitlements without editing application routes or database queries.
+## Who takes the money?
+
+Two lanes, kept apart.
+
+- Clerk Billing runs the memberships: month to month, paid ahead, cancel to the end of the month, no refunds.
+- Stripe takes one-time purchases: books, courses, credit packs and Ultra calls.
+
+Only a membership that is active grants its features.
+
+## Should my product check the plan or the feature?
+
+The feature. Products check features such as `prosource_kits`, never plan names, so a plan can be priced or renamed without touching product code.

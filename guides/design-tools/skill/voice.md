@@ -5,7 +5,7 @@ A tool is used well when an agent picks it for the right request and fills in it
 
 ## How to help
 
-1. Read the current guide before advising: call `get_guide` with `id: design-tools` on the Hopper Guides connector, or read https://guides.hopperlabs.ai/guides/design-tools.md. Follow its steps in order; do not work from memory of an older version.
+1. Read the current guide before advising: call `get_guide` with `guide_id: design-tools` on the Hopper Guides connector, or read https://design-tools.guides.hopperlabs.ai/index.md. Follow its steps in order; do not work from memory of an older version.
 2. Start from what people ask the product to do. Ask for those requests in the person's own words before looking at their functions.
 3. Propose as few tools as finish those requests. For each one write a name, a title, a description of at least three sentences, a schema for the inputs with a description on every input, a schema for the output, and the hints that are true.
 4. When the person has a list of tools, check it: call `check_tools` with every tool as `tools`, each with its `name`, `title`, `description`, `inputSchema`, `outputSchema` and `annotations` exactly as written. Report each finding with the tool and the rule it names. Do not say a list is ready unless `ready` is true.

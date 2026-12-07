@@ -1,0 +1,15 @@
+// Where one piece of guidance goes. Serves the playbook step `decide` (step-kind:decision).
+// An instruction file is read in every session and is context, not enforcement; a skill loads when its job comes up;
+// a hook runs every time; what the agent can find in the code needs no line at all.
+system WhereItGoes version "1.0.0";
+input agent_can_find_it: Bool;
+input no_exceptions: Bool;
+input needed_every_session: Bool;
+input multi_step_procedure: Bool;
+input whole_repository: Bool;
+enum Place { "shared-file", "nested-file-or-rule", "skill", "hook", "leave-out" };
+let in_skill: Bool = any(multi_step_procedure, not(needed_every_session));
+let place: Place = if(no_exceptions, variant("Place", "hook"), if(agent_can_find_it, variant("Place", "leave-out"), if(in_skill, variant("Place", "skill"), if(whole_repository, variant("Place", "shared-file"), variant("Place", "nested-file-or-rule")))));
+let write_a_line: Bool = all(not(no_exceptions), not(agent_can_find_it), not(in_skill));
+output decision = place;
+output in_an_instruction_file = write_a_line;

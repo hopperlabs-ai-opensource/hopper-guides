@@ -1,0 +1,14 @@
+// Which manifests to write. Serves the playbook step `layout` (step-kind:decision).
+// Claude Code reads .claude-plugin/plugin.json; OpenAI says new packages for ChatGPT and Codex use the root plugin.json;
+// Grok Build reads either, so on its own it takes the portable one.
+system WhichManifests version "1.0.0";
+input claude_code: Bool;
+input chatgpt_or_codex: Bool;
+input grok_build: Bool;
+enum Layout { "claude-manifest", "portable-manifest", "both-manifests", "name-a-client-first" };
+let claude: Bool = claude_code;
+let portable: Bool = any(chatgpt_or_codex, all(grok_build, not(claude_code)));
+let layout: Layout = if(all(claude, portable), variant("Layout", "both-manifests"), if(claude, variant("Layout", "claude-manifest"), if(portable, variant("Layout", "portable-manifest"), variant("Layout", "name-a-client-first"))));
+output decision = layout;
+output write_claude_manifest = claude;
+output write_portable_manifest = portable;

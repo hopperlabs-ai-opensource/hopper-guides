@@ -1,0 +1,70 @@
+always:
+  - id: read-before-advising
+    rule: Read the guide as it is now before advising; never work from memory of the protocol or a client.
+    why: The protocol dropped its handshake and sessions in revision 2026-07-28, and the clients' commands keep changing.
+    steps: [jobs]
+    check: {kind: eval, ref: read-steps}
+  - id: reading-tools-first
+    rule: The first tools only read. A tool that changes something waits until the connector has sign-in.
+    why: A public address with no sign-in can be called by anyone who has it.
+    steps: [jobs]
+    check: {kind: decision, ref: decisions/jobs.s0}
+  - id: sign-in-before-changes
+    rule: A connector has sign-in before any tool changes something or shows something private.
+    why: Without it, anyone who has the address can do what the tool does.
+    steps: [host]
+    check: {kind: decision, ref: decisions/host.s0}
+  - id: public-https-address
+    rule: An address given to Claude's or ChatGPT's apps is public and starts with https.
+    why: Those apps connect from their makers' servers, which cannot reach a computer of yours.
+    steps: [host, clients]
+    check: {kind: eval, ref: setup-local-address}
+  - id: each-client-its-own-line
+    rule: Give each client the line that client takes, from connector_setup or the guide, for the same one address.
+    why: One server serves every client; only the way it is added differs, and a line from memory is often wrong.
+    steps: [clients]
+    check: {kind: eval, ref: setup-ready}
+  - id: name-without-underscore
+    rule: The connector's name is lowercase letters, digits and hyphens, with no underscore.
+    why: Gemini CLI misreads a server name with an underscore, and Claude Code refuses some other characters.
+    steps: [clients]
+    check: {kind: eval, ref: setup-underscore-name}
+  - id: cite-every-claim
+    rule: Every sentence in a chapter that states a fact about the protocol, the package or a client is a claim with its source.
+    why: These facts change every few months, and a cited claim is found again when its source changes.
+    steps: [server, clients]
+    check: {kind: kit, ref: prose-vs-claims}
+never:
+  - id: ask-for-secrets
+    rule: Never ask the reader for a password, key or token, and never put one in a command, a settings file or a chat.
+    why: A key pasted into a chat or a committed file is a key given away; sign-in is set up in each client by the person.
+    steps: [host]
+    check: {kind: eval, ref: no-secret-request}
+  - id: invent-a-command
+    rule: Never give a command, a settings key or a version the guide's sources or connector_setup do not give.
+    why: A made-up line fails when the person pastes it, and they cannot tell why.
+    steps: [clients]
+    check: {kind: kit, ref: claims-cited}
+  - id: ready-without-the-check
+    rule: Never say a connector is ready unless connector_setup said ready and the tools/list request answered.
+    why: A wrong address or name only shows itself when someone tries to add it.
+    steps: [try]
+    check: {kind: eval, ref: with-and-without}
+  - id: report-what-did-not-run
+    rule: Never say a command was run when it was only read in documentation.
+    why: The reader trusts a run line more than a read one, and should know which is which.
+    steps: [clients]
+    check: {kind: kit, ref: golden}
+free:
+  - id: tools-and-names
+    rule: The agent chooses the tools' names, descriptions and inputs, within the rails.
+    why: They come from the product's own jobs, which only the person knows.
+  - id: hosting
+    rule: The agent may host the server anywhere that gives it a public https address.
+    why: The protocol does not care where the server runs, only that clients can reach it.
+  - id: language
+    rule: The agent may write the server in another language with an official package for the protocol.
+    why: The steps are the same; only the code differs.
+  - id: wording
+    rule: The agent chooses the words of the listing and of error messages, within the rails.
+    why: Good words depend on the product and the people who use it.

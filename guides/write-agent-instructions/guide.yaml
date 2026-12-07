@@ -1,0 +1,37 @@
+schema_version: hopperlabs.guide-kit.v2
+id: write-agent-instructions
+title: Write agent instructions
+description: Write one AGENTS.md that Claude Code, Codex and Grok Build all read when they work in your repository, with a CLAUDE.md that imports it, nested files and rules where a part needs its own, and a check of what each agent reads.
+size: guide
+job: Give every coding agent that works in one repository the same short instructions, in files each of them reads.
+outcome: An AGENTS.md at the repository root that holds only what agents cannot find out, brought to Claude Code by a CLAUDE.md import, nested files or rules where a part needs its own, under each agent's limits, and checked file by file for what each agent reads.
+visibility: public
+licence: CC-BY-4.0
+edition: {number: 2, date: "2026-12-07", changes: "Gemini CLI added from its own pages, so the guide and its check say when Gemini CLI reads GEMINI.md and AGENTS.md; the AGENTS.md format quoted from its own site; Codex's two statements of project_doc_max_bytes given side by side; and the questions Grok Build's pages leave open answered unknown. All from captures of 2026-12-07."}
+links:
+  - {guide: write-a-skill, kind: alternative, why: "A procedure for one job, or a rule for one part of the code, loads better as a skill when the job comes up than as a line every session reads."}
+  - {guide: test-agents, kind: needs, why: "Whether the file helps is found by running agents with and without it the way that guide runs them."}
+budget: {get_guide_tokens: 3000, skill_tokens: 2500, minutes: 45}
+audiences:
+  - Someone whose repository is worked on by Claude Code, Codex, Grok Build or several of them
+status: published
+reviewer: null
+last_reviewed: "2026-12-07"
+review_scope: Written from Claude Code's, Codex's, Grok Build's and Gemini CLI's own pages and the AGENTS.md format's site, as the Official Documentation graph captured them on 2026-12-07, and from HopperLabs' Patterns entry for AGENTS.md. Grok Build's pages do not say whether its terminal reads a file below the start folder later, or whether its Agents Window reads CLAUDE.local.md, Agents.md or AGENT.md, so the guide and its check leave those unknown. Codex's pages disagree on whether project_doc_max_bytes counts the files together or each file, and the guide gives both. The check tool was run on this repository's AGENTS.md and on a public HopperLabs repository's; the agents themselves were not run. No outside reviewer.
+not_attested_reason:
+  reviewer: No named reviewer outside the team that wrote it.
+owner:
+  repository: hopperlabs-ai-public-site/hopperlabs-experience-guides
+  team: Hopper Guides
+cadence:
+  days: 30
+  policy: Reviewed every 30 days, and whenever Claude Code, Codex, Grok Build or Gemini CLI changes which files it reads.
+chapters:
+  - {id: decide, title: Decide what belongs in it, path: chapters/decide.md}
+  - {id: write, title: Write what agents cannot find out, path: chapters/write.md}
+  - {id: root, title: Put AGENTS.md at the root, path: chapters/root.md}
+  - {id: claude, title: Bring it to Claude Code, path: chapters/claude.md}
+  - {id: nested, title: Scope a part with nested files, path: chapters/nested.md}
+  - {id: rules, title: Carry rules folders across agents, path: chapters/rules.md}
+  - {id: limits, title: Stay under each agent's limits, path: chapters/limits.md}
+  - {id: check, title: Check what each agent reads, path: chapters/check.md}

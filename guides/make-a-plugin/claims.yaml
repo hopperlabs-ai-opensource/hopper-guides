@@ -1,0 +1,766 @@
+# Every factual sentence in the chapters is one of these claims. A cite's quote is the whole of the lines its
+# locator names (L<a>-L<b>, joined with a newline, no trailing newline) in the source bytes sources.yaml fingerprints;
+# quote_sha256 is the SHA-256 of that text in UTF-8. valid_from: for a repository file, the newest commit date among
+# the quoted lines at the cited commit; for a web page, the date of the revision that was read.
+- id: plugin-is-one-unit
+  text: "A Claude Code plugin is a folder of skills, agents, hooks, MCP servers or other parts that Claude Code installs and loads as one unit."
+  step: decide
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-plugins-overview, locator: "md:L9", quote_sha256: 74cb8ccb449447931b5b0cf72e102e4971639cbf6d598156dec11ff627ea25a1}
+- id: openai-plugin-parts
+  text: "A ChatGPT or Codex plugin can hold skills, an MCP server, both, and lifecycle hooks."
+  step: decide
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-plugin-architecture, locator: "md:L5-L14", quote_sha256: 0883961d571ac0926e42de9987b131f4385501c5d141d7171076ea3e19f55d39}
+- id: parts-work-alone
+  text: "Skills, subagents, hooks and MCP servers all work on their own, without a plugin."
+  step: decide
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-plugins-overview, locator: "md:L43", quote_sha256: 1e5a641bc1dfd6e0bcc355ceda8f6d47e6e2c360b974981e42fa6bf66f7023f2}
+- id: when-claude-says-plugin
+  text: "Claude Code's documentation says to make a plugin when several skills, subagents, hooks or MCP servers should be packaged as one unit, shared, installed in many projects or released in versions."
+  step: decide
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-plugins-overview, locator: "md:L45", quote_sha256: 5db8b454de9b0e017032ddf00f00e4fb3c61ac262c4f1ad20b7eb98030df19e3}
+- id: when-openai-says-plugin
+  text: "OpenAI's documentation says to use a skill for reusable instructions for a focused task, and a plugin for an installable package that combines instructions with connected services or other tools."
+  step: decide
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-skills-and-plugins, locator: "md:L92-L94", quote_sha256: c2ab187520c049bdcc03401d96c2e15d66cd75b651620a2dfd87eb8ac87f7516}
+- id: plugin-costs-context
+  text: "The name and description of each skill, agent and command Claude can call on its own sit in Claude's context on every turn, even in sessions where nothing from the plugin runs."
+  step: decide
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-plugins-overview, locator: "md:L51", quote_sha256: d0f739f2d8be3a64f4c2828617a8bc2deb9369bbb5ba86c80bf06938bde56c17}
+- id: plugin-runs-processes
+  text: "A plugin's MCP servers run alongside every session where it is enabled, and its hooks fire at their events."
+  step: decide
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-plugins-overview, locator: "md:L52", quote_sha256: bf5c6648f7e7da25fb720e217bf1151b3bc14b7816df8efcfbf140c9977779e7}
+- id: plugin-runs-as-you
+  text: "What a plugin runs, it runs as the person who installed it."
+  step: decide
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-plugins-overview, locator: "md:L53", quote_sha256: ca2fbc8a93b323cd19c81ae86dd5614e7e218a6e09e9470e812b18a586050965}
+- id: start-small
+  text: "OpenAI's documentation says to start with the smallest shape that supports the use cases, and to add an MCP server or a UI later."
+  step: decide
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-plugin-architecture, locator: "md:L36-L37", quote_sha256: ea3bf66b86a2136f900c58180445ca21849ea8fa4886181f9e85eff44d31fa80}
+- id: claude-manifest-place
+  text: "Claude Code reads a plugin's manifest from .claude-plugin/plugin.json under the plugin root, and every other file goes at the plugin root, including skills/, commands/ and hooks/."
+  step: layout
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-manifest-reference, locator: "md:L34", quote_sha256: 28218d38c256e108325dadb1a771aaca056bd2028fd06690386742d5d0bcf950}
+- id: parts-in-claude-plugin-do-not-load
+  text: "Only plugin.json goes inside .claude-plugin/; parts saved there do not load."
+  step: layout
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-create-plugin, locator: "md:L156", quote_sha256: 4bd58bc361f275fc10c8ca236cf0b43f7b8932fd4eed902fe297bc84fe703349}
+- id: claude-manifest-optional
+  text: "Claude Code's manifest is optional: without it, Claude Code loads the parts it finds in the standard layout and takes the name from the marketplace entry or the folder."
+  step: layout
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-manifest-reference, locator: "md:L30", quote_sha256: 5c38a17f7e461ff8680af5c0eb1429f1ed29446e48d699119e9da26fd7b59354}
+- id: mcp-json-at-root
+  text: "A Claude Code plugin declares its MCP servers in .mcp.json at the plugin root."
+  step: layout
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-plugin-components, locator: "md:L370", quote_sha256: d8c41f91c7badf2c9b8b410a875fc2092ec4e218185d350564a3e5e1e4d334c2}
+- id: portable-package-shape
+  text: "A portable Agent Plugins package has plugin.json at the plugin root, declaring the Agent Plugins schema, with a skills/ folder and an mcp.json file for MCP servers."
+  step: layout
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-package-plugin, locator: "md:L14-L20", quote_sha256: c4a1e1069d4a51365867ea499d1e43499c673d26aef4cdd3132f5def9ae2919e}
+- id: openai-settings-and-fallback
+  text: "OpenAI-specific settings go under extensions.com.openai in the root plugin.json, and .codex-plugin/plugin.json files remain supported as a compatibility fallback."
+  step: layout
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-package-plugin, locator: "md:L24-L26", quote_sha256: 6d7c7d460dcab943bc2517baddf0b429ea12b1cf0e83842e9503fe720cb1d849}
+- id: openai-accepts-claude-manifests
+  text: "OpenAI accepts legacy and Claude-compatible manifests, but says new packages should use the root plugin.json."
+  step: layout
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-package-plugin, locator: "md:L595-L596", quote_sha256: b61e79abb8907901dd641c54f7f2963e6360e143e8ed9f6c786a4601a095b6b6}
+- id: portable-skills-found
+  text: "Portable packages find skills in the root skills/ folder, so their manifest needs no skills field."
+  step: layout
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-package-plugin, locator: "md:L241-L243", quote_sha256: cdd8d63decf73ea948897e96d496df4f8773f940b51d003a2f4403e559329c31}
+- id: grok-two-formats
+  text: "Grok Build loads plugins in two formats: Agent Plugins, with plugin.json at the plugin root, and its own, with .cursor-plugin/plugin.json."
+  step: layout
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-plugins-reference, locator: "md:L16-L21", quote_sha256: a47d3ac0d937a0e46f314dc74b1eab9309016cbc4f5f1b6f08359dbb7ab6eaf7}
+- id: grok-reads-claude-code
+  text: "Grok Build reads Claude Code marketplaces, plugins, skills, MCP servers, agents and hooks with no extra setup."
+  step: layout
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-skills-plugins, locator: "md:L76", quote_sha256: 5ea9e48e5a9d1e757f34cd46c78acb76caf9232b875d1110283628e8a09cd487}
+- id: hopper-plugin-layout
+  text: "Hopper's own plugin is the folder plugins/hopper-guides, holding a skills folder, .claude-plugin/plugin.json, .mcp.json and README.md."
+  step: layout
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-plugin-output, locator: "ts:L132", quote_sha256: 3de4bf0e86affd22c52447a444527fc4291e4f09ce416be8ef2687b14704b9c3}
+    - {source: guides-plugin-output, locator: "ts:L133", quote_sha256: 668b1807cc089d82b27fdeffffe93139d998e236591b8c283122c73ae2adfb7a}
+    - {source: guides-plugin-output, locator: "ts:L134", quote_sha256: 5f555664e2a91709bc1ebaab5286290a65fb908981f8dfa152ba63fd068013ea}
+    - {source: guides-plugin-output, locator: "ts:L140", quote_sha256: 96f3cc569ab582290f8bc6f6ee4102de3c0156907e2862dab88b23d435c089ef}
+- id: hopper-one-warning
+  text: "Hopper's plugin as its build writes it passes check_plugin for Claude Code and Codex, and the one finding left is the warning that Codex and ChatGPT read its Claude-compatible manifest."
+  step: layout
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-check-plugin-test, locator: "ts:L101", quote_sha256: bbc00aada7b3675808ddda7ffc8f0f09ea11dbe9b40590cf55a6a3a5970cbe5a}
+    - {source: guides-check-plugin-test, locator: "ts:L106-L107", quote_sha256: cac0f2dcea15f0a620113d8524206a8a0f2345805eb21699f83efb44c72f4d5a}
+- id: name-only-required
+  text: "In a Claude Code plugin.json, name is the only required key."
+  step: manifest
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-manifest-reference, locator: "md:L120", quote_sha256: 80bf77d7109f3345ab3d7ab15c6fa779e3f9f31d5449741ab870967c90cf7dcb}
+- id: name-form
+  text: "A plugin name must be non-empty, with no spaces, @, colons, path separators or control characters, and should be kebab-case."
+  step: manifest
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-manifest-reference, locator: "md:L166", quote_sha256: 0598e200aefd77393a809408ffb06a59d7e4f106bed332ed3e9334e4a7c09778}
+- id: anthropic-names-refused
+  text: "claude plugin validate fails a plugin name that starts with claude-, anthropic-, anthropics- or cc-plugin-, or that passes as one of Anthropic's own plugins."
+  step: manifest
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-manifest-reference, locator: "md:L170-L177", quote_sha256: c09f22de8cb83d48860bfab5f0b1cf7d122698a517cff02b9597d918ec4e2bfe}
+- id: author-and-homepage
+  text: "In plugin.json, author needs a name, and homepage must parse as a URL."
+  step: manifest
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-manifest-reference, locator: "md:L131-L132", quote_sha256: efe073be3ce7f41f960b536541700d85f8cb639c3a1fbc5930b7c3a217e7f185}
+- id: paths-start-dot-slash
+  text: "Every component path in a Claude Code manifest is relative to the plugin root and must start with ./."
+  step: manifest
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-manifest-reference, locator: "md:L394", quote_sha256: 4c1c599e12f56fd28516a0998ea4761d2a6cbcfc6f4ddb6bcc62fcc9133c2484}
+- id: paths-inside-and-exist
+  text: "Every component path must resolve inside the plugin root and must exist, and a path containing .. is reported as an error."
+  step: manifest
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-manifest-reference, locator: "md:L403-L406", quote_sha256: b1982316c9198033ff51b020e51d6ff4bc6a4a83a0cf500530a9bf7617f4759c}
+- id: agents-files-skills-folders
+  text: "In plugin.json, agents entries must be .md files and skills entries must be folders."
+  step: manifest
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-manifest-reference, locator: "md:L223", quote_sha256: 6cb27071cb3b11d1fed6953e509c97633df700cf521388ece8a2f55b8d89f5a0}
+- id: unknown-fields-stripped
+  text: "An unrecognised top-level field in plugin.json is stripped, and claude plugin validate reports it as a warning."
+  step: manifest
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-manifest-reference, locator: "md:L96", quote_sha256: 65d42a7013d09c74bc871f8e1eeff742b4cef7269748063fe502ff6cd571617b}
+- id: portable-schema-and-name
+  text: "The portable plugin.json requires $schema, and its name is a stable identifier of at most 64 characters."
+  step: manifest
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-plugin-submission, locator: "md:L570-L571", quote_sha256: 9be0fe4bc59b915bd98b9463c65aecbe419704bde9f6bb362ec0f07c5889f3ea}
+- id: codex-format-requires
+  text: "The Codex manifest format requires version, description, author.name and an interface object."
+  step: manifest
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-plugin-submission, locator: "md:L572-L574", quote_sha256: 5b4a82856be52e8466423c3dd31d2131963ecdcec2f21421d4d04150b38e6c2e}
+    - {source: openai-plugin-submission, locator: "md:L587", quote_sha256: f43a6629c1f34336c7629030854506be4ba0e04c4958a085ecffedb2f960f6fb}
+- id: codex-needs-icons
+  text: "Codex package validation requires both logo and composerIcon."
+  step: manifest
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-plugin-submission, locator: "md:L620", quote_sha256: cad450e793216216c540b99a3d09f2929ddc5e1f9f00066819342bea9afae394}
+- id: url-needs-type
+  text: "An MCP entry with a url but no type is a configuration error: Claude Code reads it as a stdio server and skips it."
+  step: manifest
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-mcp, locator: "md:L83", quote_sha256: fee4737862a09ca49c485a6fa51f1569ddb796368d36956f594205bc1f510502}
+- id: portable-mcp-declares-type
+  text: "The portable mcp.json declares a transport type for each server, so renaming .mcp.json is not enough."
+  step: manifest
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-package-plugin, locator: "md:L86-L89", quote_sha256: fbbb128fbcd2e9cffc708cea8ee2f0a2e790af5c258154c5910e6f4857176aa3}
+- id: stdio-not-on-claude-ai
+  text: "A local stdio server does not run on claude.ai; to reach people there, a plugin names a remote server by its https address."
+  step: manifest
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-plugin-components, locator: "md:L395", quote_sha256: 35cb5ac3f669eb6852b315fcb0332e5891021d07f988f757b1942f51bdc5d889}
+- id: hopper-manifest-fields
+  text: "Hopper's build writes the plugin's plugin.json with name, version, description, author, homepage, repository and license."
+  step: manifest
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-plugin-output, locator: "ts:L135", quote_sha256: e40be2017f6549e075c0c823be0cee2d571c91d638b176929bdb8e6073e59096}
+    - {source: guides-plugin-output, locator: "ts:L140", quote_sha256: 96f3cc569ab582290f8bc6f6ee4102de3c0156907e2862dab88b23d435c089ef}
+- id: hopper-remote-server
+  text: "Hopper's plugin declares one remote server, of type http, at https://app.guides.hopperlabs.ai/api/mcp."
+  step: manifest
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: hopper-plugin-mcp, locator: "json:L1-L8", quote_sha256: fe5abe3cfe39303eb244e7d96d1a88c2a6631452317f2e08c7f3b78f750c78f7}
+- id: openai-no-secrets
+  text: "OpenAI's plugin manifest declares connection settings, not secret credentials, and the client secret stays out of the package."
+  step: manifest
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-package-plugin, locator: "md:L717", quote_sha256: 37bb226dd422725e7b1632371b741905c48b71b511dd86b9fd644e235062e9c8}
+    - {source: openai-package-plugin, locator: "md:L761-L762", quote_sha256: fdd658b322a799f2f11ed9165289e02b3a5a4fbe958cc6b8a77461104788e951}
+- id: grok-no-secrets
+  text: "Grok Build says to put no secret values in a plugin repository, only ${VAR} placeholders."
+  step: manifest
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: grok-plugins-reference, locator: "md:L125", quote_sha256: 7631010c76a2d6cf658c32c190134d45adc3e89b09edede9e17b730d3f6c1077}
+- id: validate-warns-credential
+  text: "claude plugin validate warns on an http:// or ws:// address to a host other than this computer, and on a header value that looks like a literal credential."
+  step: manifest
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-manifest-reference, locator: "md:L116", quote_sha256: b06b1769c8a02e5cec489e43e2d0d377a9c74a9d027e065b20e0accd47ee1c00}
+- id: sensitive-user-config
+  text: "A userConfig option marked sensitive is masked when typed and kept in secure storage instead of settings.json."
+  step: manifest
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-manifest-reference, locator: "md:L439", quote_sha256: fc0d44aec062c71c9f6193a7542152f4b8cd21b6db9cf5ef96a2f6e2f5e2e0da}
+- id: validate-is-authoritative
+  text: "claude plugin validate is the authoritative check of a Claude Code manifest."
+  step: manifest
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-manifest-reference, locator: "md:L101", quote_sha256: 36da852006e7667993d1174626656f56de211fd2773d3392b5e11c7dfa3b151d}
+- id: validate-reads-front-matter
+  text: "claude plugin validate checks the manifest and the front matter of every skill, agent and command file, and --strict fails on warnings too."
+  step: manifest
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-create-plugin, locator: "md:L255", quote_sha256: 4d475188e311125fcee9d5ad45cc949053917ca3c6969920a2883b52889d0a95}
+- id: skill-needs-description
+  text: "Claude Code's documentation says to give each SKILL.md a description so Claude knows when to use it."
+  step: manifest
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-plugin-components, locator: "md:L224", quote_sha256: 953322dd5070900da5627b5aa53777bcf00012333bd38cdf1069152e9781619d}
+- id: marketplace-is-a-catalogue
+  text: "A marketplace is a repository or folder with a .claude-plugin/marketplace.json file that lists plugins and where to fetch each; it is a catalogue, not a hosted store."
+  step: marketplace
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-plugins-overview, locator: "md:L63", quote_sha256: d8b9ea83b80da3090ce0322f7b60290235fe2234bdd9fdb3beab3c2c143d3bf8}
+- id: codex-marketplace-place
+  text: "Codex and ChatGPT read a repository's marketplace from .agents/plugins/marketplace.json, and a personal one from ~/.agents/plugins/marketplace.json."
+  step: marketplace
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-package-plugin, locator: "md:L410-L412", quote_sha256: 0cbe8f8a84eb2953e097f39591e9f3f5a97ed0ba749f66bfc3975786df531d41}
+- id: chatgpt-reads-claude-marketplace
+  text: "The ChatGPT desktop app also reads a legacy-compatible marketplace at .claude-plugin/marketplace.json."
+  step: marketplace
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-package-plugin, locator: "md:L538-L542", quote_sha256: 06dd8c17f98dcb302ae1e695eb9d876b8bca05122048a494f274ac36b9e298a0}
+- id: claude-marketplace-required
+  text: "A Claude Code marketplace.json requires name, owner and plugins, and owner needs a name."
+  step: marketplace
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-marketplace-reference, locator: "md:L59", quote_sha256: b62608523170cffeec272ae82b139054387e45a34a8a4dd4a7ebbae843371495}
+    - {source: cc-marketplace-reference, locator: "md:L64", quote_sha256: cd803178b231afeeb649f9e3c87ac17bda8b39e52a6800cc73b90de22b1816ee}
+- id: marketplace-description-warning
+  text: "claude plugin validate warns when a marketplace has no description, and metadata.description is another place for it."
+  step: marketplace
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-marketplace-reference, locator: "md:L67", quote_sha256: df0b45d49af29995d8e5341900a86ee0c1d6a09a40da6d136a965cbff3c6039b}
+    - {source: cc-marketplace-reference, locator: "md:L69", quote_sha256: 388acea1c76d48d7a95aec309e39ef3f56818f3321bd3b05862200ee28ef3bec}
+- id: entry-name-and-source
+  text: "Each plugin entry in a Claude Code marketplace needs a name and a source."
+  step: marketplace
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-marketplace-reference, locator: "md:L77", quote_sha256: 1934af8fb5d979be4b8c337883da88a7561facdebeedc004e5ab19e19edb2e1c}
+- id: sources-from-marketplace-root
+  text: "Relative plugin sources resolve from the marketplace root, the folder that holds .claude-plugin/, not from .claude-plugin/ itself."
+  step: marketplace
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-marketplace-reference, locator: "md:L33", quote_sha256: f00c9b47f0bb3399485aa5cc2bda77a51c0fe57084e63d8bf6a63211a530050b}
+- id: relative-source-form
+  text: "A relative plugin source must start with ./, and a path containing .. fails validation."
+  step: marketplace
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-marketplace-reference, locator: "md:L140", quote_sha256: a34ffc7dc74e10b4f09a21e7ed1164d498e3db708fb80c2335b8d79059476014}
+    - {source: cc-marketplace-reference, locator: "md:L163", quote_sha256: 5429c0b27b5ee54060f0d6c6da6da98b9edbcf22fd6eaeb14d74d5d5ae8c8077}
+- id: reserved-marketplace-names
+  text: "Official marketplace names such as claude-plugins-official are reserved, and names starting with claudeai- are kept for marketplaces hosted on claude.ai."
+  step: marketplace
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-marketplace-reference, locator: "md:L43", quote_sha256: 138c6c2514cfd6e269a6b2efb3306595e90a6f30c683b7c079eba5480867579f}
+    - {source: cc-marketplace-reference, locator: "md:L50", quote_sha256: f4ff4c61c8fa220e2bd97aa3e52b25520fe5bcffbaa748d9aed8ce9e9ad418a0}
+- id: codex-entry-policy
+  text: "OpenAI's documentation says to always include policy.installation, policy.authentication and category on each plugin entry."
+  step: marketplace
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-package-plugin, locator: "md:L467-L468", quote_sha256: f13ebfc11373139c3b6a170665b90d92bbf971e0cb0313ebd013e53fc6116685}
+- id: codex-installation-values
+  text: "policy.installation takes values such as AVAILABLE, INSTALLED_BY_DEFAULT or NOT_AVAILABLE."
+  step: marketplace
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-package-plugin, locator: "md:L469-L470", quote_sha256: 896d9b96547f9746cba372811f265bd797808f3dfb9b830a5999b8ea61b66d3f}
+- id: codex-source-path
+  text: "In a Codex marketplace, source.path is relative to the marketplace root, starts with ./ and stays inside that root."
+  step: marketplace
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-package-plugin, locator: "md:L463-L464", quote_sha256: 312a55f0b377827e727ea4c803370cc91f501c687cd96b25a5466c07d3f1b08d}
+- id: openai-example-entry
+  text: "OpenAI's example marketplace entry has a local source at ./plugins/my-plugin, installation AVAILABLE, authentication ON_INSTALL and category Productivity."
+  step: marketplace
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-package-plugin, locator: "md:L426-L437", quote_sha256: c15857a0612ced45eb7f5eab18eab2d2c1846aa4835fb00ccfe252e6493781ce}
+- id: codex-skips-unresolved
+  text: "If Codex cannot resolve an entry's source, it skips that plugin instead of failing the whole marketplace."
+  step: marketplace
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-package-plugin, locator: "md:L501-L503", quote_sha256: e0a8c7a4479f6edc84d14d9ae554e7c1c83ccdd19c83faaecac97d8db0d34b6a}
+- id: hopper-two-marketplaces
+  text: "Hopper's build writes one marketplace file for Claude Code at .claude-plugin/marketplace.json and another for Codex and ChatGPT at .agents/plugins/marketplace.json."
+  step: marketplace
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-plugin-output, locator: "ts:L141", quote_sha256: 49411e69af1b66c4c160743b8f5bc8d608f574b66a79d05d76201e1a3223f313}
+    - {source: guides-plugin-output, locator: "ts:L144", quote_sha256: 6c98a72ca26f6d3e2e6da01313529118beaf9c56b9db5b5c859d4b01f021de3d}
+- id: hopper-codex-entry
+  text: "Hopper's Codex marketplace file gives the display name Hopper Guides, and its entry has a local source at ./plugins/hopper-guides, installation AVAILABLE, authentication ON_INSTALL and category Developer Tools."
+  step: marketplace
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-plugin-output, locator: "ts:L144", quote_sha256: 6c98a72ca26f6d3e2e6da01313529118beaf9c56b9db5b5c859d4b01f021de3d}
+- id: hopper-entry-no-policy
+  text: "At the public repository's third commit (2026-12-07), Hopper's Codex marketplace entry named a source and a description, with no policy or category."
+  step: marketplace
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: hopper-plugin-codex-marketplace, locator: "json:L9-L15", quote_sha256: 7126f4b3f99ccec11b5930efda18c9fbda290150e77a32f308533d1b9e34f320}
+- id: hopper-old-entry-found
+  text: "check_plugin reports policy and category missing from Hopper's Codex marketplace entry as it was at the public repository's third commit."
+  step: marketplace
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-check-plugin-test, locator: "ts:L31", quote_sha256: 464ea01b47c6a79d46df5bef59e31ee92afb5537bc14ff54565aa69bdff6c7b8}
+    - {source: guides-check-plugin-test, locator: "ts:L36", quote_sha256: 11cccd44999df911bd4bd6ede06c41fe282371f092a78a2c6fec6851736b1918}
+- id: unchanged-version-keeps-old-copy
+  text: "If plugin.json sets a version and later commits do not change it, claude plugin update reports the plugin as already at the latest version and people keep the old copy."
+  step: version
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-publish-plugin, locator: "md:L44", quote_sha256: e9803e606e9da9419ffb6ad5f5bcc9ce58a3746a7c00b4b5b9c2a37e8bcfddfa}
+- id: raise-or-leave-out
+  text: "Claude Code's documentation says to either raise version on every release or leave it out in a git-hosted marketplace so the commit SHA is used."
+  step: version
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-publish-plugin, locator: "md:L44", quote_sha256: e9803e606e9da9419ffb6ad5f5bcc9ce58a3746a7c00b4b5b9c2a37e8bcfddfa}
+- id: version-not-semver
+  text: "Claude Code does not check version against semver; setting it pins the plugin to that version until it changes."
+  step: version
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-manifest-reference, locator: "md:L189", quote_sha256: 7f541dba1b86d49600210156b96dbb08c7f39ffe283f566cd8dde75f98230823}
+- id: manifest-version-wins
+  text: "When plugin.json and the marketplace entry both set version, plugin.json wins and claude plugin validate warns."
+  step: version
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-marketplace-reference, locator: "md:L88", quote_sha256: c6a11e510db5414bca544041961db8303e8833899dede533358a9ed923ef2f05}
+- id: tag-for-ranges
+  text: "Tag a release in git when other plugins declare a version range on yours, because those ranges resolve against tags."
+  step: version
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-publish-plugin, locator: "md:L170", quote_sha256: 91d52d76323ef82971de19c1be5bf74e7ce20f280ab9bf1cf77e095365c1c67e}
+- id: openai-explicit-semver
+  text: "For OpenAI submission and updates, use an explicit semantic version."
+  step: version
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-plugin-submission, locator: "md:L572", quote_sha256: 8102106eda4bda61a12943fd848ff96ca2b594dbe920852b9d58d4672d0038d4}
+- id: install-by-name
+  text: "People install, enable and configure a plugin by name@marketplace, so a renamed plugin is a different plugin to every existing install."
+  step: version
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-publish-plugin, locator: "md:L40", quote_sha256: 4cedd0e369bfc8a3e009f74ba4ee84a9ef975d73320849aa7df16683e8bb41b0}
+- id: never-rename
+  text: "A published plugin's name never changes: a renames entry in the marketplace moves existing installs, and displayName changes the label."
+  step: version
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-publish-plugin, locator: "md:L196", quote_sha256: 8916b0b26d6486bd512b4ee6c771b8575d8f898e3bbc1b91018258ebb6f05611}
+- id: hopper-first-version
+  text: "Hopper's plugin.json said version 0.1.0 at the public repository's first commit, with homepage https://guides.hopperlabs.ai/agents."
+  step: version
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: hopper-plugin-manifest-first, locator: "json:L1-L9", quote_sha256: e073bebc2742b4bff203d9bab0d90943bd5877e9aa75607f21963776a0a63959}
+- id: hopper-version-not-raised
+  text: "Across the public repository's first three commits, Hopper's plugin.json changed its homepage twice and stayed at version 0.1.0."
+  step: version
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: hopper-plugin-manifest-first, locator: "json:L1-L9", quote_sha256: e073bebc2742b4bff203d9bab0d90943bd5877e9aa75607f21963776a0a63959}
+    - {source: hopper-plugin-manifest-second, locator: "json:L1-L9", quote_sha256: e3d95340559e151caa3637eaf8629648f93bfb23ab5e6a5fa90a0274272a098f}
+    - {source: hopper-plugin-manifest, locator: "json:L1-L9", quote_sha256: 0d5401045eeeb00d001a6653ed4b79d77fd74d08741b75b222d5e540a02625ef}
+- id: hopper-version-from-package
+  text: "Hopper's build makes the plugin's version from the guides repository's package.json version and a fingerprint of everything the plugin root holds, so a change to a skill, the connector entry, the plugin's README or the manifest gives a new version, and nothing else does."
+  step: version
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-plugin-output, locator: "ts:L124-L127", quote_sha256: d78f109d079063065f85a5baf6d78ffa76993c141f376f21430891d72d6b1a91}
+    - {source: guides-plugin-output, locator: "ts:L137", quote_sha256: d878877dfa670b2c590245aec04d3544486cfa6ccf6386b0c85ae89162425063}
+    - {source: guides-open-edition, locator: "ts:L178", quote_sha256: 8236786179c7f89553a8f3969795d48b1c1df643bafa2ea7e87e5b18f10187aa}
+    - {source: guides-check-plugin-test, locator: "ts:L110", quote_sha256: 1268222f18ea81c556c012cb27f1c44cc299edc4b38a209208e4e293f44da6c6}
+- id: plugin-dir-one-session
+  text: "--plugin-dir loads a plugin for one session without installing it."
+  step: test
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-create-plugin, locator: "md:L39", quote_sha256: fa3fea15c974ddf02c30203909a62f8781717360d4350d9598bbc8bac41f0a09}
+    - {source: cc-create-plugin, locator: "md:L116", quote_sha256: f715a66621432061f728d5603dc6d5628c024a799e306910561f4e138b7429fe}
+- id: reload-plugins
+  text: "After editing a plugin's files during a session, /reload-plugins loads the changes."
+  step: test
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-create-plugin, locator: "md:L178", quote_sha256: e2d8ca65ac5932a7dcb01f358f06bf8f633507622f9beb92b4e30c4d2f97156c}
+- id: test-from-local-marketplace
+  text: "To test a plugin as people get it, add a local marketplace with claude plugin marketplace add, install the plugin from it and start a session."
+  step: test
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-publish-plugin, locator: "md:L55", quote_sha256: 5642643113d93e45ebd037633fa2c3fe8fc0398f26c20ab4320361afc4825e29}
+- id: codex-marketplace-add
+  text: "codex plugin marketplace add adds and tracks a marketplace from GitHub shorthand, a Git URL or a local folder."
+  step: test
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-package-plugin, locator: "md:L184-L199", quote_sha256: eab9374258b21f1d6fa88a91db3abb69ca6aa76952cec4de9e894651fa537294}
+- id: test-in-chatgpt-desktop
+  text: "OpenAI's documentation says to install and test a local plugin with the ChatGPT desktop app."
+  step: test
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-package-plugin, locator: "md:L184-L186", quote_sha256: 4f2bbd08f39000d770a1b6d13702631466bf894a2cd8f0ae2c989757a39ca809}
+- id: codex-cli-plugins
+  text: "In Codex CLI, /plugins opens the plugin browser, and a new session is needed before an installed plugin's skills or tools are used."
+  step: test
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-plugins, locator: "md:L54-L56", quote_sha256: 06f6cc75ffda8e6948d030bf3abd426c3bae5ef2acf7339d4997d367dc44ea9a}
+- id: codex-ide-no-plugins
+  text: "The Codex IDE extension does not support plugins."
+  step: test
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-plugins, locator: "md:L17-L18", quote_sha256: a91bdcc797f334fa107dfdca6ad5c0e8b3b8a751ed49dcec0d79e5342491af0c}
+- id: chatgpt-loads-cache
+  text: "ChatGPT installs plugins into ~/.codex/plugins/cache and loads the installed copy, with local as the version of a local plugin."
+  step: test
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-package-plugin, locator: "md:L544-L548", quote_sha256: 8a2edf43bb37f372fc8e385c4415ab4a169dde331d7ded17f3f68cb0a0974ca2}
+- id: eval-with-and-without
+  text: "claude plugin eval runs test cases with and without the plugin and scores the difference."
+  step: test
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-create-plugin, locator: "md:L285", quote_sha256: 9257db9978021fa15aaa219a411b2abff948c3dcd73da88c7f20b6817230894c}
+- id: eval-delta
+  text: "Each eval case's runs are repeated with no plugin loaded, giving WITH and W/OUT scores whose difference, Δ, is what the plugin contributed."
+  step: test
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-plugin-evals, locator: "md:L50", quote_sha256: 073f7cf5537156a0724933fbea8a82fa5409ab6daa296d93c6f7c02a86870a1b}
+- id: eval-three-runs
+  text: "Each eval case runs three times by default."
+  step: test
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-plugin-evals, locator: "md:L44", quote_sha256: b84dd7036c4f42f0cc512e639f99ea96b6aa2b701d85acdeced1fb949d25ed42}
+- id: evals-folder
+  text: "An eval suite lives in an evals/ folder inside the plugin, with one subfolder per case."
+  step: test
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-plugin-evals, locator: "md:L36", quote_sha256: 0e7e945f4014a76024284edaa63ab3085ab4825b9905d8ffb6f7b7afde993395}
+- id: delta-near-zero
+  text: "A Δ near zero with the case's tool_used: Skill grader failing means Claude is not choosing the skill, and the fix is the skill's description."
+  step: test
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-plugin-evals, locator: "md:L111", quote_sha256: 6b7ab5a318afe29b0c86495d6572ec657763583fe68f8f15ce45a7921e6f436d}
+- id: hopper-plugin-is-built
+  text: "Hopper's plugin is built from the published guides into a folder outside the guides repository, which is pushed to the public repository, and the same guides give the same bytes."
+  step: build
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: guides-plugin-output, locator: "ts:L1-L3", quote_sha256: 7486a9236e5a08a7dde3bc8548bda14b726a67a6924b0830ae8aad66e8174bfa}
+- id: hopper-edition-from-one-commit
+  text: "Hopper's public repository is written from one commit of the guides repository after each release, reading only what that commit holds and never the working tree, and is never edited there."
+  step: build
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-open-edition, locator: "ts:L1-L4", quote_sha256: eadea29bb4e850752c2e6e0be164d4ad0b3933c09a03417298eed7582cbcaff4}
+- id: hopper-build-writes
+  text: "Hopper's build copies each guide's SKILL.md into the plugin's skills folder and writes plugin.json, .mcp.json, the plugin's README.md and both marketplace files itself."
+  step: build
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-plugin-output, locator: "ts:L132", quote_sha256: 3de4bf0e86affd22c52447a444527fc4291e4f09ce416be8ef2687b14704b9c3}
+    - {source: guides-plugin-output, locator: "ts:L133", quote_sha256: 668b1807cc089d82b27fdeffffe93139d998e236591b8c283122c73ae2adfb7a}
+    - {source: guides-plugin-output, locator: "ts:L134", quote_sha256: 5f555664e2a91709bc1ebaab5286290a65fb908981f8dfa152ba63fd068013ea}
+    - {source: guides-plugin-output, locator: "ts:L140", quote_sha256: 96f3cc569ab582290f8bc6f6ee4102de3c0156907e2862dab88b23d435c089ef}
+    - {source: guides-plugin-output, locator: "ts:L141", quote_sha256: 49411e69af1b66c4c160743b8f5bc8d608f574b66a79d05d76201e1a3223f313}
+    - {source: guides-plugin-output, locator: "ts:L144", quote_sha256: 6c98a72ca26f6d3e2e6da01313529118beaf9c56b9db5b5c859d4b01f021de3d}
+- id: hopper-build-lock
+  text: "Hopper's build writes skills.lock.json with the SHA-256 of every file it wrote."
+  step: build
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-plugin-output, locator: "ts:L147", quote_sha256: f4e1e35f8fae51827d0c208910b6e83d413cea1268f4117844c289445555f15e}
+- id: hopper-build-replaces
+  text: "Hopper's build replaces everything it owns in the output folder and leaves the .git folder alone."
+  step: build
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-plugin-output, locator: "ts:L151-L154", quote_sha256: 52366788f9fc7eecce6f8099ab6212a4950e0fed9020e74a6ecbd7e5d8f11a3a}
+- id: hopper-readme-do-not-edit
+  text: "The public repository's README names the commit its build was made from, says manifest.json lists every file with its SHA-256, and says not to edit it there."
+  step: build
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: hopper-plugin-readme, locator: "md:L81", quote_sha256: 5134e8626a404c02c5abf4bdc87bc7aaf77f4d88fa14fed2c42ed12dd17d84d3}
+- id: marketplace-publishes
+  text: "A marketplace file in a git repository publishes the plugin, with no submission form."
+  step: publish
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-publish-plugin, locator: "md:L83", quote_sha256: 537f505d7fa2888d82cd77d7f00ad036e19983c478dfcdbce723e605ecf72c36}
+- id: hopper-claude-install
+  text: "Hopper's README installs its plugin in Claude Code with claude plugin marketplace add hopperlabs-ai-opensource/hopper-guides, then claude plugin install hopper-guides@hopper-guides."
+  step: publish
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: hopper-plugin-readme, locator: "md:L55-L58", quote_sha256: 2a644ca51f8122e843b6ad606b7a99d91b3bf7fa0fdb2ee557b885ff10c9416e}
+- id: codex-add-then-browse
+  text: "Codex users add a marketplace with codex plugin marketplace add and install from it in the /plugins browser."
+  step: publish
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-package-plugin, locator: "md:L184-L192", quote_sha256: 4d12104657c13e97713982bf135cf3b81f7414939f16d9519d03db035a435f4a}
+    - {source: codex-plugins, locator: "md:L54-L56", quote_sha256: 06f6cc75ffda8e6948d030bf3abd426c3bae5ef2acf7339d4997d367dc44ea9a}
+- id: validate-strict-before-publish
+  text: "Before publishing, run claude plugin validate --strict; a clean run prints Validation passed."
+  step: publish
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-publish-plugin, locator: "md:L48", quote_sha256: b874c225ce22032697c910968065fdaa4fc2c57e9514a34101c117a6de4c12fb}
+- id: metadata-and-readme
+  text: "Before publishing, set description, author, homepage and repository in plugin.json, and add a README.md at the plugin root."
+  step: publish
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-publish-plugin, locator: "md:L62", quote_sha256: 2c807a3caa7828423e4b13b2c5e435d6f0c8142af57c5f5c096e542918d044b7}
+- id: hopper-readme-in-plugin
+  text: "Hopper's build writes a README.md at the plugin root, plugins/hopper-guides, as well as the README at the repository root."
+  step: publish
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: guides-plugin-output, locator: "ts:L100", quote_sha256: 552cb053ecd1df29ed39b2d60bda5de2355cb70a3b80919d85b37098707272a4}
+    - {source: guides-plugin-output, locator: "ts:L134", quote_sha256: 5f555664e2a91709bc1ebaab5286290a65fb908981f8dfa152ba63fd068013ea}
+    - {source: guides-plugin-output, locator: "ts:L146", quote_sha256: e5e8be39c31dcc62173ed2108e82443f050ec7efb7afb2aabeb47ffbc3612a3c}
+- id: anthropic-directory
+  text: "Anthropic's directory reaches people on claude.ai, in Cowork and in Claude Code from one listing, submitted from the developer portal."
+  step: publish
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-publish-plugin, locator: "md:L127", quote_sha256: 88de31256317927f46e4a74e8865f0011bb8998a1a7d216d6cdebaa9afd4ad13}
+- id: directory-needs-paid-plan
+  text: "Submitting to Anthropic's directory requires a paid claude.ai plan."
+  step: publish
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-publish-plugin, locator: "md:L135", quote_sha256: 3de0a6961c6183d479f350f06084ac5f9b10d641b0bf02c4da3c300ab6cdfcad}
+- id: one-openai-directory
+  text: "ChatGPT and Codex share one universal plugin directory, so a public plugin can be found from either product."
+  step: publish
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-plugin-architecture, locator: "md:L16-L19", quote_sha256: 2a9a6c2686e43200486a508c21cb5433ee61807558705c27a70e5efae550aa8c}
+- id: approvals-do-not-transfer
+  text: "Claude marketplace listings and approvals do not transfer to OpenAI."
+  step: publish
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-submit-claude-plugin, locator: "md:L14-L16", quote_sha256: 53e58ef6c9b1a2d3280d3dd17dd5810d1be6e5542b0181494a53b17e01d2961b}
+- id: claude-archive-for-openai
+  text: "A Claude plugin archive sent to OpenAI needs .claude-plugin/plugin.json with a non-empty description and at least one skill at skills/<name>/SKILL.md."
+  step: publish
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-submit-claude-plugin, locator: "md:L44-L46", quote_sha256: 25074b7952322922b9f306886bfdcd6f064399e1f87bf0eaf5e95724f9602323}
+- id: portal-converts-manifest
+  text: "OpenAI's portal converts .claude-plugin/plugin.json to .codex-plugin/plugin.json."
+  step: publish
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-submit-claude-plugin, locator: "md:L39", quote_sha256: d5aca5edc419755011c5e82f90c5ece542c0e89fb81c347490aeb847aeee46c1}
+- id: hooks-not-in-directory
+  text: "Plugins with lifecycle hooks are not eligible for OpenAI's public plugin directory."
+  step: publish
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-package-plugin, locator: "md:L677-L679", quote_sha256: 72a7a6661b29ce59f83cfaefd5c1141fa97a4b28ba69960861882e5ced3143e7}

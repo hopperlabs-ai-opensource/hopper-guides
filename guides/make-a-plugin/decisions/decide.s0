@@ -1,0 +1,17 @@
+// Make a plugin, or keep the parts separate. Serves the playbook step `decide` (step-kind:decision).
+// Skills, subagents, hooks and MCP servers work on their own; a plugin packages several as one unit, to share them,
+// install them in many projects or release them in versions.
+system MakeAPlugin version "1.0.0";
+input parts_made: Number;
+input parts_used_together: Bool;
+input will_share: Bool;
+input many_projects: Bool;
+input versioned_releases: Bool;
+enum Verdict { "make-a-plugin", "keep-the-parts-separate", "make-the-parts-first" };
+let has_parts: Bool = gte(parts_made, 1);
+let several_together: Bool = all(gte(parts_made, 2), parts_used_together);
+let reason: Bool = any(several_together, will_share, many_projects, versioned_releases);
+let package: Bool = all(has_parts, reason);
+let verdict: Verdict = if(not(has_parts), variant("Verdict", "make-the-parts-first"), if(package, variant("Verdict", "make-a-plugin"), variant("Verdict", "keep-the-parts-separate")));
+output decision = verdict;
+output make_plugin = package;

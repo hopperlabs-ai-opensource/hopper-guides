@@ -1,0 +1,22 @@
+# A worked example: Hopper's own plugin as hopperlabs-ai-opensource/hopper-guides held it on 2026-12-07 (commit a32c4c6).
+# The same marketplace file was written for Claude Code and for Codex, and the Codex entry has no policy or category.
+# The build has written a Codex file of its own since that day; these are the bytes from before.
+id: check-plugin
+task_id: check-plugin
+inputs:
+  files:
+    .claude-plugin/marketplace.json: "{\n  \"name\": \"hopper-guides\",\n  \"owner\": {\n    \"name\": \"HopperLabs\"\n  },\n  \"metadata\": {\n    \"description\": \"Six guides on making your product usable by AI agents, each with its skill, and one connector with the tools that check your work.\"\n  },\n  \"plugins\": [\n    {\n      \"name\": \"hopper-guides\",\n      \"source\": \"./plugins/hopper-guides\",\n      \"description\": \"Six guides on making your product usable by AI agents, each with its skill, and one connector with the tools that check your work.\"\n    }\n  ]\n}\n"
+    .agents/plugins/marketplace.json: "{\n  \"name\": \"hopper-guides\",\n  \"owner\": {\n    \"name\": \"HopperLabs\"\n  },\n  \"metadata\": {\n    \"description\": \"Six guides on making your product usable by AI agents, each with its skill, and one connector with the tools that check your work.\"\n  },\n  \"plugins\": [\n    {\n      \"name\": \"hopper-guides\",\n      \"source\": \"./plugins/hopper-guides\",\n      \"description\": \"Six guides on making your product usable by AI agents, each with its skill, and one connector with the tools that check your work.\"\n    }\n  ]\n}\n"
+    plugins/hopper-guides/.claude-plugin/plugin.json: "{\n  \"name\": \"hopper-guides\",\n  \"version\": \"0.1.0\",\n  \"description\": \"Six guides on making your product usable by AI agents, each with its skill, and one connector with the tools that check your work.\",\n  \"author\": {\n    \"name\": \"HopperLabs\"\n  },\n  \"homepage\": \"https://makeaguide.guides.hopperlabs.ai/agents\"\n}\n"
+    plugins/hopper-guides/.mcp.json: "{\n  \"mcpServers\": {\n    \"hopper-guides\": {\n      \"type\": \"http\",\n      \"url\": \"https://app.guides.hopperlabs.ai/api/mcp\"\n    }\n  }\n}\n"
+  other_paths:
+    - README.md
+    - plugins/hopper-guides/skills/hopper-write-a-skill/SKILL.md
+expected:
+  fields: [ready, clients, plugins, findings, next]
+  values: {ready: false, files_checked: 4}
+  assertions:
+    - {path: "/findings", operator: some_object_contains, value: {file: .agents/plugins/marketplace.json, rule: policy_missing}}
+    - {path: "/findings", operator: some_object_contains, value: {file: .agents/plugins/marketplace.json, rule: category_missing}}
+    - {path: "/findings", operator: some_object_contains, value: {rule: readme_missing}}
+execution: {status: not_run}

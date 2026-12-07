@@ -4,25 +4,96 @@
     "title": "Model Context Protocol specification 2026-07-28, changelog",
     "publisher": "modelcontextprotocol.io",
     "url": "https://modelcontextprotocol.io/specification/2026-07-28/changelog.md",
-    "type": "specification",
+    "type": "documentation",
     "final_url": "https://modelcontextprotocol.io/specification/2026-07-28/changelog.md",
-    "retrieved_at": "2026-12-06T10:32:53.812Z",
+    "retrieved_at": "2026-12-07T09:33:14Z",
     "sha256": "fd286a50738078eb7d8a815b13a547eaa430e4abb517d3989bb25983466da37a",
     "content_type": "text/markdown",
     "byte_length": 12546,
-    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
+    "sha256_scope": "The exact bytes the Official Documentation graph captured (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms), the same bytes the address served then. This observation does not date or attest any legal rule.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "mcp",
+      "set": "revision-2026-07-28",
+      "page": "https://modelcontextprotocol.io/specification/2026-07-28/changelog",
+      "capture_digest": "sha256:fd286a50738078eb7d8a815b13a547eaa430e4abb517d3989bb25983466da37a",
+      "captured_at": "2026-12-07T09:33:14Z"
+    }
   },
   {
     "id": "mcp-tools",
     "title": "Model Context Protocol specification 2026-07-28, tools",
     "publisher": "modelcontextprotocol.io",
     "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md",
-    "type": "specification",
+    "type": "documentation",
     "final_url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md",
-    "retrieved_at": "2026-12-06T10:32:53.837Z",
+    "retrieved_at": "2026-12-07T09:33:24Z",
     "sha256": "e4fcffe263254cb7cc6b95854436091a541e77ea88cd53431ab26f9e2429f9b7",
     "content_type": "text/markdown",
     "byte_length": 25089,
+    "sha256_scope": "The exact bytes the Official Documentation graph captured (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms), the same bytes the address served then. This observation does not date or attest any legal rule.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "mcp",
+      "set": "revision-2026-07-28",
+      "page": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+      "capture_digest": "sha256:e4fcffe263254cb7cc6b95854436091a541e77ea88cd53431ab26f9e2429f9b7",
+      "captured_at": "2026-12-07T09:33:24Z"
+    }
+  },
+  {
+    "id": "mcp-streamable-http",
+    "title": "Model Context Protocol specification 2026-07-28, Streamable HTTP",
+    "publisher": "modelcontextprotocol.io",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http.md",
+    "type": "documentation",
+    "final_url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http.md",
+    "retrieved_at": "2026-12-07T09:33:11Z",
+    "sha256": "30ca2d07f890ed66bede3cf6703af5169fe3fa86fb8e06c602c001bd743ce798",
+    "content_type": "text/markdown",
+    "byte_length": 31362,
+    "sha256_scope": "The exact bytes the Official Documentation graph captured (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms), the same bytes the address served then. This observation does not date or attest any legal rule.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "mcp",
+      "set": "revision-2026-07-28",
+      "page": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http",
+      "capture_digest": "sha256:30ca2d07f890ed66bede3cf6703af5169fe3fa86fb8e06c602c001bd743ce798",
+      "captured_at": "2026-12-07T09:33:11Z"
+    }
+  },
+  {
+    "id": "mcp-schema",
+    "title": "Model Context Protocol specification 2026-07-28, schema reference",
+    "publisher": "modelcontextprotocol.io",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/schema.md",
+    "type": "documentation",
+    "final_url": "https://modelcontextprotocol.io/specification/2026-07-28/schema.md",
+    "retrieved_at": "2026-12-07T09:33:18Z",
+    "sha256": "df0480d13643610b23d5b13d5df4d4996630d947b7674f97ee472ce7294da226",
+    "content_type": "text/markdown",
+    "byte_length": 216694,
+    "sha256_scope": "The exact bytes the Official Documentation graph captured (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms), the same bytes the address served then. This observation does not date or attest any legal rule.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "mcp",
+      "set": "revision-2026-07-28",
+      "page": "https://modelcontextprotocol.io/specification/2026-07-28/schema",
+      "capture_digest": "sha256:df0480d13643610b23d5b13d5df4d4996630d947b7674f97ee472ce7294da226",
+      "captured_at": "2026-12-07T09:33:18Z"
+    }
+  },
+  {
+    "id": "sdk-http",
+    "title": "MCP TypeScript SDK, serving over HTTP",
+    "publisher": "modelcontextprotocol/typescript-sdk",
+    "url": "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/docs/serving/http.md",
+    "type": "documentation",
+    "final_url": "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/docs/serving/http.md",
+    "retrieved_at": "2026-12-06T10:32:53.757Z",
+    "sha256": "05d2e81f2fed3bc6b1ca6bde531697b8bb74d1c2ef2394c5560167cd6187801b",
+    "content_type": "text/plain",
+    "byte_length": 8293,
     "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
   },
   {
@@ -39,19 +110,6 @@
     "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
   },
   {
-    "id": "sdk-http",
-    "title": "MCP TypeScript SDK, serving over HTTP",
-    "publisher": "modelcontextprotocol/typescript-sdk",
-    "url": "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/docs/serving/http.md",
-    "type": "documentation",
-    "final_url": "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/docs/serving/http.md",
-    "retrieved_at": "2026-12-06T10:32:53.757Z",
-    "sha256": "05d2e81f2fed3bc6b1ca6bde531697b8bb74d1c2ef2394c5560167cd6187801b",
-    "content_type": "text/plain",
-    "byte_length": 8293,
-    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
-  },
-  {
     "id": "sdk-legacy-clients",
     "title": "MCP TypeScript SDK, serving legacy clients",
     "publisher": "modelcontextprotocol/typescript-sdk",
@@ -65,17 +123,94 @@
     "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
   },
   {
+    "id": "guides-connector-package",
+    "title": "This site's connector: package.json",
+    "publisher": "HopperLabs",
+    "url": "https://github.com/hopperlabs-ai-public-site/hopperlabs-experience-guides/blob/8864d68206ae2118a2850270fba59a2c6764ae91/hopperlabs-experience-guides-connector/package.json",
+    "type": "repository-file",
+    "repository": "hopperlabs-ai-public-site/hopperlabs-experience-guides",
+    "commit": "8864d68206ae2118a2850270fba59a2c6764ae91",
+    "path": "hopperlabs-experience-guides-connector/package.json",
+    "access": "private repository: readers outside HopperLabs cannot open the address",
+    "retrieved_at": "2026-12-07T10:29:01Z",
+    "sha256": "19a121088a4b85450650f94a808de1d90e417faf16854c17ed13f2f1def7ccf5",
+    "content_type": "application/json",
+    "byte_length": 195,
+    "sha256_scope": "The exact bytes of the file at that commit (git show <commit>:<path>). This observation does not date or attest any legal rule."
+  },
+  {
+    "id": "guides-agent-doors",
+    "title": "This site's setup lines: agent-doors.ts",
+    "publisher": "HopperLabs",
+    "url": "https://github.com/hopperlabs-ai-public-site/hopperlabs-experience-guides/blob/7bbb1a316088120d09778b725de1a9b2eea9a7ab/hopperlabs-experience-guides-site/src/agent-doors.ts",
+    "type": "repository-file",
+    "repository": "hopperlabs-ai-public-site/hopperlabs-experience-guides",
+    "commit": "7bbb1a316088120d09778b725de1a9b2eea9a7ab",
+    "path": "hopperlabs-experience-guides-site/src/agent-doors.ts",
+    "access": "private repository: readers outside HopperLabs cannot open the address",
+    "retrieved_at": "2026-12-07T12:00:00.000Z",
+    "sha256": "eaeb44ff8b4ff5919fc3b4204bd4b948a214e7a8cb25b42bd297ad61b694d1e4",
+    "content_type": "text/plain",
+    "byte_length": 6287,
+    "sha256_scope": "The exact bytes of the file at that commit (git show <commit>:<path>). This observation does not date or attest any legal rule."
+  },
+  {
+    "id": "guides-connector-setup",
+    "title": "This site's connector: the connector_setup tool",
+    "publisher": "HopperLabs",
+    "url": "https://github.com/hopperlabs-ai-public-site/hopperlabs-experience-guides/blob/7bbb1a316088120d09778b725de1a9b2eea9a7ab/hopperlabs-experience-guides-connector/src/tools/connector-setup.ts",
+    "type": "repository-file",
+    "repository": "hopperlabs-ai-public-site/hopperlabs-experience-guides",
+    "commit": "7bbb1a316088120d09778b725de1a9b2eea9a7ab",
+    "path": "hopperlabs-experience-guides-connector/src/tools/connector-setup.ts",
+    "access": "private repository: readers outside HopperLabs cannot open the address",
+    "retrieved_at": "2026-12-07T12:00:00.000Z",
+    "sha256": "15303f3efb7771dc717826155cde340410d0c6a5a77f2ebdfcff3c92a979019e",
+    "content_type": "text/plain",
+    "byte_length": 4313,
+    "sha256_scope": "The exact bytes of the file at that commit (git show <commit>:<path>). This observation does not date or attest any legal rule."
+  },
+  {
+    "id": "openai-plan-tools",
+    "title": "OpenAI apps, define tools",
+    "publisher": "developers.openai.com",
+    "url": "https://developers.openai.com/plugins/plan/tools.md",
+    "type": "documentation",
+    "final_url": "https://developers.openai.com/plugins/plan/tools.md",
+    "retrieved_at": "2026-12-07T09:33:50Z",
+    "sha256": "c0cb4c691004aeddd3c624d508ee858278e3616fbac878d8ce80f45d45f0557a",
+    "content_type": "text/markdown",
+    "byte_length": 4643,
+    "sha256_scope": "The exact bytes the Official Documentation graph captured (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms), the same bytes the address served then. This observation does not date or attest any legal rule.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "openai",
+      "set": "plugins",
+      "page": "https://developers.openai.com/plugins/plan/tools",
+      "capture_digest": "sha256:c0cb4c691004aeddd3c624d508ee858278e3616fbac878d8ce80f45d45f0557a",
+      "captured_at": "2026-12-07T09:33:50Z"
+    }
+  },
+  {
     "id": "claude-code-mcp",
     "title": "Claude Code, connecting to MCP servers",
     "publisher": "code.claude.com",
     "url": "https://code.claude.com/docs/en/mcp.md",
     "type": "documentation",
     "final_url": "https://code.claude.com/docs/en/mcp.md",
-    "retrieved_at": "2026-12-06T10:32:53.790Z",
-    "sha256": "6c49c6d48f5e5e07051968231c9526958f75428cca8d217b4a4fb5279d90ae1f",
+    "retrieved_at": "2026-12-07T09:35:06Z",
+    "sha256": "1e0841ccf9f112aaccdc839104b9c7055b4c5eadae8b1f58f48c969808e62338",
     "content_type": "text/markdown",
-    "byte_length": 188913,
-    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
+    "byte_length": 191097,
+    "sha256_scope": "The exact bytes the Official Documentation graph captured (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms), the same bytes the address served then. This observation does not date or attest any legal rule.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "anthropic",
+      "set": "claude-code",
+      "page": "https://code.claude.com/docs/en/mcp",
+      "capture_digest": "sha256:1e0841ccf9f112aaccdc839104b9c7055b4c5eadae8b1f58f48c969808e62338",
+      "captured_at": "2026-12-07T09:35:06Z"
+    }
   },
   {
     "id": "claude-custom-connector",
@@ -94,14 +229,22 @@
     "id": "codex-mcp",
     "title": "Codex, Model Context Protocol",
     "publisher": "learn.chatgpt.com",
-    "url": "https://learn.chatgpt.com/docs/extend/mcp.md?surface=cli",
+    "url": "https://learn.chatgpt.com/docs/extend/mcp.md",
     "type": "documentation",
-    "final_url": "https://learn.chatgpt.com/docs/extend/mcp.md?surface=cli",
-    "retrieved_at": "2026-12-06T10:32:53.837Z",
-    "sha256": "12266629489c323c218c3b360db305144863b901b80b4e70b53924825ecc56e4",
+    "final_url": "https://learn.chatgpt.com/docs/extend/mcp.md",
+    "retrieved_at": "2026-12-07T09:33:11Z",
+    "sha256": "6dc94692c76541d27e25c874cfe33b7bd9370c950880bbb0ec6b507de725f24c",
     "content_type": "text/markdown",
-    "byte_length": 28321,
-    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
+    "byte_length": 31950,
+    "sha256_scope": "The exact bytes the Official Documentation graph captured (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms), the same bytes the address served then. This observation does not date or attest any legal rule.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "openai",
+      "set": "codex",
+      "page": "https://learn.chatgpt.com/docs/extend/mcp",
+      "capture_digest": "sha256:6dc94692c76541d27e25c874cfe33b7bd9370c950880bbb0ec6b507de725f24c",
+      "captured_at": "2026-12-07T09:33:11Z"
+    }
   },
   {
     "id": "gemini-cli-mcp",
@@ -123,11 +266,61 @@
     "url": "https://developers.openai.com/plugins/deploy/connect-chatgpt.md",
     "type": "documentation",
     "final_url": "https://developers.openai.com/plugins/deploy/connect-chatgpt.md",
-    "retrieved_at": "2026-12-06T10:32:53.765Z",
+    "retrieved_at": "2026-12-07T09:33:38Z",
     "sha256": "979f47ad47e83757f8bd9fca5cbd898d7e9a1fb0d534b6021e3031f6207a224a",
     "content_type": "text/markdown",
     "byte_length": 6610,
-    "sha256_scope": "Public HTTP response body after content decoding. This observation does not date or attest any legal rule."
+    "sha256_scope": "The exact bytes the Official Documentation graph captured (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms), the same bytes the address served then. This observation does not date or attest any legal rule.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "openai",
+      "set": "plugins",
+      "page": "https://developers.openai.com/plugins/deploy/connect-chatgpt",
+      "capture_digest": "sha256:979f47ad47e83757f8bd9fca5cbd898d7e9a1fb0d534b6021e3031f6207a224a",
+      "captured_at": "2026-12-07T09:33:38Z"
+    }
+  },
+  {
+    "id": "grok-build-mcp",
+    "title": "Grok Build, MCP servers in the terminal",
+    "publisher": "docs.grok.com",
+    "url": "https://docs.grok.com/build/features/mcp-servers.md",
+    "type": "documentation",
+    "final_url": "https://docs.grok.com/build/features/mcp-servers.md",
+    "retrieved_at": "2026-12-07T09:34:15Z",
+    "sha256": "e89e5c2af4e88aa8f0dc2c6a890b93f08730259879a1a7e78184f8b8c47cd39d",
+    "content_type": "text/markdown",
+    "byte_length": 3008,
+    "sha256_scope": "The exact bytes the Official Documentation graph captured (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms), the same bytes the address served then. This observation does not date or attest any legal rule.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "cursor",
+      "set": "grok-build",
+      "page": "https://docs.grok.com/build/features/mcp-servers",
+      "capture_digest": "sha256:e89e5c2af4e88aa8f0dc2c6a890b93f08730259879a1a7e78184f8b8c47cd39d",
+      "captured_at": "2026-12-07T09:34:15Z"
+    }
+  },
+  {
+    "id": "grok-build-agents-window-mcp",
+    "title": "Grok Build, MCP in the Agents Window",
+    "publisher": "docs.grok.com",
+    "url": "https://docs.grok.com/build/agents-window/mcp.md",
+    "type": "documentation",
+    "final_url": "https://docs.grok.com/build/agents-window/mcp.md",
+    "retrieved_at": "2026-12-07T09:33:58Z",
+    "sha256": "3cac1a18878d23e931a73ecb613d196ddc5f2dcf3b17d4c24583dca8299bb435",
+    "content_type": "text/markdown",
+    "byte_length": 19149,
+    "sha256_scope": "The exact bytes the Official Documentation graph captured (hopperlabs-ai-platform/hopper-graphs-official-documentation, instance agent-platforms), the same bytes the address served then. This observation does not date or attest any legal rule.",
+    "documentation": {
+      "instance": "agent-platforms",
+      "vendor": "cursor",
+      "set": "grok-build",
+      "page": "https://docs.grok.com/build/agents-window/mcp",
+      "capture_digest": "sha256:3cac1a18878d23e931a73ecb613d196ddc5f2dcf3b17d4c24583dca8299bb435",
+      "captured_at": "2026-12-07T09:33:58Z"
+    }
   },
   {
     "id": "vscode-mcp-configuration",

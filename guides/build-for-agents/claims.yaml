@@ -1,0 +1,37 @@
+# The few facts the track's chapters rest on, cited the way make-a-plugin cites them: a quote is the whole of the
+# lines its locator names, joined with a newline; quote_sha256 is its SHA-256 in UTF-8. Each page was read on 2026-12-07.
+- id: connector-gives-tools
+  text: "An MCP server gives an agent tools from an external system, declared for a plugin in its .mcp.json."
+  step: design-tools
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-plugin-components, locator: "md:L370", quote_sha256: d8c41f91c7badf2c9b8b410a875fc2092ec4e218185d350564a3e5e1e4d334c2}
+- id: remote-address-reaches-everyone
+  text: "A remote MCP server named by its https address reaches people on claude.ai as well as in Claude Code; a local stdio server does not."
+  step: add-a-connector
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-plugin-components, locator: "md:L395", quote_sha256: 35cb5ac3f669eb6852b315fcb0332e5891021d07f988f757b1942f51bdc5d889}
+- id: description-decides-use
+  text: "A skill's description decides when the model considers it, so it states the workflow and the conditions that should trigger it."
+  step: write-a-skill
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: openai-build-skills, locator: "md:L53-L55", quote_sha256: c2039950f83777e9d52f4866303993c4aef89b5d3e90766b4930f0073a796594}
+- id: plugin-packages-parts
+  text: "A plugin packages several skills, subagents, hooks or MCP servers as one unit, installed with one command and updated from its marketplace."
+  step: make-a-plugin
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-plugins-overview, locator: "md:L45", quote_sha256: 5db8b454de9b0e017032ddf00f00e4fb3c61ac262c4f1ad20b7eb98030df19e3}
+- id: eval-shows-contribution
+  text: "A plugin's cases run with and without it give WITH and W/OUT scores, and their difference is what the plugin contributed."
+  step: test-agents
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: cc-plugin-evals, locator: "md:L50", quote_sha256: 073f7cf5537156a0724933fbea8a82fa5409ab6daa296d93c6f7c02a86870a1b}

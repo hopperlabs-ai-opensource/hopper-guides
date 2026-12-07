@@ -1,24 +1,28 @@
 - id: how-many-tasks
   question: How many tasks do I need?
-  answer: Five is enough to begin. Anthropic's article on testing agents says 20 to 50 simple tasks drawn from real failures is a great start. Add a task each time a real request goes wrong.
+  answer: Five is enough to begin. Anthropic's article on testing agents says that 20 to 50 simple tasks drawn from real failures is a great start. Add a task each time a real request goes wrong.
   chapter_id: tasks
 - id: why-more-than-once
   question: Why run each test more than once?
-  answer: Because an agent does not do the same thing every time. Claude Code's test runner for plugins runs each case three times by default, and its documentation says one run tells you little. Report how many runs passed out of how many were run, not one yes or no.
+  answer: Because an agent does not do the same thing every time. Claude Code's tests for plugins run each case three times by default, because one run of an agent tells you little. Report how many runs passed out of how many were run, not one yes or no.
   chapter_id: ways
-- id: config-file
-  question: What goes in the file I give to --mcp-config?
-  answer: "The connectors that run may use. The help text says the option loads them from JSON files or strings. Claude Code documents one form for a project's .mcp.json file. It has mcpServers, then your connector's name, then type http and the url. That the same form works in this file was not confirmed for this guide, so try it once."
+- id: does-the-guide-help
+  question: How do I know my guide helped, and not the agent?
+  answer: Run the same test with the guide and without it. In Make a guide's clean-sheet proof, all four runs with the guide succeeded and none of the four without it did.
+  chapter_id: ways
+- id: what-is-clean
+  question: What does a clean sheet need?
+  answer: A new empty folder, only the connectors the test allows, and none of your own settings. This site's proof makes a fresh container for every run and removes it when the run ends.
   chapter_id: clean
-- id: commands-run
-  question: Were the commands on this page run?
-  answer: The Claude Code and Codex commands were, on 2026-12-06, with Claude Code 2.1.337 and Codex 0.174.0. This site's own results come from them. Gemini CLI was not installed. Its documentation gives -p with --output-format json, and that one was not run. Try each command once by hand before you build on it.
-  chapter_id: run
+- id: sign-in
+  question: Do I give the agent my password or token for the runs?
+  answer: No. A run uses the sign-in the agent's own program already keeps. This site mounts it read-only and copies it without its refresh token, and never puts it in a request. Nobody should ask you to paste one.
+  chapter_id: record
 - id: extra-calls
   question: Does a run fail if the agent made extra calls?
-  answer: No. The grade is about the result. Anthropic's advice is to grade what the agent produced, not the path it took. Record the number of calls and show it beside the grade, so a slow pass can be told from a quick one.
+  answer: No. The grade is about the result. Anthropic's article says it is often better to grade what the agent produced, not the path it took. Record the number of calls beside the grade, so a slow pass can be told from a quick one.
   chapter_id: grade
 - id: which-agent
   question: So which agent does best?
-  answer: That depends on your tools and your tasks, which is why you run your own. This site publishes what agents did with its own guides on its results page, failures included.
+  answer: That depends on your tools and your tasks, which is why you run your own. This site publishes what agents did with its own guides, failures included.
   chapter_id: board

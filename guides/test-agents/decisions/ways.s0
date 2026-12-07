@@ -1,0 +1,9 @@
+// Is this test run with the guide and without it, or with the guide only? Serves the playbook step "ways".
+system BaselineTest version "1.0.0";
+enum Arms { "with-and-without", "with-only" };
+input asks_what_guide_holds: Bool;  // the request is for something the guide holds, so an agent alone may not know it
+input answer_rule: Bool;            // success can be read from the answer alone: it names the guide's id, or lists its steps in order
+let both: Bool = all(asks_what_guide_holds, answer_rule);
+let arms: Arms = if(both, variant("Arms", "with-and-without"), variant("Arms", "with-only"));
+output run = arms;
+output baseline = both;

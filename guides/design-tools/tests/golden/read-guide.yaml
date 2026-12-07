@@ -1,7 +1,7 @@
 # A worked example: read this guide through the connector.
 id: read-guide
 task_id: read-guide
-inputs: {id: design-tools}
+inputs: {guide_id: design-tools}
 expected:
   fields: [id, title, steps, words, sources, review_scope]
   values: {id: design-tools}

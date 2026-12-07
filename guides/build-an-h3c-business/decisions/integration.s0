@@ -1,0 +1,22 @@
+// Does this change go on, wait for a person, or not happen? Serves the playbook step "integration".
+// From Integration Platform's change gate, and the flywheel rule that agents never approve their own spend, billing or releases.
+system ChangeGate version "1.0.0";
+enum Outcome { "go", "wait-for-approval", "wait-for-phrase", "not-offered" };
+// the owner's entry names this change exactly
+input named_exactly: Bool;
+// the hosted hub, used through HopperBot's chat
+input hosted_hub: Bool;
+// HUB_CHANGES_PAUSED is set on the hosted hub
+input changes_paused: Bool;
+// the delegation's policy for this environment is auto (otherwise ask)
+input policy_auto: Bool;
+// the change touches spend, billing, prices or a release
+input commercial: Bool;
+input destructive: Bool;
+input phrase_typed: Bool;
+let offered: Bool = all(named_exactly, not(all(hosted_hub, changes_paused)));
+let needs_person: Bool = any(hosted_hub, not(policy_auto), commercial);
+let phrase_missing: Bool = all(destructive, not(phrase_typed));
+let outcome: Outcome = if(not(offered), variant("Outcome", "not-offered"), if(phrase_missing, variant("Outcome", "wait-for-phrase"), if(needs_person, variant("Outcome", "wait-for-approval"), variant("Outcome", "go"))));
+output outcome = outcome;
+output needs_person = needs_person;

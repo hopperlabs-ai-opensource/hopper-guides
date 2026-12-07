@@ -1,0 +1,1 @@
+- {id: notes-server, title: "A whole connector in one file, and what it answered", step: server, path: examples/notes-server}

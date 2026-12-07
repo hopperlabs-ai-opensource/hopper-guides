@@ -1,0 +1,37 @@
+- id: read-guide
+  description: Read Write agent instructions, its steps, words and sources
+  inputs:
+    schema:
+      type: object
+      properties:
+        guide_id: {const: write-agent-instructions}
+      required: [guide_id]
+      additionalProperties: false
+  output_fields: [id, title, steps, words, sources, review_scope]
+  target:
+    kind: read
+    tool: get_guide
+    arguments: {guide_id: write-agent-instructions}
+- id: check-agent-instructions
+  description: Say which of a repository's instruction files Claude Code, Codex, Grok Build and, when asked, Gemini CLI each read, and list what to change, file by file
+  inputs:
+    schema:
+      type: object
+      properties:
+        files:
+          type: object
+          description: The instruction files, keyed by path from the repository's top folder, such as AGENTS.md, CLAUDE.md, packages/api/AGENTS.md or .claude/rules/testing.md, and .gemini/settings.json for Gemini CLI; each value is that file's whole text.
+          additionalProperties: {type: string}
+        agents:
+          type: array
+          items: {enum: [claude-code, codex, grok-build-terminal, grok-build-agents-window, gemini-cli]}
+          description: Which agents to answer for. Leave it out for Claude Code, Codex and both Grok Build surfaces; name gemini-cli for Gemini CLI too.
+        start_folder:
+          type: string
+          description: The folder the agents are started in, from the repository's top folder. Leave it out for the top folder.
+      required: [files]
+      additionalProperties: false
+  output_fields: [guide_id, ready, start_folder, files_checked, agents, findings, good_file, claims, next]
+  target:
+    kind: generic
+    tool: check_agent_instructions

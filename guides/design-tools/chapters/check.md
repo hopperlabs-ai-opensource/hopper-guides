@@ -8,8 +8,8 @@ Give the list to `check_tools` on this site's connector. Send each tool as it is
 
 The mistakes the steps before this one warn about, in names, titles, descriptions, inputs, hints and the size of the list. It reports:
 
-- a name over 64 characters, with other characters, or used twice;
-- no title, or a description under three sentences;
+- a name over 64 characters, used twice, or with a character other than a letter, digit, underscore or hyphen;
+- no title, or a description under three sentences or 120 characters;
 - an input with no description, or a vague name such as `id` or `data`;
 - no hint;
 - a catch-all tool, or more than 20 tools.

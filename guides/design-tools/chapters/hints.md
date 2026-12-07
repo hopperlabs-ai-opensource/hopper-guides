@@ -14,4 +14,4 @@ The defaults assume the worst: the tool is taken to change things, and to be des
 
 No. A hint is not a promise. The specification says an agent's app should never decide whether to use a tool from the hints of a connector it does not trust. Make the tool itself refuse what it must not do.
 
-Keep reading and changing in separate tools, so one hint is true for the whole tool.
+Keep reading and changing in separate tools, so one hint is true for the whole tool. Claude's connector directory rejects one tool that does both.

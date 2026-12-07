@@ -1,0 +1,37 @@
+schema_version: hopperlabs.guide-kit.v2
+id: make-a-factory
+title: Make a factory
+description: Turn something you keep making by hand into a factory that makes it the same way every time, lists every file it made and refuses when something has drifted.
+size: guide
+job: Turn something you have made by hand three times into a factory that makes it the same way every time.
+outcome: One template, inputs pinned by fingerprint, a renderer that gives the same bytes for the same inputs, a manifest of every file it made, checks that refuse, and a receipt for each run.
+audiences:
+  - Someone who has made the same repository, folder or set of files by hand two or three times
+status: published
+visibility: public
+licence: CC-BY-4.0
+edition: {number: 1, date: "2026-12-07", changes: "First edition, distilled from Hopper's product renderer, Workforce renderer and guide kit."}
+links:
+  - {guide: makeaguide, kind: alternative, why: "When each copy needs judgment more than identical files, a written guide is the better tool."}
+  - {guide: write-a-skill, kind: alternative, why: "When an agent should do the job its way each time but with judgment, a skill is the better tool."}
+budget: {get_guide_tokens: 6000, skill_tokens: 2000, minutes: 60}
+reviewer: null
+last_reviewed: "2026-12-07"
+review_scope: Written from the Hopper repositories and public pages listed as sources, read on 2026-12-07 at the commits and revisions they name. No outside reviewer.
+not_attested_reason:
+  reviewer: No named reviewer outside the team that wrote it.
+owner:
+  repository: hopperlabs-ai-public-site/hopperlabs-experience-guides
+  team: Hopper Guides
+cadence:
+  days: 30
+  policy: Reviewed every 30 days, and whenever a cited source's fingerprint changes.
+chapters:
+  - {id: decide, title: Decide whether to build one, path: chapters/decide.md}
+  - {id: inputs, title: Pin every input, path: chapters/inputs.md}
+  - {id: template, title: Keep one template, path: chapters/template.md}
+  - {id: render, title: Make the renderer deterministic, path: chapters/render.md}
+  - {id: manifest, title: List every file it made, path: chapters/manifest.md}
+  - {id: check, title: Make the checks refuse, path: chapters/check.md}
+  - {id: receipts, title: Keep a receipt of each run, path: chapters/receipts.md}
+  - {id: change, title: "Change the template, then render again", path: chapters/change.md}

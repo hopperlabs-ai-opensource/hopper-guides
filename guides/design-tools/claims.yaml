@@ -1,0 +1,361 @@
+- id: wrapping-is-a-common-error
+  text: "Anthropic's article on writing tools for agents calls tools that merely wrap existing functions or API endpoints a common error."
+  step: jobs
+  valid_from: "2025-09-11"
+  valid_to: null
+  cites:
+    - {source: anthropic-writing-tools, locator: "html:B50994-B51155", quote_sha256: 86e421c1ca3797b1b8c7d6140ce9e6ecba61d2b80bebee6f28fbdf9baff88ad3}
+- id: openai-do-not-mirror
+  text: "OpenAI's page on defining tools says not to mirror an internal API without considering how people will ask for the capability."
+  step: jobs
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: openai-plan-tools, locator: "md:L10-L11", quote_sha256: 984fe628473732cf00decbe3063676bb8129528197f46e7d4c954dd21a3b4b98}
+- id: openai-combine-sequence
+  text: "OpenAI's function calling guide says to combine functions that are always called in sequence."
+  step: jobs
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: openai-function-calling, locator: "md:L616", quote_sha256: c90ab92136c5f6cbdedd4028fed5404dd2a4ea8ebc17c996d5903a81eaf06e89}
+- id: more-tools-not-better
+  text: "Anthropic's article says more tools do not always lead to better outcomes."
+  step: few
+  valid_from: "2025-09-11"
+  valid_to: null
+  cites:
+    - {source: anthropic-writing-tools, locator: "html:B50943-B50993", quote_sha256: 03be8a5c327d79819521b4f9eaf70fe3c94475408201acd60397c19001ccbd6f}
+- id: openai-fewer-than-twenty
+  text: "OpenAI suggests fewer than 20 functions available at the start of a turn, and calls that a soft suggestion."
+  step: few
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: openai-function-calling, locator: "md:L620", quote_sha256: 0b87b1f9875dd88fa2aadc9e2966ec24550921285ab366bc2d62049309f18e77}
+- id: site-shared-tools
+  text: "On this site, each guide's connector offers seven shared tools and that guide's own."
+  step: few
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: connector-tool-list, locator: "ts:L16", quote_sha256: 7776c6780cf3814cd16b1294ea903a76c9c8fd0330fc2b9c0ba9297b48ecfd9d}
+    - {source: connector-tool-list, locator: "ts:L27", quote_sha256: 291e726936eb4c2632ab8947aa77493a98212dec5564bb07d5cc672b5ba06da5}
+- id: no-catch-all-api-request
+  text: "Claude's connector directory says not to ship a catch-all api_request tool with a method parameter."
+  step: few
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: claude-review-criteria, locator: "md:L23", quote_sha256: 99b2a58e342ccbf36daea4cfe142a9732a4e5ed01c7558e1aa61e4974d69b7ad}
+- id: claude-consolidate-operations
+  text: "Claude's documentation says to consolidate related operations into fewer tools."
+  step: few
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: claude-define-tools, locator: "md:L116", quote_sha256: 5a32130861f9d0e6ee51177c50586bada8e3381adecffbd394b30f5389b7384d}
+- id: mcp-name-characters
+  text: "The Model Context Protocol specification says a tool name should use only ASCII letters, digits, underscore, hyphen and dot, with no spaces or commas."
+  step: names
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-tools, locator: "md:L316-L317", quote_sha256: 7b1fb02b9ef48eda4c92fcc11bf96a2466c9ef956c0033106f3040ec12c4d544}
+    - {source: mcp-tools, locator: "md:L318", quote_sha256: 47f8120bff1d61634dc3cde5720107579b9b1f5fce7984601130da5e540a1c1a}
+- id: mcp-name-length
+  text: "The specification says a tool name should be 1 to 128 characters long."
+  step: names
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-tools, locator: "md:L314", quote_sha256: 5f2382303c722f0a2af3ca23563eb8b8180af8e25901bdc9b86f0f1aaf9a32a5}
+- id: directory-names-64
+  text: "Claude's connector directory requires tool names of 64 characters or fewer."
+  step: names
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: claude-review-criteria, locator: "md:L39", quote_sha256: 3c2a2c57c1c57edf70ee7048162cf21d5ce6e2764838a2c1f48209fdb74f53b9}
+- id: claude-api-name-pattern
+  text: "Claude's API accepts a tool name of 1 to 128 letters, digits, underscores and hyphens, with no dot."
+  step: names
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: claude-define-tools, locator: "md:L56", quote_sha256: 535aa7924d3407c7c5884f4166550477abc786ed40687ac105faa54b982d27c8}
+- id: namespacing-prefixes
+  text: "Anthropic's article says grouping related tools under common prefixes can help mark the boundaries between them."
+  step: names
+  valid_from: "2025-09-11"
+  valid_to: null
+  cites:
+    - {source: anthropic-writing-tools, locator: "html:B55078-B55231", quote_sha256: 7fda417fa67993f6fa1470c169bd113e7925ac7949b0dad1e1cde4c71700ab25}
+- id: name-unique-per-server
+  text: "A tool name need only be unique within one server, and an app that joins several servers should tell same-named tools apart, for example with a prefix."
+  step: names
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-tools, locator: "md:L327-L330", quote_sha256: b1a947d5554b77be0961fbbcd4c380a74b54731296c6d66babac8052187b3090}
+- id: title-for-display
+  text: "A tool's title is its name for people to read, and without one an app shows the title in the tool's hints if there is one, or else the name."
+  step: names
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-tools, locator: "md:L290", quote_sha256: d125cfb7dee201c9178467d7d31e929c1ab4ddb1312c63bfdd2be032da84697e}
+    - {source: mcp-schema, locator: "md:L1544-L1546", quote_sha256: 8d5491957bddc7b0e168c232a9ac7bcba7261fa1206b4f67200dc36db68c2165}
+- id: three-to-four-sentences
+  text: "Claude's documentation says to aim for at least three to four sentences per tool description, more if the tool is complex."
+  step: describe
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: claude-define-tools, locator: "md:L112", quote_sha256: fad78f06b29eb226dee873b80f3e1417a696fe4464d9946cef2e49b107498c96}
+- id: descriptions-most-important
+  text: "Claude's documentation calls detailed descriptions by far the most important factor in tool performance."
+  step: describe
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: claude-define-tools, locator: "md:L107", quote_sha256: cbc591c53fa7e4599d27e48125065d7aa1f11936b6c3699080a69295a087764e}
+- id: claude-code-cuts-at-4096
+  text: "Claude Code cuts the description of a tool it loads at the start, and a connector's instructions, at 4,096 characters."
+  step: describe
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-mcp, locator: "md:L2097", quote_sha256: cb8efcbc0321e0980e6979f794aa37bb4f6b9e5f88c25a92c9051138a0f88379}
+    - {source: claude-code-mcp, locator: "md:L2099", quote_sha256: 788dcf3d7cb29779b44d9228c65db121fc4db1736a0a1c6aae960f02c156f1aa}
+- id: instructions-field
+  text: "A connector can send instructions: guidance that describes the server and its features."
+  step: describe
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-schema, locator: "md:L1301", quote_sha256: 4c93b1c4d7c38aedc0691b54c2022630aa54defab6c1c76bdb2949b935492c0d}
+- id: codex-first-512
+  text: "Codex's documentation says to keep the first 512 characters of a connector's instructions self-contained."
+  step: describe
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: codex-mcp, locator: "md:L199", quote_sha256: 91f1ae5e76aa1459dc106ebc4cf8942cac4026b31548c316782d57345429caba}
+- id: no-orders-to-claude
+  text: "Claude's connector directory says to describe what the tool does and not to tell Claude how to behave."
+  step: describe
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: claude-review-criteria, locator: "md:L47", quote_sha256: c4901ef4a98b8a9d35011390e2727bbce1aff0d947731c1ca5f73a59ef517e1f}
+- id: site-descriptions-say-when
+  text: "Since 2026-12-07, the descriptions of this site's search and fetch each have a sentence that says when to use the tool."
+  step: describe
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: connector-shared-tools, locator: "ts:L27", quote_sha256: a8d08e8eaa7b884bfae8752ded3f009386d4a0081e3c2ccb5524ab7728ee38cf}
+    - {source: connector-shared-tools, locator: "ts:L42", quote_sha256: 1db7709404353b5625a5402354d63abe008a00d4cf797f84c0eeebc0c02a5a07}
+- id: user-id-not-user
+  text: "Anthropic's article says to name a parameter user_id rather than user."
+  step: inputs
+  valid_from: "2025-09-11"
+  valid_to: null
+  cites:
+    - {source: anthropic-writing-tools, locator: "html:B71668-B71799", quote_sha256: 678726f8f3869bd328df62b31582b7f39a0baf3b2017a28eea8e0be2359c8cbd}
+- id: openai-use-enums
+  text: "OpenAI's guide says to use enums and object structure to prevent invalid states."
+  step: inputs
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: openai-function-calling, locator: "md:L611", quote_sha256: 4b5397ee04943cd35bfd84739cc41b0a4db3c35529be416f0681441546881841}
+- id: openai-known-arguments
+  text: "OpenAI's guide says not to make the model fill arguments you already know."
+  step: inputs
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: openai-function-calling, locator: "md:L615", quote_sha256: e496d3e326bf69a10722968f9001d14f39519f479778152fd1092a24957226a8}
+- id: input-schema-never-null
+  text: "The specification says inputSchema must be a valid JSON Schema object, never null, and recommends type object with additionalProperties false for a tool that takes nothing."
+  step: inputs
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-tools, locator: "md:L296-L298", quote_sha256: 2bf65c02e7ac278c252a49317bdf4bae6eafbeeb9bd7f2afc8c34500cbd29e53}
+- id: site-inputs-renamed
+  text: "Since 2026-12-07, this site's get_guide takes guide_id and its fetch takes result_id, where each took id before; a call that still sends id is read under the new name."
+  step: inputs
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: connector-shared-tools, locator: "ts:L43-L44", quote_sha256: 01d7ecdff8c47d693faa76e98d99cc62d47f26933df0b6cc74d54ae5542b870f}
+    - {source: connector-shared-tools, locator: "ts:L59-L61", quote_sha256: e26d700e5674cd6515f5f18c45d7a930990b838675f945ea530d522c2c805a1d}
+- id: openai-stable-identifiers
+  text: "OpenAI's page says to return stable identifiers and enough structured information for follow-up calls."
+  step: outputs
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: openai-plan-tools, locator: "md:L53-L54", quote_sha256: f6191a9d2cb0651416804a1f5dbfa44b491480fde2a05ba9c47dc55b2dbd47d5}
+- id: site-search-returns-ids
+  text: "This site's search returns an id and a title for each match, and its description says to pass the id to fetch."
+  step: outputs
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: connector-shared-tools, locator: "ts:L32", quote_sha256: a9060acd199d4f855ecb1aeed5758431659ac64e0dbe3a4720794179a0bc39c6}
+    - {source: connector-shared-tools, locator: "ts:L27", quote_sha256: 88f12c0e6791fb0f772a92e318518cbe50310921c060d7ac4302bafdf555a3ac}
+- id: bounded-responses
+  text: "Anthropic's article suggests pagination, range selection, filtering or truncation, with sensible defaults, for responses that could use up lots of context."
+  step: outputs
+  valid_from: "2025-09-11"
+  valid_to: null
+  cites:
+    - {source: anthropic-writing-tools, locator: "html:B65075-B65273", quote_sha256: f9a10d73da25bdbdd997a2cba98137301c96ed455cbfc162abeb0a8c3825c79e}
+- id: claude-code-saves-over-25000
+  text: "By default, Claude Code saves a successful tool result over 25,000 tokens to a file."
+  step: outputs
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-mcp, locator: "md:L1741", quote_sha256: aaff2439198e6cca5fc07c92987b1291950f0168d5431d4f71d8d5cd38b6697e}
+    - {source: claude-code-mcp, locator: "md:L1743", quote_sha256: 86495165579da6512031ab5c391558774c4be4ed180048a9e79db91a310121cf}
+- id: output-schema-optional
+  text: "In the specification an output schema is optional; once a tool declares one it must return structured results that match it, and should also return them as JSON text."
+  step: outputs
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-tools, locator: "md:L302", quote_sha256: e94d30ef6a4acdb5f7ee8a4af4c8ef3178ceeb506a11519f76b544e46f7857c4}
+    - {source: mcp-tools, locator: "md:L511", quote_sha256: edef0f137e1ffedbed9af708d12058677923b322b982f712295f0a8c7b0d7379}
+    - {source: mcp-tools, locator: "md:L499", quote_sha256: e21b19beb897a4675a7b0af8b7467a924a743b1e568920e7c17efc257ccca6d6}
+- id: actionable-errors
+  text: "Anthropic's article says error responses should communicate specific and actionable improvements, not opaque error codes."
+  step: errors
+  valid_from: "2025-09-11"
+  valid_to: null
+  cites:
+    - {source: anthropic-writing-tools, locator: "html:B65871-B66022", quote_sha256: 14fcfbdfd39630ade79af042088731fca2e961b93983a1c99454e414f17c3772}
+- id: site-unknown-guide-error
+  text: "This site's error for an unknown guide repeats the id it was given, lists the guides that exist and names list_guides."
+  step: errors
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: connector-shared-tools, locator: "ts:L11", quote_sha256: b5902e35c4730461991fc4eb0c77d8866aa2280e82eb2f02750c570fe2e958fc}
+- id: is-error-for-fixable
+  text: "The specification reports tool execution errors, such as invalid input, in a result marked isError true, so the model can correct itself and retry."
+  step: errors
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-tools, locator: "md:L756", quote_sha256: c9db0c6c07f963ce4ec895fef40ea3cb264ff59bbc4ea7ff9da5b1eb27380efd}
+    - {source: mcp-tools, locator: "md:L762", quote_sha256: 38a42896f5865af946072c24defd661f3e2b9b856e4278d276c69aa04dc58127}
+- id: site-empty-search-note
+  text: "When nothing matches, this site's search returns an empty list with a note that says what to try."
+  step: errors
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: connector-shared-tools, locator: "ts:L35", quote_sha256: 1c76a069a9c178547318b72166bf29befdd3bbdca0b756400e9cb53cf910149a}
+- id: four-hints
+  text: "The specification names four hints: readOnlyHint, destructiveHint, idempotentHint and openWorldHint."
+  step: hints
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-schema, locator: "md:L1563", quote_sha256: a259b0b16a1708402b6722728222767402e0ab1c03dbcdfa8d3aefe4f5016deb}
+    - {source: mcp-schema, locator: "md:L1564", quote_sha256: 476bf5acc26f33fc574103352aac5cd7a9557433667fc7ab7dfb7ac86ac786ee}
+    - {source: mcp-schema, locator: "md:L1565", quote_sha256: 297ab958d4f7f2f6d7bf6d55e7941357a1a724037af5c20d99a6a870b1473f57}
+    - {source: mcp-schema, locator: "md:L1566", quote_sha256: a740ac978dab6f292125c54f4e5b802367656d6144ac8d0f20c55ff25da423d2}
+- id: directory-hints
+  text: "Claude's connector directory requires readOnlyHint true on read-only tools and destructiveHint true on tools that modify or delete data."
+  step: hints
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: claude-review-criteria, locator: "md:L35", quote_sha256: 69f466a69d536bb479c7f2b214065acbbe9af0873e9e66dff41261a7c26d9934}
+- id: idempotent-and-open-world
+  text: "idempotentHint means a repeated call with the same arguments has no further effect, and openWorldHint means the tool may reach entities outside it."
+  step: hints
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-schema, locator: "md:L1571-L1572", quote_sha256: ee98b7a43bf57ecbcea7cb2ad5a861ab727f3472fe0db52eb1b834f26b70a828}
+    - {source: mcp-schema, locator: "md:L1572-L1573", quote_sha256: b98d26b8d8a46ea22165dca959096adc836191326fda31c08ddf77bf816ff0f3}
+- id: hint-defaults
+  text: "With no hints, a tool is taken to change its environment and to be destructive."
+  step: hints
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-schema, locator: "md:L1570", quote_sha256: 00654c408b82bc8c1a62fca9bd3206918e777454761217501197ef83a0b5cde4}
+    - {source: mcp-schema, locator: "md:L1571", quote_sha256: 6002686a8369505a7499c28df9c0cc8766939adbb0cd8498253cb3c9bcb2646d}
+- id: claude-code-read-only-parallel
+  text: "Claude Code runs a read-only tool's calls in parallel with other read-only calls."
+  step: hints
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: claude-code-mcp, locator: "md:L1865", quote_sha256: 307ad896031d89e57097b00fde42e1f193a4bc01ded16535341f7cd1c5eab49a}
+- id: hints-from-untrusted
+  text: "The specification says an app should never make tool use decisions from the hints of a server it does not trust."
+  step: hints
+  valid_from: "2026-07-28"
+  valid_to: null
+  cites:
+    - {source: mcp-schema, locator: "md:L1569-L1570", quote_sha256: 4c2675a682a711d9516593a1134feb53c67b98aa43e8ed373ab6d0ff0162bddb}
+    - {source: mcp-tools, locator: "md:L309-L310", quote_sha256: 9b6bf157d7ec641698c83d82632b3d075ecc534026016df0347495ee47dab621}
+- id: separate-read-and-write
+  text: "Claude's connector directory rejects one tool that takes both safe and unsafe methods, and OpenAI's page says to separate read and write behaviour."
+  step: hints
+  valid_from: "2026-12-06"
+  valid_to: null
+  cites:
+    - {source: claude-review-criteria, locator: "md:L23", quote_sha256: c694881c9031449cf196217dd307e0fbde4150aa8a82e69ae60c6f5fce93b287}
+    - {source: openai-plan-tools, locator: "md:L32-L33", quote_sha256: a2eb6bdc1857dc78dd0a56894aa410a196971ccfaac765b5da8b0fb010441f4d}
+- id: check-tools-returns-findings
+  text: "This site's check_tools returns ready, the number of tools checked and its findings, each naming the tool, the rule and what to change."
+  step: check
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: connector-check-tools, locator: "ts:L6", quote_sha256: 6a215ec6750d4b9cd52d6e7011416ae5faed6fb7f70d74511e8c1115b243c43f}
+    - {source: connector-check-tools, locator: "ts:L44", quote_sha256: 48b7c3eb2a85e038e68db43a1ff37e34c66bb4617f5d068f76c848548977c46f}
+- id: check-tools-rules
+  text: "check_tools reports a name over 64 characters, used twice, or with a character other than a letter, digit, underscore or hyphen; no title; a description under three sentences or 120 characters; an undescribed input or a vague name such as id or data; no hint; a catch-all tool; and more than 20 tools."
+  step: check
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: connector-check-tools, locator: "ts:L7", quote_sha256: 12dd94bdadab2f0b99741e4bd5949ad1ac853c5420b4dac5c278607ad1e9627e}
+    - {source: connector-check-tools, locator: "ts:L9", quote_sha256: 42730e820b6369bb1193491946c503d9c1bbbf823045b4815032ac010f6c1275}
+    - {source: connector-check-tools, locator: "ts:L19", quote_sha256: 9129b2aea6794e169812dd968a866d844adf5c504439b0701c76977e63af943e}
+    - {source: connector-check-tools, locator: "ts:L23", quote_sha256: c64d4f8907dd8d4a451e28697e3b003fa7e3c1257386d15b364a172c08b891c1}
+    - {source: connector-check-tools, locator: "ts:L23", quote_sha256: 55f2a7873fab9a6330a6de13e22653cadfe928751a9a1bf0b05f9ca23880398e}
+    - {source: connector-check-tools, locator: "ts:L23", quote_sha256: 1cecefcb012f77e8583c9abe9955209dcf9a2fd140716a9975719b5147e73e71}
+    - {source: connector-check-tools, locator: "ts:L24", quote_sha256: 11228bb072a2c640f7f2ccc33105e9b9191af9fe78517510f4750c508c5d22cd}
+    - {source: connector-check-tools, locator: "ts:L25", quote_sha256: 6cea583069207e74890c211d7f0be6cc8f9f0ea5fe69fcb7baad0c8595b5e0d3}
+    - {source: connector-check-tools, locator: "ts:L27", quote_sha256: 6f5ba8ee2acce3448e0e084ace1f44cc0abe93d385175124126f07e24964d46c}
+    - {source: connector-check-tools, locator: "ts:L29", quote_sha256: 6efea5e4a7d0f6468a3b092a9efa808552e9b7982abda12c6f5a4f7037bda168}
+    - {source: connector-check-tools, locator: "ts:L34", quote_sha256: c13b48f1de6f45fd51dd2b3063bfe5312a75ee33ae2243f63e8f66b786182266}
+    - {source: connector-check-tools, locator: "ts:L35", quote_sha256: c7a9850587483b1e7c70f5a59568bc02d5c91c49e1ba2759cfe136e1ccfae219}
+    - {source: connector-check-tools, locator: "ts:L37", quote_sha256: a1f7265df320d4e7576b23a26cf1f736f75c797b40a8fbff5b6d432e67359749}
+    - {source: connector-check-tools, locator: "ts:L39", quote_sha256: 8a155d224d96bc25501c1a82c514f7e407693da058838d136bc5ccdb02724312}
+- id: output-missing-is-advice
+  text: "check_tools reports a missing output schema as advice, which does not stop the list being ready."
+  step: check
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: connector-check-tools, locator: "ts:L10-L11", quote_sha256: c7ece1b6b492b6a1b69aa69985dc4b563130c9e9f40a0675c57e38cb90ce8d44}
+- id: check-reads-only-what-it-is-sent
+  text: "check_tools reads only the tool definitions it is sent."
+  step: check
+  valid_from: "2026-12-07"
+  valid_to: null
+  cites:
+    - {source: connector-check-tools, locator: "ts:L52", quote_sha256: e40ed499bbba0a2fc7048ca8b55923d08145b2d336956d5cdeb951505e76f6be}

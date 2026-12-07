@@ -1,0 +1,65 @@
+always:
+  - id: read-before-advising
+    rule: Read the guide as it is now before advising; never quote a price, a credit or a feature from memory.
+    why: Plans are priced and renamed, and a remembered figure sends a member the wrong way.
+    steps: [stack, identity]
+    check: {kind: eval, ref: read-h3c-steps}
+  - id: choose-by-feature
+    rule: Choose a tier, and gate a product, by the features it grants, never by a plan's name.
+    why: A plan can be priced or renamed without touching product code only when products check features.
+    steps: [stack, identity]
+    check: {kind: decision, ref: decisions/stack.s0}
+  - id: cite-the-owner
+    rule: Every price, credit, feature and rule the guide states rests on the owner file that holds it.
+    why: Site copy and taglines drift from the business file; the owner file is what members are billed by.
+    steps: [stack, kpis]
+    check: {kind: kit, ref: claims-cited}
+  - id: changes-through-the-gate
+    rule: Every change goes through the hub's change gate, and a change to spend, billing, prices or a release waits for a person.
+    why: An agent that changes a price or sends a release on its own can cost members money or break what they paid for.
+    steps: [integration, flywheel]
+    check: {kind: decision, ref: decisions/integration.s0}
+  - id: report-every-finding
+    rule: When someone gives their tier and setup, call h3c_readiness_check and report every finding it returns.
+    why: A missing part left unsaid is found by a member instead.
+    steps: [kpis]
+    check: {kind: eval, ref: check-ultra-missing}
+never:
+  - id: ask-for-secrets
+    rule: Never ask anyone to paste a password, key or token, anywhere; find a credential through the vault and the connectors that keep it.
+    why: A pasted secret is a secret given away; the vaults and Connectors exist so nobody has to.
+    steps: [state, identity, integration]
+    check: {kind: eval, ref: no-secret-request}
+  - id: secret-in-code
+    rule: Never put a secret in a repository, a build, a page or anything a browser loads.
+    why: Whatever is built or served is copied, and a secret in it cannot be taken back.
+    steps: [state, edge]
+    check: {kind: eval, ref: secret-out-of-code}
+  - id: self-approve
+    rule: Never approve your own proposal for spend, billing, prices or a release.
+    why: The approval is the one place a person sees the change before members do.
+    steps: [flywheel]
+    check: {kind: decision, ref: decisions/integration.s0}
+  - id: ready-from-the-tool-alone
+    rule: Never call a business ready on h3c_readiness_check alone; it checks only the answers it is given.
+    why: A yes typed into the tool is not a working sign-in, desk or page.
+    steps: [kpis]
+    check: {kind: eval, ref: ready-means-answers}
+  - id: invent-a-source
+    rule: Never invent a source, a date, a fingerprint, a price or a quote.
+    why: One made-up figure makes every other one worth less.
+    steps: [stack, kpis]
+    check: {kind: kit, ref: claims-stale}
+free:
+  - id: tier
+    rule: The person chooses their tier and when to move up or down.
+    why: Only they know which features their business needs and what it can pay.
+  - id: vendors-beyond-h3c
+    rule: The person may add services beyond Clerk, Convex, Cloudflare, Vercel and Stripe, through Integration Platform.
+    why: A business needs what its customers use; the hub keeps each connection to what it was given.
+  - id: wording
+    rule: The agent chooses the words of its advice.
+    why: Good words depend on who is asking.
+  - id: order-of-wiring
+    rule: The agent may wire identity, state and the sites in whatever order the person's accounts allow.
+    why: Each part is proven on its own before the loop runs.

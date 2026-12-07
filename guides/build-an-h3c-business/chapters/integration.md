@@ -1,13 +1,24 @@
-# Connect Integration Platform
+# Connect through Integration Platform
 
-## How does Integration Platform coordinate apps and agents?
+## What does Integration Platform do?
 
-Integration Platform acts as the universal observation and human-confirmed mutation bus linking local Hopper desktop apps, cloud H3C services, and external tools. Agents read context freely, while every state-changing operation routes through an explicit approval gate and writes a durable receipt.
+You build a connection to a service once, and every Hopper app, bot and agent uses it through the hub, each able to do only what it was given. The hub never holds, asks for or shows a key or token, and every call it answers is journalled and returns a signed receipt.
 
-- Start with read-only connectors and tools that inspect accounts, quotas, orders, and readiness.
-- Route commercial or customer-facing mutations through signed approval doors with member and organization context.
-- Keep thin runners in your own VPC when executing private infrastructure steps so internal logic never leaves your custody.
+## What may an agent read, and what may it change?
 
-## What changes between Pro, Premium, and Ultra on Integration Platform?
+A read is offered only when its owner marks it read-only and gives an output schema. A change is offered only when the owner's entry names it exactly.
 
-Pro ($20/mo) pairs synced apps with a Personal Helper Bot; Premium ($200/mo) adds ProSource kits and the H3C Business Builder Helper Bot; Ultra ($500/mo; $250/mo Founding) turns on the Full 24-Role AI Workforce across CRM, CDP, Contacts, Rewards, and Business Ops.
+## Does a change wait for a person?
+
+It depends on the policy for that agent and that environment: simulation, test or live.
+
+- `auto`: the change goes on.
+- `ask`: the hub answers `APPROVAL_REQUIRED` and waits for a person to say yes.
+- A destructive change also needs a typed phrase.
+- In the hosted hub, the one HopperBot's chat uses, every change waits for the connection's one approver, and setting `HUB_CHANGES_PAUSED` stops every change at once while reads go on.
+
+Work out which with `decisions/integration.s0`.
+
+## Can a change run twice by mistake?
+
+No. Each change carries an `idempotencyKey`, and the same key sent again returns the first outcome.

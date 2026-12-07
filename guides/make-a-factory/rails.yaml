@@ -1,0 +1,29 @@
+always:
+  - id: cite-every-claim
+    rule: Every claim names the passage it rests on.
+    why: A reader and an agent can check it, and it goes stale when the source changes.
+    check: {kind: kit, ref: claims-cited}
+  - id: read-the-guide-first
+    rule: Read the current guide before advising on a factory.
+    why: The factories it is drawn from change; advice from memory of an older version drifts with them.
+    check: {kind: eval, ref: read-steps}
+  - id: decide-before-building
+    rule: Decide whether to build a factory with decisions/decide.s0 before writing a template.
+    why: A factory built before the differences between copies are known copies the first copy's accidents into all of them.
+    check: {kind: decision, ref: decisions/decide.s0}
+never:
+  - id: hand-edit-a-generated-file
+    rule: Never edit a file the manifest lists; put the change where decisions/change.s0 says and render again.
+    why: The next render puts the old bytes back, and every other copy keeps the mistake.
+    check: {kind: decision, ref: decisions/change.s0}
+  - id: install-what-is-forbidden
+    rule: Never have a template install git hooks, push gates or anything else the place it lands forbids.
+    why: Every copy inherits what the template carries.
+    check: {kind: sandbox, ref: sandbox}
+free:
+  - id: wording
+    rule: The agent chooses the words it uses to explain each step.
+    why: The steps, the decisions and the claims stay fixed; how they are said can fit the person.
+  - id: language-and-tools
+    rule: The reader chooses the language, template engine and fingerprint tool the factory is written with.
+    why: The guide asks for properties (pinned, deterministic, listed, refusing), not for a particular tool.

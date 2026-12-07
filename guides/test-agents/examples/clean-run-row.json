@@ -1,0 +1,44 @@
+{
+ "agent": "codex",
+ "agent_version": "0.174.0",
+ "answer_check": {
+  "passed": true,
+  "rule": "names-guide-id:makeaguide"
+ },
+ "at": "2026-12-07T09:45:37.244Z",
+ "checks": {
+  "answer_returned": false,
+  "assertion_1": false,
+  "correct_tool": false
+ },
+ "cost_usd": null,
+ "definition_sha256": "8b78cd128177a0757d19ef1e677b11149380de4a1f622602349cdf1044afd7ef",
+ "environment": "clean-container",
+ "eval_id": "find-guide",
+ "guide_calls": 1,
+ "kind": "clean-run",
+ "material": {
+  "sha256": "a757a16fde0fee629f6c65d3b54e47d55c735f9293fe805689a92c7ba80b3efd",
+  "store": "makeaguide/clean/material/codex-with-find-guide.json"
+ },
+ "minutes": 0.13,
+ "model": "gpt-6.2-sol",
+ "result_sha256": "2f48e14aaa11fdce34acacb1db3a58416e81ec2af3395b94372c4ed422eff8bf",
+ "run_sha256": "815276010b299a03b268b668fe2c4e29e1446252d27f884e2125d255599a2ad5",
+ "state": "pass",
+ "success": true,
+ "surface": "page+connector",
+ "tokens_in": 44262,
+ "tokens_out": 87,
+ "tool_calls": 1,
+ "trace": {
+  "sha256": "860883bcfb40dc0ba9758fb7f3cf1dbe1a2f4a5314d0ab6a7250a8c3984be4e6",
+  "store": "makeaguide/clean/traces/codex-with-find-guide.jsonl"
+ },
+ "trace_sha256": "860883bcfb40dc0ba9758fb7f3cf1dbe1a2f4a5314d0ab6a7250a8c3984be4e6",
+ "trace_understanding": {
+  "episodes": 1,
+  "findings": 5
+ },
+ "with_guide": true
+}

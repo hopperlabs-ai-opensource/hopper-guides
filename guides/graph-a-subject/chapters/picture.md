@@ -6,7 +6,7 @@ A mind map. Your subject sits in the middle. Its sources, words and rules sit on
 
 ## How do I draw it?
 
-You do not draw it by hand. The tool returns the picture as text in `mind_map`. Mermaid, a diagram tool, has a mind map that is written as indented text, so any Mermaid viewer draws it. A small one looks like this:
+You do not draw it by hand. The tool returns the picture as text in `mind_map`. Mermaid, a diagram tool, writes a mind map as text whose indentation sets each level, so a Mermaid viewer draws it. A small one looks like this:
 
 ```text
 mindmap

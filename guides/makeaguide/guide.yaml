@@ -9,11 +9,11 @@ visibility: public
 licence: CC-BY-4.0
 edition: {number: 2, date: "2026-12-07", changes: "Rewritten to Guide spec v2: who it is for, its size, dated claims, rails and freedoms, the agent's playbook with its decisions, traps, a worked example, and proof with and without the guide in a clean sheet."}
 links:
-  - {guide: graph-a-subject, kind: needs, why: Sources and words are kept the way that guide keeps them.}
-  - {guide: design-tools, kind: needs, why: A task that needs a new tool gets one designed the way that guide designs one.}
-  - {guide: write-a-skill, kind: needs, why: On a site of your own, the skill is written the way that guide writes one.}
-  - {guide: add-a-connector, kind: needs, why: On a site of your own, the connector is built the way that guide builds one.}
-  - {guide: test-agents, kind: needs, why: The tests are run and graded the way that guide runs and grades them.}
+  - {guide: graph-a-subject, kind: needs, why: "Sources and words are kept the way that guide keeps them."}
+  - {guide: design-tools, kind: needs, why: "A task that needs a new tool gets one designed the way that guide designs one."}
+  - {guide: write-a-skill, kind: needs, why: "On a site of your own, the skill is written the way that guide writes one."}
+  - {guide: add-a-connector, kind: needs, why: "On a site of your own, the connector is built the way that guide builds one."}
+  - {guide: test-agents, kind: needs, why: "The tests are run and graded the way that guide runs and grades them."}
 budget: {get_guide_tokens: 5000, skill_tokens: 2000, minutes: 60}
 audiences:
   - Someone who knows how to do a job and wants others, and their agents, to do it too

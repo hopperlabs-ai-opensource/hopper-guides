@@ -1,0 +1,42 @@
+- id: quoting-the-site-copy
+  title: A perk quoted from the site copy
+  symptom: A member is told a tier includes something, and the business file lists it as coming, or not at all.
+  cause: Site copy and taglines were written beside the business file and drifted from it.
+  remedy: Quote business.json, the plan's includes, credits and features; treat a line under coming as not yet included.
+  step: stack
+- id: checking-the-plan-name
+  title: Checking the plan's name
+  symptom: A founding member or a renamed plan is refused a feature they paid for.
+  cause: The product checks for "ultra" or "premium" instead of the feature the plan grants.
+  remedy: Check the feature, such as prosource_kits or workforce_h3c_builder, and let the business file say which plans grant it.
+  step: identity
+- id: custom-token-template
+  title: A custom token template
+  symptom: Convex refuses calls that need the current session, though the member is signed in.
+  cause: A custom Clerk JWT template leaves out the session id that the desk's checks need.
+  remedy: Use Clerk's default session token with the convex audience, as the desk's auth.config.ts says.
+  step: state
+- id: pasted-secret
+  title: A secret asked for in chat
+  symptom: An agent asks a person to paste an API token, a password or a host key so it can carry on.
+  cause: Pasting looks like the shortest way past a missing sign-in.
+  remedy: Stop and find the credential where it is kept, in the vault or the connector that holds it, or have the person sign in through the provider's own program. Never take it in a message.
+  step: state
+- id: live-is-not-the-build
+  title: The live page is not your build
+  symptom: The SHA-256 of the live index.html does not match the digest in /.well-known/hopper-site.json, or the marker is missing.
+  cause: The deploy did not finish, went to another project, or the page is an older copy.
+  remedy: Deploy again from the build you made, then fetch the page and the marker and compare once more.
+  step: edge
+- id: auto-policy-on-a-price
+  title: A price change that went on by itself
+  symptom: A plan's price or a billing setting changed with nobody having said yes.
+  cause: The delegation's policy for the live environment was auto, or an agent approved its own proposal.
+  remedy: Set the policy to ask for any change to spend, billing, prices or releases, and have a person approve each one.
+  step: integration
+- id: ready-by-the-tool
+  title: Ready by the tool, broken in fact
+  symptom: h3c_readiness_check says ready, and members still cannot sign in or the page does not load.
+  cause: The tool works only from the answers it is given and looks at nothing live.
+  remedy: Prove each part on its own, sign-in, the desk, the page and its fingerprint, before calling the business ready.
+  step: kpis

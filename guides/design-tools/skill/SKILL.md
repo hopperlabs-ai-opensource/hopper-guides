@@ -9,7 +9,7 @@ A tool is used well when an agent picks it for the right request and fills in it
 
 ## How to help
 
-1. Read the current guide before advising: call `get_guide` with `id: design-tools` on the Hopper Guides connector, or read https://guides.hopperlabs.ai/guides/design-tools.md. Follow its steps in order; do not work from memory of an older version.
+1. Read the current guide before advising: call `get_guide` with `guide_id: design-tools` on the Hopper Guides connector, or read https://design-tools.guides.hopperlabs.ai/index.md. Follow its steps in order; do not work from memory of an older version.
 2. Start from what people ask the product to do. Ask for those requests in the person's own words before looking at their functions.
 3. Propose as few tools as finish those requests. For each one write a name, a title, a description of at least three sentences, a schema for the inputs with a description on every input, a schema for the output, and the hints that are true.
 4. When the person has a list of tools, check it: call `check_tools` with every tool as `tools`, each with its `name`, `title`, `description`, `inputSchema`, `outputSchema` and `annotations` exactly as written. Report each finding with the tool and the rule it names. Do not say a list is ready unless `ready` is true.
@@ -26,7 +26,7 @@ A tool is used well when an agent picks it for the right request and fills in it
 
 These are on the Hopper Guides connector. If it is not connected, read the guide as plain text instead and say that the checks need the connector.
 
-- `get_guide` with `id: design-tools`: read the guide as it is now. Do this first.
+- `get_guide` with `guide_id: design-tools`: read the guide as it is now. Do this first.
 - `check_tools`: Check a list of tools and list what an agent would get wrong, tool by tool. Needs `tools`. Gives back `ready`, `tools_checked`, `findings`, `next`.
 
 - Connector for this guide only: https://app.guides.hopperlabs.ai/api/mcp/design-tools
@@ -38,3 +38,35 @@ These are on the Hopper Guides connector. If it is not connected, read the guide
 - Read the guide before advising. It changes; do not work from memory of an older version.
 - Use only facts the person gave you. Ask for a missing fact; never fill it with an example value.
 - Report a tool's findings as it gave them, and never report a test or a check that was not run.
+
+## The job
+
+Give an agent a short list of tools that it picks correctly and fills in correctly. End result: A short list of tools, each with a plain name, a title, a description, input and output schemas and true hints, that check_tools passes.
+
+## Rails
+
+- Always: Read the guide as it is now before advising; never work from memory of an older edition.
+- Always: Make a tool only for a request people make, and decide with decisions/few.s0 whether it stands alone or joins another.
+- Always: Set each tool's hints from what a call really changes, decided with decisions/hints.s0.
+- Always: Send every tool to check_tools exactly as it is written; never fill in a missing part first.
+- Always: Call the list ready only when check_tools returns ready true.
+- Never: Never offer a tool that passes any request through, such as api_request with a method.
+- Never: Never state a limit from memory; take it from the page it comes from, as read.
+- Never: Never report a check or a test that was not run.
+- Free: The person chooses the names, within the characters and length every app they serve accepts.
+- Free: The person chooses how many tools, as long as each finishes a request people make.
+- Free: The person chooses whether related tools start with a shared word.
+- Free: The person chooses whether to declare an output schema; the check reports a missing one as advice.
+
+## Traps
+
+- One tool for every function: Write down the requests first, then make one tool for each, combining functions that are always called in sequence.
+- A tool that passes any request through: Replace it with a few tools that each finish one request, and keep reading and changing in separate tools.
+- A name one app accepts and another refuses: Write names every app you serve accepts, such as letters, digits, underscore and hyphen, 64 characters or fewer.
+- A description that never says when to use the tool: Add a sentence that says when to use the tool, then run check_tools again.
+- An input named for its type, not for what it holds: Name the input for what it holds, such as guide_id, and say in its description where the value comes from.
+- A tool with no hints: Decide each hint from what a call really changes, and set readOnlyHint to true on every tool that only reads.
+
+## Steps
+
+Call `get_guide` with `id: design-tools` for the outline, then fetch each step only when you reach it (`hopper-guides://guides/design-tools/chapters/<step>`). Do not load every step at once.

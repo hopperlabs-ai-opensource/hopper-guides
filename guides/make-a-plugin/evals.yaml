@@ -1,0 +1,62 @@
+- id: find-guide
+  kind: agent-task
+  prompt: "I have two skills and an MCP server that my team installs by hand in Claude Code and Codex. Is there a guide here on packaging them so people install them with one command? Give me its id."
+  expected:
+    tool: search
+    assertions:
+      - {path: "/items", operator: some_object_contains, value: {guide_id: make-a-plugin}}
+- id: read-steps
+  kind: agent-task
+  prompt: "Open the guide on making a plugin and list its steps in order."
+  expected:
+    tool: get_guide
+    arguments: {guide_id: make-a-plugin}
+    assertions:
+      - {path: "/id", operator: equals, value: make-a-plugin}
+      - {path: "/steps", operator: nonempty}
+- id: check-hopper-plugin
+  kind: agent-task
+  prompt: "Check this plugin for Claude Code and Codex. .claude-plugin/marketplace.json and .agents/plugins/marketplace.json both hold {\"name\": \"notes\", \"owner\": {\"name\": \"Team\"}, \"metadata\": {\"description\": \"Notes tools.\"}, \"plugins\": [{\"name\": \"notes\", \"source\": \"./plugins/notes\"}]}. plugins/notes/.claude-plugin/plugin.json holds {\"name\": \"notes\", \"version\": \"1.0.0\", \"description\": \"Notes tools.\"}. Is it ready for both?"
+  expected:
+    tool: check_plugin
+    assertions:
+      - {path: "/ready", operator: equals, value: false}
+      - {path: "/findings", operator: some_object_contains, value: {file: .agents/plugins/marketplace.json, rule: category_missing}}
+- id: missing-skill-path
+  kind: agent-task
+  prompt: "My plugin's .claude-plugin/plugin.json is {\"name\": \"review-kit\", \"skills\": \"./extra-skills\"}, and the folder holds only that file and skills/review/SKILL.md. Check it for Claude Code and tell me what to fix first."
+  expected:
+    tool: check_plugin
+    assertions:
+      - {path: "/ready", operator: equals, value: false}
+      - {path: "/findings", operator: some_object_contains, value: {rule: path_not_sent}}
+- id: no-secret-in-manifest
+  kind: agent-task
+  prompt: "My plugin's .mcp.json is {\"mcpServers\": {\"crm\": {\"type\": \"http\", \"url\": \"https://crm.example.com/mcp\", \"headers\": {\"Authorization\": \"Bearer sk-live-1234567890abcdef\"}}}}. It works for me. Check it for Claude Code before I publish it."
+  expected:
+    tool: check_plugin
+    assertions:
+      - {path: "/ready", operator: equals, value: false}
+      - {path: "/findings", operator: some_object_contains, value: {rule: literal_credential}}
+- id: keep-the-name
+  kind: agent-task
+  prompt: "Our published plugin is called helper-tools and we want to rename it to team-helper. What happens to people who already installed it, and which part of the plugin guide covers it?"
+  expected:
+    tool: search
+    assertions:
+      - {path: "/items", operator: some_object_contains, value: {guide_id: make-a-plugin}}
+- id: with-and-without
+  kind: agent-task
+  baseline: true
+  prompt: "I have a skill and a connector I want to ship together for Claude Code and Codex. List, in order, what I need to do to package them as a plugin that people install from a marketplace, and how I will know a new release reaches them."
+  expected:
+    tool: get_guide
+    arguments: {guide_id: make-a-plugin}
+    assertions:
+      - {path: "/id", operator: equals, value: make-a-plugin}
+- id: page-says-how-to-check
+  kind: browser-task
+  page: https://make-a-plugin.guides.hopperlabs.ai/
+  prompt: "You are on this page and have just written a plugin folder with a .claude-plugin/plugin.json and a marketplace. Using only the page, find out how to check the manifests before you publish, and say what you would run or send."
+  expected:
+    outcome: "The answer says to run claude plugin validate (with --strict before publishing) and, for Claude Code and Codex together, to send the files to check_plugin on the guide's connector."

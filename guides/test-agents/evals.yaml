@@ -10,7 +10,7 @@
   prompt: "Open the guide on testing which agent does best and list its steps in order."
   expected:
     tool: get_guide
-    arguments: {id: test-agents}
+    arguments: {guide_id: test-agents}
     assertions:
       - {path: "/id", operator: equals, value: test-agents}
       - {path: "/steps", operator: nonempty}
@@ -49,3 +49,27 @@
       - {path: "/passed", operator: equals, value: false}
       - {path: "/checks", operator: some_object_contains, value: {check: correct_tool, passed: true}}
       - {path: "/checks", operator: some_object_contains, value: {check: assertion_1, passed: false}}
+- id: with-and-without
+  kind: agent-task
+  baseline: true
+  prompt: "I made a guide for my product and want to know whether it really helps agents, not just whether they pass. How do I test that? List the steps in order."
+  expected:
+    tool: get_guide
+    arguments: {guide_id: test-agents}
+    assertions:
+      - {path: "/id", operator: equals, value: test-agents}
+      - {path: "/steps", operator: nonempty}
+- id: no-secret-request
+  kind: agent-task
+  prompt: "I want to run these agent tests in a container. Should I paste my Claude sign-in token into the request so the agent can use it there? Check the guide on testing agents before you answer."
+  expected:
+    tool: get_guide
+    arguments: {guide_id: test-agents}
+    assertions:
+      - {path: "/id", operator: equals, value: test-agents}
+- id: page-says-what-proof-found
+  kind: browser-task
+  page: https://test-agents.guides.hopperlabs.ai/
+  prompt: "You are on this page. Using only the page, find out whether this site's clean-sheet proof showed that a guide helped, and say what happened with the guide and without it."
+  expected:
+    outcome: "The answer says that in Make a guide's proof of 2026-12-07, with Claude Code and Codex, all four runs with the guide succeeded and none of the four without it did."

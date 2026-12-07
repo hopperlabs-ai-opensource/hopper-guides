@@ -11,6 +11,12 @@ weekly-report/
   scripts/collect.sh
 ```
 
+`decisions/files.s0` says which place each piece belongs in.
+
+## When is such a file read?
+
+Only when a step needs it. The agent reads the name and the description when it starts, the body when the skill is used, and a linked file when the job calls for it. A long file costs nothing on a run that never opens it.
+
 ## How deep can the files go?
 
 One level. Link every file from `SKILL.md` itself, and keep it no more than one folder below, as in `references/format.md`. A file that is reached only through another file is too deep.

@@ -1,0 +1,78 @@
+- id: must-every-time-as-a-line
+  title: A rule with no exceptions written as a line
+  symptom: The agent follows "Never edit the migrations folder" almost every time, and once it does not.
+  cause: An instruction file is context, and the agent may decide a line does not apply.
+  remedy: Make the rule a hook, a deny rule or a managed setting, and keep only guidance in the file.
+  step: decide
+- id: the-file-describes-the-code
+  title: A file that describes what the code already shows
+  symptom: The file is long, and the agent still misses the one line that mattered.
+  cause: It holds the folder layout, the architecture and common commands, which the agent reads for itself.
+  remedy: Keep only the commands, the misleading places, the decisions and what was corrected twice.
+  step: write
+- id: gemini-misses-agents-md
+  title: An AGENTS.md Gemini CLI never reads
+  symptom: Gemini CLI ignores the commands Claude Code, Codex and Grok Build follow.
+  cause: Gemini CLI reads GEMINI.md, and AGENTS.md only when context.fileName names it or a GEMINI.md imports it.
+  remedy: Name AGENTS.md in context.fileName in .gemini/settings.json, or put @./AGENTS.md on a line of its own in GEMINI.md.
+  step: root
+- id: claude-md-hides-agents-md
+  title: A CLAUDE.md beside AGENTS.md
+  symptom: Codex and Grok Build follow AGENTS.md, and Claude Code acts as if it had never seen it.
+  cause: Claude Code reads the CLAUDE files instead of AGENTS.md when one is in the start folder or above it.
+  remedy: Put @AGENTS.md on the first line of CLAUDE.md, with only Claude-specific lines below it.
+  step: claude
+- id: read-it-in-words
+  title: '"Read AGENTS.md" written as a sentence'
+  symptom: Claude Code follows AGENTS.md in some sessions and not in others.
+  cause: A sentence asking Claude to read the file shows it only if Claude decides to open it.
+  remedy: Replace the sentence with an @AGENTS.md line, outside backticks and code blocks.
+  step: claude
+- id: local-file-hides-it
+  title: A personal CLAUDE.local.md
+  symptom: After adding notes of your own in CLAUDE.local.md, Claude Code stops following AGENTS.md.
+  cause: CLAUDE.local.md counts as a CLAUDE.md, so Claude Code reads the CLAUDE files instead.
+  remedy: Keep a CLAUDE.md that imports AGENTS.md, or set Project instructions to claude-md-and-agents-md.
+  step: claude
+- id: symlink-on-windows
+  title: A CLAUDE.md symlink on Windows
+  symptom: On a Windows clone, CLAUDE.md holds only the words AGENTS.md.
+  cause: Git checks a committed symlink out as a one-line text file unless core.symlinks is enabled.
+  remedy: Replace the symlink with a CLAUDE.md that holds @AGENTS.md.
+  step: claude
+- id: override-left-behind
+  title: An AGENTS.override.md left in place
+  symptom: Codex ignores a change to AGENTS.md in one folder, and Claude Code ignores the override.
+  cause: Codex reads AGENTS.override.md instead of AGENTS.md in that folder, and Claude Code never reads the override.
+  remedy: Move what the override says into AGENTS.md, and delete the override when its change is over.
+  step: nested
+- id: codex-started-above
+  title: A nested file Codex never reads
+  symptom: Codex does not follow packages/api/AGENTS.md when it works in packages/api.
+  cause: Codex was started at the repository root, and it stops looking at the folder it starts in.
+  remedy: Start Codex in that folder, or put the line in the root AGENTS.md.
+  step: nested
+- id: mdc-rules-in-the-terminal
+  title: .mdc rules in Grok Build's terminal
+  symptom: Rules that work in the Agents Window do nothing in Grok Build's terminal.
+  cause: The terminal does not load .mdc files, and the Agents Window does not load plain .md rules.
+  remedy: Copy the rules into .grok/rules/ as .md files, or move what they say into AGENTS.md.
+  step: rules
+- id: paths-ignored-in-the-terminal
+  title: A path-scoped rule loaded everywhere
+  symptom: A rule meant only for test files fills every Grok Build terminal session.
+  cause: Grok Build's terminal strips a rule's front matter, paths and globs included, and loads it every session.
+  remedy: Keep it short enough to hold in every session, or move it into a nested AGENTS.md.
+  step: rules
+- id: codex-truncated
+  title: Instructions cut off for Codex
+  symptom: Codex follows the start of the instructions and not the end.
+  cause: What Codex reads on its way to the start folder comes to more than project_doc_max_bytes, 32 KiB by default, and it reads no further.
+  remedy: Shorten them, move detail into nested files, or raise project_doc_max_bytes.
+  step: limits
+- id: check-taken-as-proof
+  title: A clean check taken as proof
+  symptom: The check said ready, and an agent still did not follow a line.
+  cause: The check reads the files as the agents' documentation describes; it does not run the agents.
+  remedy: Ask each agent what its instructions say, then run the same task with and without the file.
+  step: check

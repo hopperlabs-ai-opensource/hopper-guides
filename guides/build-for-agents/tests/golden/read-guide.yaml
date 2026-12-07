@@ -1,0 +1,8 @@
+# A worked example: read this track through the connector, with its five guides in order. Run by scripts/prove.ts.
+id: read-guide
+task_id: read-guide
+inputs: {guide_id: build-for-agents}
+expected:
+  fields: [id, title, steps, track, sources, review_scope]
+  values: {id: build-for-agents, size: track, track: {guides: [design-tools, add-a-connector, write-a-skill, make-a-plugin, test-agents]}}
+execution: {status: not_run}

@@ -1,0 +1,42 @@
+- id: source-nothing-uses
+  title: A source nothing comes from
+  symptom: build_subject_graph returns an unused_source gap on a source.
+  cause: The page was listed because it looked relevant, and no word or rule was written from it.
+  remedy: Write the word or rule it was listed for, or take it off the list. A source stays only while something comes from it.
+  step: sources
+- id: word-with-two-meanings
+  title: One word with two meanings
+  symptom: build_subject_graph returns a two_meanings gap; two words share a term and their definitions differ.
+  cause: The word was defined in two places for two different things, such as when two word lists are joined.
+  remedy: Keep one meaning for the word and give the other thing a word of its own. Then change every rule that used it.
+  step: words
+- id: rule-says-more
+  title: A rule that says more than its source
+  symptom: Read again, the passage a rule cites does not say all the rule says. This guide said any Mermaid viewer draws the mind map, and that llms.txt is not a standard from a standards body; neither page says so, and both sentences were changed on 2026-12-07.
+  cause: A word such as any, always or not was added from what the writer believed, not copied from the source.
+  remedy: Hold each rule against the passage it cites and cut what the passage does not say. Where the source says less, the rule says less.
+  step: rules
+- id: rule-with-no-source
+  title: A rule with no source
+  symptom: build_subject_graph returns a no_source gap on a rule or a word.
+  cause: The rule was written from what the person knows, before anyone found where it is written down.
+  remedy: Find the page that says it and add that source's id, or leave the rule out until someone does. Never fill the gap with a guess.
+  step: link
+- id: id-that-names-nothing
+  title: An id that names nothing
+  symptom: build_subject_graph returns an unknown_source or unknown_word gap, such as a rule that names skills-spec when the source's id is spec.
+  cause: An id was typed from memory, or renamed in one list and not in the others.
+  remedy: Copy each id from the list that defines it, and rename an id in every list in the same edit.
+  step: link
+- id: same-id-twice
+  title: The same id twice in one list
+  symptom: build_subject_graph refuses the lists with a message such as Two sources have the id spec, and draws nothing.
+  cause: Two entries were given the same id, such as when one entry is copied to start the next.
+  remedy: Give each entry its own id, then run the tool again.
+  step: link
+- id: address-that-moved
+  title: An address typed by hand that does not open
+  symptom: A link in the skill or on the page returns Not Found. On 2026-12-07 this guide's skill sent agents to guides.hopperlabs.ai/guides/graph-a-subject.md, and its page ran curl on guides.hopperlabs.ai/words.md; both returned 404.
+  cause: The addresses were typed by hand, and nothing opened them before the guide was published or after the site changed.
+  remedy: Open every address in the skill and the page before publishing, and replace each one that does not open. Where a tool can answer, as define_word does, use the tool instead of a typed address.
+  step: use

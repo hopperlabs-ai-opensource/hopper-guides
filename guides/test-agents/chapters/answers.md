@@ -7,12 +7,14 @@ The tool you expect, the facts it must be given, and facts that must hold in the
 A fact about the result has three parts:
 
 - `path`: where to look in the result, such as `/ready` or `/items`.
-- `operator`: `equals`, `nonempty`, `object_contains` or `some_object_contains`.
+- `operator`: how to compare.
 - `value`: what to compare with, when the operator needs one.
+
+This site's grader knows four operators: `equals`, `nonempty`, `object_contains` and `some_object_contains`.
 
 ## How strict should a fact be?
 
-Strict about the answer, loose about its wording. Anthropic warns against tests that reject a correct answer over formatting, punctuation or another valid phrasing. Compare one field with one value. Do not compare whole sentences.
+Strict about the answer, loose about its wording. Anthropic's article on testing agents lists, as a weakness of graders written as code, that they break on valid answers that do not match the expected pattern exactly. Compare one field with one value, never whole sentences.
 
 ## What cannot be checked?
 

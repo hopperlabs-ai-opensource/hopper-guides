@@ -14,4 +14,4 @@ Give each one a short id, a title and its address:
 
 ## Does a source have to be official?
 
-No, but say what it is. The page that describes `llms.txt`, a list a site keeps for agents, is a proposal by one author. It is not a standard from a standards body. It is still the right source for what an `llms.txt` file holds, because that is where the claim comes from.
+No, but say what it is. The page that describes `llms.txt`, a Markdown file a site keeps for agents, calls itself a proposal and names one author. It is still the right source for what an `llms.txt` file holds, because that is where the claim comes from.

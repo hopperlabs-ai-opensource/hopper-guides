@@ -1,0 +1,226 @@
+{
+ "about": "Three rules from the Agent Skills specification, written as one source, three words and three rules, sent as they are.",
+ "ran_at": "2026-12-07T10:30:49.380Z",
+ "connector": "https://app.guides.hopperlabs.ai/api/mcp/graph-a-subject",
+ "tool": "build_subject_graph",
+ "arguments": {
+  "subject": "Agent Skills",
+  "sources": [
+   {
+    "id": "spec",
+    "title": "Agent Skills specification",
+    "url": "https://agentskills.io/specification.md"
+   }
+  ],
+  "words": [
+   {
+    "id": "skill",
+    "term": "Skill",
+    "definition": "A folder that holds at least a SKILL.md file.",
+    "sources": [
+     "spec"
+    ]
+   },
+   {
+    "id": "name",
+    "term": "Name",
+    "definition": "The field in SKILL.md that names the skill.",
+    "sources": [
+     "spec"
+    ],
+    "also": [
+     "skill"
+    ]
+   },
+   {
+    "id": "description",
+    "term": "Description",
+    "definition": "The field in SKILL.md that says what the skill does and when to use it.",
+    "sources": [
+     "spec"
+    ],
+    "also": [
+     "skill"
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "id": "name-length",
+    "says": "The name of a skill is at most 64 characters.",
+    "sources": [
+     "spec"
+    ],
+    "words": [
+     "name"
+    ]
+   },
+   {
+    "id": "name-characters",
+    "says": "The name of a skill uses only lowercase letters, numbers and hyphens.",
+    "sources": [
+     "spec"
+    ],
+    "words": [
+     "name"
+    ]
+   },
+   {
+    "id": "description-length",
+    "says": "The description of a skill is at most 1024 characters.",
+    "sources": [
+     "spec"
+    ],
+    "words": [
+     "description"
+    ]
+   }
+  ]
+ },
+ "result": {
+  "ready": true,
+  "counts": {
+   "sources": 1,
+   "words": 3,
+   "rules": 3,
+   "links": 18
+  },
+  "nodes": [
+   {
+    "id": "subject",
+    "kind": "subject",
+    "label": "Agent Skills"
+   },
+   {
+    "id": "source:spec",
+    "kind": "source",
+    "label": "Agent Skills specification"
+   },
+   {
+    "id": "word:skill",
+    "kind": "word",
+    "label": "Skill"
+   },
+   {
+    "id": "word:name",
+    "kind": "word",
+    "label": "Name"
+   },
+   {
+    "id": "word:description",
+    "kind": "word",
+    "label": "Description"
+   },
+   {
+    "id": "rule:name-length",
+    "kind": "rule",
+    "label": "The name of a skill is at most 64 characters."
+   },
+   {
+    "id": "rule:name-characters",
+    "kind": "rule",
+    "label": "The name of a skill uses only lowercase letters, numbers and hyphens."
+   },
+   {
+    "id": "rule:description-length",
+    "kind": "rule",
+    "label": "The description of a skill is at most 1024 characters."
+   }
+  ],
+  "links": [
+   {
+    "from": "source:spec",
+    "to": "subject",
+    "kind": "part_of"
+   },
+   {
+    "from": "word:skill",
+    "to": "subject",
+    "kind": "part_of"
+   },
+   {
+    "from": "word:name",
+    "to": "subject",
+    "kind": "part_of"
+   },
+   {
+    "from": "word:description",
+    "to": "subject",
+    "kind": "part_of"
+   },
+   {
+    "from": "rule:name-length",
+    "to": "subject",
+    "kind": "part_of"
+   },
+   {
+    "from": "rule:name-characters",
+    "to": "subject",
+    "kind": "part_of"
+   },
+   {
+    "from": "rule:description-length",
+    "to": "subject",
+    "kind": "part_of"
+   },
+   {
+    "from": "word:skill",
+    "to": "source:spec",
+    "kind": "comes_from"
+   },
+   {
+    "from": "word:name",
+    "to": "source:spec",
+    "kind": "comes_from"
+   },
+   {
+    "from": "word:name",
+    "to": "word:skill",
+    "kind": "related"
+   },
+   {
+    "from": "word:description",
+    "to": "source:spec",
+    "kind": "comes_from"
+   },
+   {
+    "from": "word:description",
+    "to": "word:skill",
+    "kind": "related"
+   },
+   {
+    "from": "rule:name-length",
+    "to": "source:spec",
+    "kind": "comes_from"
+   },
+   {
+    "from": "rule:name-length",
+    "to": "word:name",
+    "kind": "uses"
+   },
+   {
+    "from": "rule:name-characters",
+    "to": "source:spec",
+    "kind": "comes_from"
+   },
+   {
+    "from": "rule:name-characters",
+    "to": "word:name",
+    "kind": "uses"
+   },
+   {
+    "from": "rule:description-length",
+    "to": "source:spec",
+    "kind": "comes_from"
+   },
+   {
+    "from": "rule:description-length",
+    "to": "word:description",
+    "kind": "uses"
+   }
+  ],
+  "gaps": [],
+  "mind_map": "mindmap\n  root((Agent Skills))\n    Sources\n      Agent Skills specification\n    Words\n      Skill\n      Name\n      Description\n    Rules\n      The name of a skill is at most 64 characters.\n      The name of a skill uses only lowercase letters, numbers and hyphens.\n      The description of a skill is at most 1024 characters.",
+  "next": "Nothing is missing. Paste mind_map into any Mermaid viewer to see the picture, then keep the three lists where your pages and your agents both read them."
+ }
+}

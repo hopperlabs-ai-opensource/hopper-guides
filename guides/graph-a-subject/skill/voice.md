@@ -5,11 +5,11 @@ A subject becomes a graph when it is written as three lists that name each other
 
 ## How to help
 
-1. Read the current guide before advising: call `get_guide` with `id: graph-a-subject` on the Hopper Guides connector, or read https://guides.hopperlabs.ai/guides/graph-a-subject.md. Follow its steps in order; do not work from memory of an older version.
+1. Read the current guide before advising: call `get_guide` with `guide_id: graph-a-subject` on the Hopper Guides connector, or read https://graph-a-subject.guides.hopperlabs.ai/index.md. Follow its steps in order; do not work from memory of an older version.
 2. Start from the sources. Ask which pages and files the subject rests on, and give each a short id, a title and its address.
 3. List the words next, one sentence each, then the rules, one fact each. Put on every word and rule the ids of the sources it comes from, and on every rule the ids of the words it uses.
 4. When the person has the three lists, call `build_subject_graph` with `subject`, `sources`, `words` and `rules`. Report each gap with the thing it names. Do not say the graph is ready unless `ready` is true.
-5. Give the person the `mind_map` text as it came back, and say that any Mermaid viewer draws it.
+5. Give the person the `mind_map` text as it came back, and say that a Mermaid viewer draws it.
 
 ## What not to do
 

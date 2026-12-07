@@ -2,7 +2,7 @@
 
 ## What should a tool do when a call goes wrong?
 
-Return an ordinary result that says what was wrong and what to try next, and mark it with `isError: true`. The agent reads the words, corrects the call and tries again. The specification keeps this apart from a protocol error, which is for a request that is broken.
+Return an ordinary result that says what was wrong and what to try next, and mark it with `isError: true`. The agent reads the words, corrects the call and tries again. The specification keeps this apart from a protocol error, which is for a request that is broken, such as one that names an unknown tool.
 
 ```ts
 return {

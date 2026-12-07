@@ -1,0 +1,158 @@
+{
+ "schemaVersion": "hopper.graphs-playbook.playbook.v1",
+ "playbook": "write-agent-instructions",
+ "version": "1.0.0",
+ "supersedes": null,
+ "title": "Write agent instructions",
+ "summary": "Give every coding agent that works in one repository the same short instructions: decide what belongs in an instruction file, write only what agents cannot find out, put AGENTS.md at the root, bring it to Claude Code with an import, scope parts with nested files and rules each agent reads, stay under each agent's limits, and check what each agent reads.",
+ "kind": "playbook-kind:configuration",
+ "publishedAt": "2026-12-07T12:00:00Z",
+ "authoredBy": "agent (Claude Opus 5.5), from Claude Code's, Codex's and Grok Build's documentation captured on 2026-12-07, HopperLabs' Patterns entry for AGENTS.md, and this site's own check_agent_instructions tool",
+ "parameters": [
+  {
+   "name": "start-folder",
+   "kind": "parameter-kind:text",
+   "required": false,
+   "description": "The folder the agents are started in, from the repository's top folder, when it is not the top folder.",
+   "example": "packages/api"
+  }
+ ],
+ "preconditions": [
+  {
+   "precondition": "repository",
+   "description": "A repository the person works in with coding agents, where instruction files can be committed.",
+   "kind": "check-kind:human",
+   "expected": "the person names the repository and the agents that work in it"
+  },
+  {
+   "precondition": "check-reachable",
+   "description": "The Hopper Guides connector, for check_agent_instructions. Without it, read the guide as plain text and say the check did not run.",
+   "kind": "check-kind:human",
+   "expected": "check_agent_instructions is among the agent's tools, or the person is told the check needs the connector"
+  }
+ ],
+ "steps": [
+  {
+   "step": "decide",
+   "title": "Decide what belongs in it",
+   "kind": "step-kind:decision",
+   "instruction": "List what agents keep needing to be told in this repository. For each line, decide with decisions/decide.s0 whether it goes in the shared file, a nested file or rule, a skill, a hook, or nowhere.",
+   "verification": {
+    "description": "Every line has a place from decisions/decide.s0, and lines with no exceptions are marked for a hook.",
+    "kind": "check-kind:human",
+    "expected": "each line marked shared-file, nested-file-or-rule, skill, hook or leave-out"
+   },
+   "traps": [
+    "must-every-time-as-a-line"
+   ]
+  },
+  {
+   "step": "write",
+   "title": "Write what agents cannot find out",
+   "kind": "step-kind:repository",
+   "instruction": "Write AGENTS.md under headings, one instruction per bullet: the exact commands that confirm work, places where the code misleads, decisions that are not in the code, and what agents were corrected on twice. Leave out the layout, whole style guides and common commands. Put no key, password or token in it.",
+   "verification": {
+    "description": "Each line can be checked, at least one command is written down, and nothing secret is in the file.",
+    "kind": "check-kind:repository",
+    "expected": "no vague_instruction, no_commands, dense_paragraph or secret_like finding from check_agent_instructions"
+   },
+   "traps": [
+    "the-file-describes-the-code"
+   ]
+  },
+  {
+   "step": "root",
+   "title": "Put AGENTS.md at the root",
+   "kind": "step-kind:cli",
+   "instruction": "Put AGENTS.md at the repository's top folder, where Codex, Grok Build and Claude Code look, and commit it so everyone who clones the repository has it.",
+   "command": "git add AGENTS.md",
+   "verification": {
+    "description": "AGENTS.md is committed at the top folder.",
+    "kind": "check-kind:command",
+    "expected": "AGENTS.md is listed",
+    "command": "git ls-files --error-unmatch AGENTS.md"
+   },
+   "traps": [
+    "gemini-misses-agents-md"
+   ]
+  },
+  {
+   "step": "claude",
+   "title": "Bring it to Claude Code",
+   "kind": "step-kind:decision",
+   "instruction": "Decide with decisions/claude.s0 how Claude Code gets AGENTS.md. For an import, write a CLAUDE.md beside it whose first line is @AGENTS.md, outside any code, with only Claude-specific lines below it.",
+   "verification": {
+    "description": "Claude Code reads AGENTS.md at the start of a session, directly or through the import.",
+    "kind": "check-kind:repository",
+    "expected": "no claude_md_hides_agents_md, read_in_words, import_in_code_span or symlink_as_text finding from check_agent_instructions"
+   },
+   "traps": [
+    "claude-md-hides-agents-md",
+    "read-it-in-words",
+    "local-file-hides-it",
+    "symlink-on-windows"
+   ]
+  },
+  {
+   "step": "nested",
+   "title": "Scope a part with nested files",
+   "kind": "step-kind:repository",
+   "instruction": "Where one folder needs lines of its own, put an AGENTS.md in that folder holding only those lines. Use AGENTS.override.md only for a short-lived change, and start Codex in that folder when it works there.",
+   "verification": {
+    "description": "Each nested file is read by the agents in use when they work in its folder.",
+    "kind": "check-kind:repository",
+    "expected": "each nested file read at-start or on-demand when check_agent_instructions is given that folder as start_folder"
+   },
+   "traps": [
+    "override-left-behind",
+    "codex-started-above"
+   ]
+  },
+  {
+   "step": "rules",
+   "title": "Carry rules folders across agents",
+   "kind": "step-kind:repository",
+   "instruction": "Keep a rule for one topic where each agent in use reads it: .claude/rules/ for Claude Code, .grok/rules/ or plain .md directly in .claude/rules/ for Grok Build's terminal, and .mdc in .cursor/rules for its Agents Window.",
+   "verification": {
+    "description": "Every rules file is read by each agent it is meant for.",
+    "kind": "check-kind:repository",
+    "expected": "no md_ignored_in_agents_window, mdc_not_in_terminal or nested_rules_terminal finding from check_agent_instructions"
+   },
+   "traps": [
+    "mdc-rules-in-the-terminal",
+    "paths-ignored-in-the-terminal"
+   ]
+  },
+  {
+   "step": "limits",
+   "title": "Stay under each agent's limits",
+   "kind": "step-kind:repository",
+   "instruction": "Keep each CLAUDE.md and AGENTS.md under 200 lines and each rule under 500, keep the files Codex reads under 32 KiB together, and keep each file that loads on demand under 40,000 characters.",
+   "verification": {
+    "description": "No file is over an agent's limit.",
+    "kind": "check-kind:repository",
+    "expected": "no long_file, codex_over_limit or on_demand_cut finding from check_agent_instructions"
+   },
+   "traps": [
+    "codex-truncated"
+   ]
+  },
+  {
+   "step": "check",
+   "title": "Check what each agent reads",
+   "kind": "step-kind:check",
+   "instruction": "Call check_agent_instructions with every instruction file by its path from the top folder, and {start-folder} as start_folder when the agents start elsewhere. Fix each error and check again. Then ask each agent what its instructions say: /context all in Claude Code, codex --ask-for-approval never \"Summarize the current instructions.\", and grok inspect.",
+   "verification": {
+    "description": "check_agent_instructions answers ready, and each agent showed the files it loaded.",
+    "kind": "check-kind:api",
+    "expected": "ready: true"
+   },
+   "traps": [
+    "check-taken-as-proof"
+   ]
+  }
+ ],
+ "traps": [],
+ "notes": [],
+ "cites": []
+}

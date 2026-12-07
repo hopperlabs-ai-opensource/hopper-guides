@@ -1,0 +1,167 @@
+{
+ "schemaVersion": "hopper.graphs-playbook.playbook.v1",
+ "playbook": "add-a-connector",
+ "version": "1.0.0",
+ "supersedes": null,
+ "title": "Give your product a connector",
+ "summary": "Put a product at one public https address that every agent can add: pick the requests people make, write a Model Context Protocol server with a tool for each, return errors an agent can act on, host it, ask it for its tools, and give each client its own line.",
+ "kind": "playbook-kind:provisioning",
+ "publishedAt": "2026-12-07T12:00:00Z",
+ "authoredBy": "agent (Claude Opus 5.5), from the protocol's revision 2026-07-28, the TypeScript package's documentation, each client's documentation captured on 2026-12-07, and this site's own connector",
+ "parameters": [
+  {
+   "name": "name",
+   "kind": "parameter-kind:identifier",
+   "required": true,
+   "description": "The short name people add the connector under, in lowercase letters, digits and hyphens.",
+   "example": "notes"
+  },
+  {
+   "name": "url",
+   "kind": "parameter-kind:text",
+   "required": true,
+   "description": "The server's full public address, starting with https.",
+   "example": "https://notes.example.com/mcp"
+  },
+  {
+   "name": "site",
+   "kind": "parameter-kind:hostname",
+   "required": false,
+   "description": "The product's own website, where the address and llms.txt are published.",
+   "example": "notes.example.com"
+  }
+ ],
+ "preconditions": [
+  {
+   "precondition": "runtime",
+   "description": "A JavaScript runtime that runs TypeScript, such as Bun, in the folder where the server is written.",
+   "kind": "check-kind:command",
+   "expected": "a version number",
+   "command": "bun --version"
+  },
+  {
+   "precondition": "public-host",
+   "description": "A place that gives the server a public address starting with https, such as Cloudflare Workers, Deno Deploy or a server of your own.",
+   "kind": "check-kind:human",
+   "expected": "the person names where the server will run"
+  }
+ ],
+ "steps": [
+  {
+   "step": "jobs",
+   "title": "Pick the jobs",
+   "kind": "step-kind:decision",
+   "instruction": "List what people already ask the product for, each in their own words. Decide each request with decisions/jobs.s0 from four facts: people ask for it, it needs the product, it changes something, the connector has sign-in. Keep the requests whose answer is tool-now, and write for each what it needs to be told and what it gives back.",
+   "verification": {
+    "description": "Every request on the list has the answer decisions/jobs.s0 gives, and no tool that changes something is kept before sign-in.",
+    "kind": "check-kind:human",
+    "expected": "a short list of requests, each keep: tool-now, each with its inputs and what it returns"
+   }
+  },
+  {
+   "step": "server",
+   "title": "Write the server",
+   "kind": "step-kind:repository",
+   "instruction": "Write one file that imports createMcpHandler and McpServer from @modelcontextprotocol/server. Give createMcpHandler a function that makes a new McpServer, adds every tool, and returns the server. Keep nothing between requests; a tool that must remember something hands back a handle and takes it as an argument.",
+   "verification": {
+    "description": "Every registerTool call is inside the function given to createMcpHandler.",
+    "kind": "check-kind:repository",
+    "expected": "no tool added to a server made outside the function"
+   },
+   "traps": [
+    "tools-outside-the-function",
+    "state-kept-in-a-session"
+   ]
+  },
+  {
+   "step": "tool",
+   "title": "Add a tool",
+   "kind": "step-kind:repository",
+   "instruction": "For each kept request, call registerTool with a name in lowercase and hyphens, a description that says what it does and when to use it, an inputSchema, and a function that does the work. Mark each tool that only reads with annotations: {readOnlyHint: true}.",
+   "verification": {
+    "description": "Each tool has a name, a description and an inputSchema, and each tool that only reads carries readOnlyHint: true.",
+    "kind": "check-kind:repository",
+    "expected": "one registerTool call per kept request"
+   }
+  },
+  {
+   "step": "errors",
+   "title": "Return fixable errors",
+   "kind": "step-kind:repository",
+   "instruction": "When a call cannot be done, return content that says what was wrong and the next call to make, with isError: true. Leave out anything private, such as a file path on the server.",
+   "verification": {
+    "description": "A call with an argument that matches nothing gets a result with isError: true and words that name the next call.",
+    "kind": "check-kind:repository",
+    "expected": "no tool that answers only \"not found\" or throws"
+   },
+   "traps": [
+    "not-found-error"
+   ]
+  },
+  {
+   "step": "host",
+   "title": "Put it at an address",
+   "kind": "step-kind:decision",
+   "instruction": "Decide with decisions/host.s0 where the server runs and whether it needs sign-in first. Host it at {url}: export default the handler on Bun, Deno or Cloudflare Workers, or wrap it with toNodeHandler on Node.js. Put originValidationResponse and hostHeaderValidationResponse in front of the handler with the names it serves.",
+   "verification": {
+    "description": "The address answers a browser's GET with 405, which shows the endpoint is there and takes POST.",
+    "kind": "check-kind:http",
+    "expected": "405",
+    "command": "curl -s -o /dev/null -w '%{http_code}\\n' {url}"
+   },
+   "traps": [
+    "local-address-in-apps",
+    "no-origin-check"
+   ]
+  },
+  {
+   "step": "try",
+   "title": "Ask it for its tools",
+   "kind": "step-kind:cli",
+   "instruction": "Send the 2026-07-28 tools/list request to {url}, with the version and method in the headers and the version in _meta. Read each tool's name, description and inputSchema as an agent would, and fix any that is unclear.",
+   "command": "curl -s -X POST {url} -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -H 'MCP-Protocol-Version: 2026-07-28' -H 'Mcp-Method: tools/list' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}'",
+   "verification": {
+    "description": "The answer is a JSON result whose tools list names every tool.",
+    "kind": "check-kind:command",
+    "expected": "result.tools holds one entry per tool, each with name, description and inputSchema",
+    "command": "curl -s -X POST {url} -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -H 'MCP-Protocol-Version: 2026-07-28' -H 'Mcp-Method: tools/list' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}'"
+   },
+   "traps": [
+    "browser-as-test",
+    "old-form-refused"
+   ]
+  },
+  {
+   "step": "clients",
+   "title": "Add it to each client",
+   "kind": "step-kind:cli",
+   "instruction": "Call connector_setup with {name} and {url} on the Hopper Guides connector. Report each finding as given. Give each client the text it returns, and say which lines were read in documentation, not run.",
+   "command": "claude mcp add --transport http {name} {url}",
+   "verification": {
+    "description": "Claude Code lists the server under its name, with its status.",
+    "kind": "check-kind:command",
+    "expected": "the server named {name} at {url}",
+    "command": "claude mcp get {name}"
+   },
+   "traps": [
+    "url-without-type",
+    "underscore-in-name"
+   ]
+  },
+  {
+   "step": "find",
+   "title": "Help agents find it",
+   "kind": "step-kind:repository",
+   "instruction": "Put {url} on a page of the product's own site with the line each client needs. Add a link to that page in llms.txt with a few words on what the tools do. If the server is public, describe it in server.json with the address under remotes and publish it with mcp-publisher publish.",
+   "verification": {
+    "description": "The site's llms.txt links to the connector's page.",
+    "kind": "check-kind:http",
+    "expected": "a line that links to the page with the address",
+    "command": "curl -s https://{site}/llms.txt"
+   }
+  }
+ ],
+ "traps": [],
+ "notes": [],
+ "cites": []
+}

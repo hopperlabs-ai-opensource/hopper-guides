@@ -1,13 +1,25 @@
-schema_version: hopperlabs.guide-kit.v1
+schema_version: hopperlabs.guide-kit.v2
 id: write-a-skill
 title: Write a skill
-description: Turn a job you keep explaining to an agent into one skill folder that Claude, Codex and Gemini load when that job comes up.
+description: Turn a job you keep explaining to an agent into one skill folder that Claude, Codex, Gemini and Grok Build load when that job comes up.
+size: guide
+job: Turn a job you keep explaining to an agent into one skill folder that agents load when that job comes up.
+outcome: A skill folder whose SKILL.md has a name that matches the folder and a description that says what and when, checked with nothing to fix, placed where each agent looks or shared as a plugin, and tried on real requests with and without it.
+visibility: public
+licence: CC-BY-4.0
+edition: {number: 2, date: "2026-12-07", changes: "Rewritten to Guide spec v2 with every agent's folders and plugin steps read again from current documentation, Grok Build added, the Codex install and Claude sync facts corrected, and claims, rails, decisions, traps and a whole example skill added."}
+links:
+  - {guide: add-a-connector, kind: needs, why: "The tools a skill calls are on a connector built the way that guide builds one."}
+  - {guide: test-agents, kind: needs, why: "Whether the skill helps is found by running agents with and without it the way that guide runs them."}
+  - {guide: makeaguide, kind: part-of, why: "On a site of your own, the skill is one of the things a guide becomes."}
+  - {guide: build-for-agents, kind: part-of, why: "Teaching agents when to use the tools is the third step of the track."}
+budget: {get_guide_tokens: 5000, skill_tokens: 2000, minutes: 60}
 audiences:
   - Someone who wants an agent to do a job their way every time
 status: published
 reviewer: null
-last_reviewed: "2026-12-06"
-review_scope: Written from the primary pages listed as sources, read on 2026-12-06, and from this site's own files. No outside reviewer.
+last_reviewed: "2026-12-07"
+review_scope: Written from the primary pages listed as sources, read on 2026-12-06 and 2026-12-07 and from the Official Documentation graph's captures of 2026-12-07, and from this site's own files. The example skill was run through the site's check on 2026-12-07; the agents' folders and plugin commands were read, not run. No outside reviewer.
 not_attested_reason:
   reviewer: No named reviewer outside the team that wrote it.
 owner:

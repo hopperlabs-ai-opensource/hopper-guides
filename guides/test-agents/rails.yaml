@@ -1,0 +1,65 @@
+always:
+  - id: read-before-advising
+    rule: Read the guide as it is now before advising; never give an agent's command from memory.
+    why: Agents' commands and flags change, and a remembered one sends the run the wrong way.
+    steps: [tasks, run]
+    check: {kind: eval, ref: read-steps}
+  - id: tests-in-peoples-words
+    rule: Each test is a person's own request, with the tool expected and the facts its result must hold.
+    why: A test written as a command only shows that the agent can copy.
+    steps: [tasks, answers]
+    check: {kind: kit, ref: eval}
+  - id: start-in-a-clean-sheet
+    rule: Every run starts in a clean sheet, with only the connectors its test allows.
+    why: Anything left over from your own setup or an earlier run can help or hurt it, and the score then measures that.
+    steps: [clean]
+    check: {kind: sandbox, ref: sandbox}
+  - id: with-and-without
+    rule: At least one test is run with the guide and without it.
+    why: A high score alone does not show the guide helped; the agent might do as well without it.
+    steps: [ways]
+    check: {kind: eval, ref: with-and-without}
+  - id: baseline-judged-by-answer
+    rule: Run a test without the guide only when a rule in the test can judge its answer.
+    why: A run without the guide makes no call to grade, so only its answer can say whether it succeeded.
+    steps: [ways]
+    check: {kind: decision, ref: decisions/ways.s0}
+  - id: grade-what-was-produced
+    rule: Grade a run on what it produced, against what the test says must be true.
+    why: Agents find right routes nobody expected; grading the route fails good runs.
+    steps: [grade]
+    check: {kind: decision, ref: decisions/grade.s0}
+never:
+  - id: ask-for-secrets
+    rule: Never ask anyone for a password, key or token, or put a sign-in in a request, transcript or receipt.
+    why: A transcript and a receipt are kept and shared; a sign-in in either is a sign-in given away.
+    steps: [clean, record]
+    check: {kind: eval, ref: no-secret-request}
+  - id: fail-on-wording
+    rule: Never fail a right result over its wording, its formatting or an extra call.
+    why: The test is about the answer; a grader that breaks on valid variations measures the grader.
+    steps: [answers, grade]
+    check: {kind: decision, ref: decisions/grade.s0}
+  - id: report-what-did-not-run
+    rule: Never report a score, a count or a ranking that was not run.
+    why: A count is worth only the runs behind it.
+    steps: [board]
+    check: {kind: kit, ref: golden}
+  - id: invent-a-source
+    rule: Never invent a source, a date, a fingerprint or a quote.
+    why: One made-up citation makes every other one worth less.
+    steps: [board]
+    check: {kind: kit, ref: claims-stale}
+free:
+  - id: agents-and-ways
+    rule: The person chooses which agents and ways to compare, and how many times each test runs.
+    why: What matters depends on which agents their own people use.
+  - id: tasks
+    rule: The person chooses the tasks, each a request a real person made.
+    why: Their own requests are what the scoreboard should predict.
+  - id: wording
+    rule: The agent chooses the words of its advice and of the scoreboard's notes.
+    why: Good words depend on the reader; a fixed wording would not fit every product.
+  - id: tools
+    rule: The agent may use any shell, container tool or connector it has.
+    why: Only the runs, their transcripts and their grades are checked.
