@@ -23,8 +23,10 @@ steps:
     does: Keep one template with placeholders; put what differs between copies in the spec.
   - chapter: render
     does: Same inputs, same bytes. Keep the clock out, sort what you list, render twice and compare.
+    show: {path: guides/make-a-factory/examples/mini-factory/render.ts, after: "export function renderCopy", lines: 14}
   - chapter: manifest
     does: Write down every file the factory made, with its fingerprint, and the fingerprint of each input.
+    show: {path: guides/make-a-factory/examples/mini-factory/manifest.json, after: "\"files\": [", lines: 9}
   - chapter: check
     does: A check that finds drift stops and names the file. It never only warns.
     show: {path: connector/src/tools/check-factory-manifest.ts, after: "name: 'check_factory_manifest'", lines: 3}

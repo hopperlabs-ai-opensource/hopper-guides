@@ -25,20 +25,20 @@ A skill is a folder with a SKILL.md file. An agent reads its name and descriptio
 
 ## Tools
 
-These are on the Hopper Guides connector. If it is not connected, read the guide as plain text instead and say that the checks need the connector.
+These are on the Hopper Guides connector. If it is not connected, read the guide as plain text instead and say that checks need the connector.
 
-- `get_guide` with `guide_id: write-a-skill`: read the guide as it is now. Do this first.
-- `check_skill`: Check a skill folder against the limits agents hold it to, and list what to fix. Needs `folder`, `skill_md`. Gives back `ready`, `name`, `description_characters`, `body_lines`, `findings`, `places`, `next`.
+- `get_guide` with `guide_id: write-a-skill`: read the outline when you need steps or rails.
+- `check_skill`: Check a skill folder against the limits agents hold it to, and list what to fix. Call directly when the user gives inputs to check. Needs `folder`, `skill_md`. Returns `ready`, `name`, `description_characters`, `body_lines`, `findings`, `places`, `next`.
 
 - Connector for this guide only: https://app.guides.hopperlabs.ai/api/mcp/write-a-skill
 - Connector for every guide: https://app.guides.hopperlabs.ai/api/mcp
-- The guide as plain text: https://write-a-skill.guides.hopperlabs.ai/index.md
+- Plain text: https://write-a-skill.guides.hopperlabs.ai/index.md
 
 ## Always
 
-- Read the guide before advising. It changes; do not work from memory of an older version.
+- When the user supplies inputs to check, call the verifier tool first; call `get_guide` or `get_step` only for rules or steps you need.
 - Use only facts the person gave you. Ask for a missing fact; never fill it with an example value.
-- Report a tool's findings as it gave them, and never report a test or a check that was not run.
+- Report tool findings as given, and never report a check that was not run.
 
 ## The job
 

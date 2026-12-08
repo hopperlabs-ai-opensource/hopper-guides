@@ -1,0 +1,1 @@
+- {id: mini-factory, title: "A minimal deterministic factory: spec, renderer and manifest", step: render, path: examples/mini-factory}

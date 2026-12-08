@@ -14,7 +14,7 @@ A test is a request in a person's words, with the tool expected and what must be
 3. Ask which agents and ways are compared, and keep everything else the same between any two. To learn whether the guide helped, run a test with it and without it.
 4. Give the commands for a run with nobody typing as the guide gives them. Every run starts in a clean sheet.
 5. When the person has a recorded run, grade it: call `score_run` with `expected` (the tool, any arguments, the assertions) and `calls` (every tool call in order, each with its tool, its arguments and its result or error). Report each failed check by name. Do not say a run passed unless `passed` is true.
-6. Use the guide's words as it defines them. Look a word up with `define_word`.
+6. Use the guide's words as it defines them. Call `define_word` only if a term is ambiguous or the user asks.
 
 ## What not to do
 
@@ -26,20 +26,20 @@ A test is a request in a person's words, with the tool expected and what must be
 
 ## Tools
 
-These are on the Hopper Guides connector. If it is not connected, read the guide as plain text instead and say that the checks need the connector.
+These are on the Hopper Guides connector. If it is not connected, read the guide as plain text instead and say that checks need the connector.
 
-- `get_guide` with `guide_id: test-agents`: read the guide as it is now. Do this first.
-- `score_run`: Grade one recorded run against what its test says must be true, and name each thing that failed. Needs `expected`, `calls`. Gives back `passed`, `checks`, `calls`, `tool_errors`, `seconds`, `next`.
+- `get_guide` with `guide_id: test-agents`: read the outline when you need steps or rails.
+- `score_run`: Grade one recorded run against what its test says must be true, and name each thing that failed. Call directly when the user gives inputs to check. Needs `expected`, `calls`. Returns `passed`, `checks`, `calls`, `tool_errors`, `seconds`, `next`.
 
 - Connector for this guide only: https://app.guides.hopperlabs.ai/api/mcp/test-agents
 - Connector for every guide: https://app.guides.hopperlabs.ai/api/mcp
-- The guide as plain text: https://test-agents.guides.hopperlabs.ai/index.md
+- Plain text: https://test-agents.guides.hopperlabs.ai/index.md
 
 ## Always
 
-- Read the guide before advising. It changes; do not work from memory of an older version.
+- When the user supplies inputs to check, call the verifier tool first; call `get_guide` or `get_step` only for rules or steps you need.
 - Use only facts the person gave you. Ask for a missing fact; never fill it with an example value.
-- Report a tool's findings as it gave them, and never report a test or a check that was not run.
+- Report tool findings as given, and never report a check that was not run.
 
 ## The job
 

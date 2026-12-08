@@ -49,4 +49,4 @@ At the end: An AGENTS.md at the repository root that holds only what agents cann
 
 By HopperLabs, under Creative Commons Attribution 4.0 International (CC BY 4.0): see [LICENSE](../../LICENSE) and, for how to give credit, [NOTICE](../../NOTICE).
 
-Made from commit `2175b129cdf682293fdbc441c3ef3ec7371e4711` of the guides; do not edit it here, the next edition replaces it.
+Made from commit `813ea345bb7ae19c27f6a74b11a715f61d6b03ff` of the guides; do not edit it here, the next edition replaces it.

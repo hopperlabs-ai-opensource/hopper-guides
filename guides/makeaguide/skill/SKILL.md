@@ -20,25 +20,25 @@ A guide is one job someone finishes, written as steps in one folder. The page, i
 
 - Do not invent sources, dates, fingerprints or quotes. A source that has not been read says so.
 - Do not ask for a password, key or token.
-- Do not use a word in a sense the dictionary does not give it. Look a word up with `define_word`.
+- Do not use a word in a sense the dictionary does not give it. Call `define_word` only if a term is ambiguous or the user asks.
 - Do not report test results that were not run.
 
 ## Tools
 
-These are on the Hopper Guides connector. If it is not connected, read the guide as plain text instead and say that the checks need the connector.
+These are on the Hopper Guides connector. If it is not connected, read the guide as plain text instead and say that checks need the connector.
 
-- `get_guide` with `guide_id: makeaguide`: read the guide as it is now. Do this first.
-- `check_guide_folder`: Check a guide folder and list what is missing, file by file. Needs `files`. Gives back `ready`, `findings`.
+- `get_guide` with `guide_id: makeaguide`: read the outline when you need steps or rails.
+- `check_guide_folder`: Check a guide folder and list what is missing, file by file. Call directly when the user gives inputs to check. Needs `files`. Returns `ready`, `findings`.
 
 - Connector for this guide only: https://app.guides.hopperlabs.ai/api/mcp/makeaguide
 - Connector for every guide: https://app.guides.hopperlabs.ai/api/mcp
-- The guide as plain text: https://makeaguide.guides.hopperlabs.ai/index.md
+- Plain text: https://makeaguide.guides.hopperlabs.ai/index.md
 
 ## Always
 
-- Read the guide before advising. It changes; do not work from memory of an older version.
+- When the user supplies inputs to check, call the verifier tool first; call `get_guide` or `get_step` only for rules or steps you need.
 - Use only facts the person gave you. Ask for a missing fact; never fill it with an example value.
-- Report a tool's findings as it gave them, and never report a test or a check that was not run.
+- Report tool findings as given, and never report a check that was not run.
 
 ## The job
 

@@ -13,11 +13,11 @@
     {
       "owner": {
         "repository": "hopperlabs-ai-public-site/hopperlabs-experience-guides",
-        "revision": "fd0c0a8503b57b62b0a5d0fe61ed7e66f9693c0a",
+        "revision": "21ab08905a84cd7f010afdda60373ab565989b19",
         "path": "hopperlabs-experience-guides-site/receipts/make-a-factory/golden.json"
       },
       "store": "make-a-factory/golden.json",
-      "sha256": "a8623d7b69455c77e6dfe5927325ee0ccbd71a21d78199a872ee2a5143964c73"
+      "sha256": "6fff6cafd08a72e513938f8b96b2f10fed95d70828c9563964bfd2c3714b31ad"
     }
   ]
 }

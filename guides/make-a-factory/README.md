@@ -35,6 +35,7 @@ At the end: One template, inputs pinned by fingerprint, a renderer that gives th
 - `sources.yaml`: the sources, with when each was read and its fingerprint
 - `words.yaml`: the words it uses and what they mean
 - `traps.yaml`: known mistakes and the way out of each
+- `examples/`: worked examples
 - `faqs.yaml`: questions people ask, answered
 - `tasks.yaml`: what the connector does for this guide
 - `evals.yaml`: the tasks an agent using the guide is tested on
@@ -48,4 +49,4 @@ At the end: One template, inputs pinned by fingerprint, a renderer that gives th
 
 By HopperLabs, under Creative Commons Attribution 4.0 International (CC BY 4.0): see [LICENSE](../../LICENSE) and, for how to give credit, [NOTICE](../../NOTICE).
 
-Made from commit `2175b129cdf682293fdbc441c3ef3ec7371e4711` of the guides; do not edit it here, the next edition replaces it.
+Made from commit `813ea345bb7ae19c27f6a74b11a715f61d6b03ff` of the guides; do not edit it here, the next edition replaces it.

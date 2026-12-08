@@ -19,4 +19,4 @@ A factory makes copies of one kind of thing from one template and a spec per cop
 - Do not edit a file the manifest lists, least of all to make a check pass.
 - Do not put into a template anything the place it lands forbids, such as git hooks where they have been removed.
 - Do not say a factory is deterministic until two renders were compared. Do not type a fingerprint by hand.
-- Do not use a word in a sense the dictionary does not give it. Look a word up with `define_word`.
+- Do not use a word in a sense the dictionary does not give it. Call `define_word` only if a term is ambiguous or the user asks.

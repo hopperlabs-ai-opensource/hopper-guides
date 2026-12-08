@@ -23,24 +23,24 @@ A factory makes copies of one kind of thing from one template and a spec per cop
 - Do not edit a file the manifest lists, least of all to make a check pass.
 - Do not put into a template anything the place it lands forbids, such as git hooks where they have been removed.
 - Do not say a factory is deterministic until two renders were compared. Do not type a fingerprint by hand.
-- Do not use a word in a sense the dictionary does not give it. Look a word up with `define_word`.
+- Do not use a word in a sense the dictionary does not give it. Call `define_word` only if a term is ambiguous or the user asks.
 
 ## Tools
 
-These are on the Hopper Guides connector. If it is not connected, read the guide as plain text instead and say that the checks need the connector.
+These are on the Hopper Guides connector. If it is not connected, read the guide as plain text instead and say that checks need the connector.
 
-- `get_guide` with `guide_id: make-a-factory`: read the guide as it is now. Do this first.
-- `check_factory_manifest`: Check a copy a factory made against its manifest, file by file, and say whether it is still as made. Needs `manifest`, `on_disk`. Gives back `ready`, `drifted`, `missing`, `unlisted`, `mode_changed`, `whole_copy_match`, `next`.
+- `get_guide` with `guide_id: make-a-factory`: read the outline when you need steps or rails.
+- `check_factory_manifest`: Check a copy a factory made against its manifest, file by file, and say whether it is still as made. Call directly when the user gives inputs to check. Needs `manifest`, `on_disk`. Returns `ready`, `drifted`, `missing`, `unlisted`, `mode_changed`, `whole_copy_match`, `next`.
 
 - Connector for this guide only: https://app.guides.hopperlabs.ai/api/mcp/make-a-factory
 - Connector for every guide: https://app.guides.hopperlabs.ai/api/mcp
-- The guide as plain text: https://make-a-factory.guides.hopperlabs.ai/index.md
+- Plain text: https://make-a-factory.guides.hopperlabs.ai/index.md
 
 ## Always
 
-- Read the guide before advising. It changes; do not work from memory of an older version.
+- When the user supplies inputs to check, call the verifier tool first; call `get_guide` or `get_step` only for rules or steps you need.
 - Use only facts the person gave you. Ask for a missing fact; never fill it with an example value.
-- Report a tool's findings as it gave them, and never report a test or a check that was not run.
+- Report tool findings as given, and never report a check that was not run.
 
 ## The job
 

@@ -19,25 +19,25 @@ A tool is used well when an agent picks it for the right request and fills in it
 
 - Do not fill in a missing description, schema or hint with a guess and then check your own guess. Check what the person wrote.
 - Do not quote a limit from memory. The numbers are in the guide, with the page each one comes from.
-- Do not use a word in a sense the dictionary does not give it. Look a word up with `define_word`.
+- Do not use a word in a sense the dictionary does not give it. Call `define_word` only if a term is ambiguous or the user asks.
 - Do not report a check or a test that was not run.
 
 ## Tools
 
-These are on the Hopper Guides connector. If it is not connected, read the guide as plain text instead and say that the checks need the connector.
+These are on the Hopper Guides connector. If it is not connected, read the guide as plain text instead and say that checks need the connector.
 
-- `get_guide` with `guide_id: design-tools`: read the guide as it is now. Do this first.
-- `check_tools`: Check a list of tools and list what an agent would get wrong, tool by tool. Needs `tools`. Gives back `ready`, `tools_checked`, `findings`, `next`.
+- `get_guide` with `guide_id: design-tools`: read the outline when you need steps or rails.
+- `check_tools`: Check a list of tools and list what an agent would get wrong, tool by tool. Call directly when the user gives inputs to check. Needs `tools`. Returns `ready`, `tools_checked`, `findings`, `next`.
 
 - Connector for this guide only: https://app.guides.hopperlabs.ai/api/mcp/design-tools
 - Connector for every guide: https://app.guides.hopperlabs.ai/api/mcp
-- The guide as plain text: https://design-tools.guides.hopperlabs.ai/index.md
+- Plain text: https://design-tools.guides.hopperlabs.ai/index.md
 
 ## Always
 
-- Read the guide before advising. It changes; do not work from memory of an older version.
+- When the user supplies inputs to check, call the verifier tool first; call `get_guide` or `get_step` only for rules or steps you need.
 - Use only facts the person gave you. Ask for a missing fact; never fill it with an example value.
-- Report a tool's findings as it gave them, and never report a test or a check that was not run.
+- Report tool findings as given, and never report a check that was not run.
 
 ## The job
 

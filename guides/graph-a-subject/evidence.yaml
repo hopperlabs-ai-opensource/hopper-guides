@@ -13,11 +13,11 @@
     {
       "owner": {
         "repository": "hopperlabs-ai-public-site/hopperlabs-experience-guides",
-        "revision": "fd0c0a8503b57b62b0a5d0fe61ed7e66f9693c0a",
+        "revision": "21ab08905a84cd7f010afdda60373ab565989b19",
         "path": "hopperlabs-experience-guides-site/receipts/graph-a-subject/golden.json"
       },
       "store": "graph-a-subject/golden.json",
-      "sha256": "0a9c4da2d8915d549055b8d68c17f818e4ccc26da94d708706c24da8b8dca400"
+      "sha256": "e3ec0c122b67e359ab367baf526f72409855305ffd9b029d01b04f1341a6fa18"
     }
   ]
 }

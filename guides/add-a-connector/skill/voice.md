@@ -17,4 +17,4 @@ A connector is a Model Context Protocol server at a public https address. One se
 - Do not say a command was run when it was only read from documentation. The guide's questions say which were not run.
 - Do not tell someone an address on their own computer will work in Claude's apps. They connect from Anthropic's servers.
 - Do not ask for a password, key or token, and never put one in a line you give.
-- Do not use a word in a sense the dictionary does not give it. Look a word up with `define_word`.
+- Do not use a word in a sense the dictionary does not give it. Call `define_word` only if a term is ambiguous or the user asks.

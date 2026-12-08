@@ -18,3 +18,13 @@ Give your three lists to the `build_subject_graph` tool on this site's connector
 ## When is the graph ready?
 
 When the tool returns no gaps and `ready` is true. Fix the lists, then run the tool again.
+
+```yaml
+# Before (gaps: no_source on r1, unused_source on old)
+sources: [{id: policy, title: Release Policy}, {id: old, title: Old Notes}]
+rules: [{id: r1, says: Every release passes the gate., sources: [], words: [gate]}]
+
+# After (ready: true, gaps: [])
+sources: [{id: policy, title: Release Policy}]
+rules: [{id: r1, says: Every release passes the gate., sources: [policy], words: [gate]}]
+```

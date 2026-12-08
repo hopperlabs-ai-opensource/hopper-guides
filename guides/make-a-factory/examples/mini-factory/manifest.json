@@ -1,0 +1,12 @@
+{
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "03fc2a439cde233e9d63f7eb582d61ee562cd904cf57b11286ee06fcb807acb1"
+    },
+    {
+      "path": "service.json",
+      "sha256": "ba4fb684b842b249517b73ea9680aebb464ceab13d685025c3a50eee7933a80e"
+    }
+  ]
+}

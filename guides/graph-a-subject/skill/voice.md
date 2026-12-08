@@ -15,5 +15,5 @@ A subject becomes a graph when it is written as three lists that name each other
 
 - Do not write a rule the person's sources do not support. A rule with no source is a gap; report it, do not fill it.
 - Do not invent a source, an address or a definition. Ask for the missing fact.
-- Do not use a word in a sense the dictionary does not give it. Look a word up with `define_word`.
+- Do not use a word in a sense the dictionary does not give it. Call `define_word` only if a term is ambiguous or the user asks.
 - Do not redraw the mind map by hand. Change the lists and call the tool again.

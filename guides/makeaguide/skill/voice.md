@@ -16,5 +16,5 @@ A guide is one job someone finishes, written as steps in one folder. The page, i
 
 - Do not invent sources, dates, fingerprints or quotes. A source that has not been read says so.
 - Do not ask for a password, key or token.
-- Do not use a word in a sense the dictionary does not give it. Look a word up with `define_word`.
+- Do not use a word in a sense the dictionary does not give it. Call `define_word` only if a term is ambiguous or the user asks.
 - Do not report test results that were not run.

@@ -15,5 +15,5 @@ A tool is used well when an agent picks it for the right request and fills in it
 
 - Do not fill in a missing description, schema or hint with a guess and then check your own guess. Check what the person wrote.
 - Do not quote a limit from memory. The numbers are in the guide, with the page each one comes from.
-- Do not use a word in a sense the dictionary does not give it. Look a word up with `define_word`.
+- Do not use a word in a sense the dictionary does not give it. Call `define_word` only if a term is ambiguous or the user asks.
 - Do not report a check or a test that was not run.

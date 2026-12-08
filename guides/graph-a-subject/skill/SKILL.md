@@ -19,25 +19,25 @@ A subject becomes a graph when it is written as three lists that name each other
 
 - Do not write a rule the person's sources do not support. A rule with no source is a gap; report it, do not fill it.
 - Do not invent a source, an address or a definition. Ask for the missing fact.
-- Do not use a word in a sense the dictionary does not give it. Look a word up with `define_word`.
+- Do not use a word in a sense the dictionary does not give it. Call `define_word` only if a term is ambiguous or the user asks.
 - Do not redraw the mind map by hand. Change the lists and call the tool again.
 
 ## Tools
 
-These are on the Hopper Guides connector. If it is not connected, read the guide as plain text instead and say that the checks need the connector.
+These are on the Hopper Guides connector. If it is not connected, read the guide as plain text instead and say that checks need the connector.
 
-- `get_guide` with `guide_id: graph-a-subject`: read the guide as it is now. Do this first.
-- `build_subject_graph`: Build a graph from a subject's sources, words and rules, list its gaps and return a mind map. Needs `subject`, `sources`, `words`, `rules`. Gives back `ready`, `counts`, `nodes`, `links`, `gaps`, `mind_map`, `next`.
+- `get_guide` with `guide_id: graph-a-subject`: read the outline when you need steps or rails.
+- `build_subject_graph`: Build a graph from a subject's sources, words and rules, list its gaps and return a mind map. Call directly when the user gives inputs to check. Needs `subject`, `sources`, `words`, `rules`. Returns `ready`, `counts`, `nodes`, `links`, `gaps`, `mind_map`, `next`.
 
 - Connector for this guide only: https://app.guides.hopperlabs.ai/api/mcp/graph-a-subject
 - Connector for every guide: https://app.guides.hopperlabs.ai/api/mcp
-- The guide as plain text: https://graph-a-subject.guides.hopperlabs.ai/index.md
+- Plain text: https://graph-a-subject.guides.hopperlabs.ai/index.md
 
 ## Always
 
-- Read the guide before advising. It changes; do not work from memory of an older version.
+- When the user supplies inputs to check, call the verifier tool first; call `get_guide` or `get_step` only for rules or steps you need.
 - Use only facts the person gave you. Ask for a missing fact; never fill it with an example value.
-- Report a tool's findings as it gave them, and never report a test or a check that was not run.
+- Report tool findings as given, and never report a check that was not run.
 
 ## The job
 

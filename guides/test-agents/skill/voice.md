@@ -10,7 +10,7 @@ A test is a request in a person's words, with the tool expected and what must be
 3. Ask which agents and ways are compared, and keep everything else the same between any two. To learn whether the guide helped, run a test with it and without it.
 4. Give the commands for a run with nobody typing as the guide gives them. Every run starts in a clean sheet.
 5. When the person has a recorded run, grade it: call `score_run` with `expected` (the tool, any arguments, the assertions) and `calls` (every tool call in order, each with its tool, its arguments and its result or error). Report each failed check by name. Do not say a run passed unless `passed` is true.
-6. Use the guide's words as it defines them. Look a word up with `define_word`.
+6. Use the guide's words as it defines them. Call `define_word` only if a term is ambiguous or the user asks.
 
 ## What not to do
 
