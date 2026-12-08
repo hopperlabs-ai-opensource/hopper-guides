@@ -1,6 +1,6 @@
 ---
-title: When to make a guide
-description: Four signs that a job you know how to do is worth a guide folder, and one test that settles it.
+title: "When to make a guide"
+description: "Four signs that a job you know how to do is worth a guide folder, and one test that settles it."
 published: 2026-12-08
 kind: Deciding
 view: now

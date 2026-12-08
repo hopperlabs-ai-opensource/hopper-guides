@@ -1,6 +1,6 @@
 ---
-title: When not to make a guide
-description: Six cases where a guide is the wrong thing to make, and what to make in its place.
+title: "When not to make a guide"
+description: "Six cases where a guide is the wrong thing to make, and what to make in its place."
 published: 2026-12-08
 kind: Deciding
 view: now

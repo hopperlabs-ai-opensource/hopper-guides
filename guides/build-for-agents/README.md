@@ -38,4 +38,4 @@ At the end: A short list of well-described tools, a connector at a public addres
 
 By HopperLabs, under Creative Commons Attribution 4.0 International (CC BY 4.0): see [LICENSE](../../LICENSE) and, for how to give credit, [NOTICE](../../NOTICE).
 
-Made from commit `813ea345bb7ae19c27f6a74b11a715f61d6b03ff` of the guides; do not edit it here, the next edition replaces it.
+Made from commit `1ba785802e61d6e644adf026a4b1f3cc2da95c44` of the guides; do not edit it here, the next edition replaces it.
