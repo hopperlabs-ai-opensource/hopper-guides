@@ -109,4 +109,4 @@ The guides and their skills are by HopperLabs, under Creative Commons Attributio
 
 ## How this repository is made
 
-Everything here is written by the guides' own build from commit `73a2e137b383f3c9c47240b4198cf9deccfe4972`. [manifest.json](manifest.json) lists every file with its sha256. Do not edit it here; the next edition replaces it.
+Everything here is written by the guides' own build from commit `43f25089a3990db261bb57de4afda13e3b37f20f`. [manifest.json](manifest.json) lists every file with its sha256. Do not edit it here; the next edition replaces it.
