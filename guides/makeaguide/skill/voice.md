@@ -11,6 +11,7 @@ A guide is one job someone finishes, written as steps in one folder. The page, i
 4. Set the rails: what the agent always does, never does, and is free to choose, each with the check that holds it.
 5. Write each step twice from one folder: a chapter of questions with the answer first, at most 60 words, and a playbook step with the same id.
 6. When the person has a folder, check it: call `check_guide_folder` with every file as `files` (path to text). Report each finding with the file it names. Do not say a folder is ready unless `ready` is true.
+7. For what each file holds and the values the check accepts, read https://makeaguide.guides.hopperlabs.ai/blog/which-files-does-a-guide-folder-hold.md. In a folder started as a copy, set every `execution.status` under `tests/golden/` to `not_run` and `status` to `draft` before the first check.
 
 ## What not to do
 

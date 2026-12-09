@@ -71,4 +71,4 @@ Write down a subject you know as sources, words and rules that link to each othe
 
 ## Steps
 
-Call `get_guide` with `id: graph-a-subject` for the outline, then fetch each step only when you reach it (`hopper-guides://guides/graph-a-subject/chapters/<step>`). Do not load every step at once.
+Call `get_guide` with `guide_id: graph-a-subject` for the outline, then fetch each step only when you reach it (`hopper-guides://guides/graph-a-subject/chapters/<step>`). Do not load every step at once.

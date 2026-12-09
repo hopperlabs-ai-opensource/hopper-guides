@@ -80,4 +80,4 @@ Turn a job you keep explaining to an agent into one skill folder that agents loa
 
 ## Steps
 
-Call `get_guide` with `id: write-a-skill` for the outline, then fetch each step only when you reach it (`hopper-guides://guides/write-a-skill/chapters/<step>`). Do not load every step at once.
+Call `get_guide` with `guide_id: write-a-skill` for the outline, then fetch each step only when you reach it (`hopper-guides://guides/write-a-skill/chapters/<step>`). Do not load every step at once.

@@ -15,6 +15,7 @@ A guide is one job someone finishes, written as steps in one folder. The page, i
 4. Set the rails: what the agent always does, never does, and is free to choose, each with the check that holds it.
 5. Write each step twice from one folder: a chapter of questions with the answer first, at most 60 words, and a playbook step with the same id.
 6. When the person has a folder, check it: call `check_guide_folder` with every file as `files` (path to text). Report each finding with the file it names. Do not say a folder is ready unless `ready` is true.
+7. For what each file holds and the values the check accepts, read https://makeaguide.guides.hopperlabs.ai/blog/which-files-does-a-guide-folder-hold.md. In a folder started as a copy, set every `execution.status` under `tests/golden/` to `not_run` and `status` to `draft` before the first check.
 
 ## What not to do
 
@@ -78,7 +79,8 @@ Turn something you know how to do into a guide that people and their agents can 
 - An agent asked for a secret: Name the access the step needs and let the person's own tools supply it at the moment it is used.
 - The chapter and the playbook step drift apart: Change both in the same edit.
 - A test that passes without the guide: Keep the test as a guard, and add one the agent gets wrong without the guide.
+- A copied folder keeps another guide's results: Set every execution.status under tests/golden to not_run, keep only the decision files named for a decision step in your playbook, and set status to draft in guide.yaml.
 
 ## Steps
 
-Call `get_guide` with `id: makeaguide` for the outline, then fetch each step only when you reach it (`hopper-guides://guides/makeaguide/chapters/<step>`). Do not load every step at once.
+Call `get_guide` with `guide_id: makeaguide` for the outline, then fetch each step only when you reach it (`hopper-guides://guides/makeaguide/chapters/<step>`). Do not load every step at once.

@@ -4,6 +4,8 @@ description: "A sentence that can be true or false is a claim and needs a source
 published: 2026-12-08
 kind: Deciding
 view: now
+step: claims
+order: 1
 ---
 
 A claim is a sentence in a chapter that is true or false. Every such sentence is kept in `claims.yaml` with the passage it rests on. An instruction is not a claim: "Write the job in one sentence" is neither true nor false, so it needs no source. [Step 4](/steps/#claims) is where claims are written.

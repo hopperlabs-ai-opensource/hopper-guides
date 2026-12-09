@@ -4,6 +4,8 @@ description: "Look at the description first: it is all an agent reads before it 
 published: 2026-12-08
 kind: Fixing
 view: now
+step: describe
+order: 1
 ---
 
 Look at the description first. It is all the agent reads before it decides whether to load the skill. Then check the folder, then the name.

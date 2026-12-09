@@ -77,4 +77,4 @@ Package the skills and connectors you have made as one plugin that people instal
 
 ## Steps
 
-Call `get_guide` with `id: make-a-plugin` for the outline, then fetch each step only when you reach it (`hopper-guides://guides/make-a-plugin/chapters/<step>`). Do not load every step at once.
+Call `get_guide` with `guide_id: make-a-plugin` for the outline, then fetch each step only when you reach it (`hopper-guides://guides/make-a-plugin/chapters/<step>`). Do not load every step at once.

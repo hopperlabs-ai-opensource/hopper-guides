@@ -78,4 +78,4 @@ Give every coding agent that works in one repository the same short instructions
 
 ## Steps
 
-Call `get_guide` with `id: write-agent-instructions` for the outline, then fetch each step only when you reach it (`hopper-guides://guides/write-agent-instructions/chapters/<step>`). Do not load every step at once.
+Call `get_guide` with `guide_id: write-agent-instructions` for the outline, then fetch each step only when you reach it (`hopper-guides://guides/write-agent-instructions/chapters/<step>`). Do not load every step at once.

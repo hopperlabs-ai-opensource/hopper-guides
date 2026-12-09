@@ -69,4 +69,4 @@ Turn something you have made by hand three times into a factory that makes it th
 
 ## Steps
 
-Call `get_guide` with `id: make-a-factory` for the outline, then fetch each step only when you reach it (`hopper-guides://guides/make-a-factory/chapters/<step>`). Do not load every step at once.
+Call `get_guide` with `guide_id: make-a-factory` for the outline, then fetch each step only when you reach it (`hopper-guides://guides/make-a-factory/chapters/<step>`). Do not load every step at once.

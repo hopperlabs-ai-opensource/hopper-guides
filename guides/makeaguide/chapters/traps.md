@@ -10,4 +10,4 @@ From what went wrong: a run that failed, a finding from the check, a question a 
 
 ## What is an example?
 
-One small, real thing made by following the guide, kept in `examples/` and listed in `examples/index.yaml` with the step it shows. This guide keeps a whole note there: four files on taking a page's fingerprint.
+One small, real thing made by following the guide, kept in `examples/` and listed in `examples/index.yaml` with the step it shows. This guide keeps a whole note there, on taking a page's fingerprint.

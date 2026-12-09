@@ -4,6 +4,8 @@ description: "Offer all three from one folder. Each suits a different agent: one
 published: 2026-12-08
 kind: Deciding
 view: now
+step: tasks
+order: 2
 ---
 
 Offer all three, made from the same folder, and let the agent's situation pick. They are not rivals; each does a different job.

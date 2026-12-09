@@ -4,6 +4,8 @@ description: "A note fits on one screen, a guide has steps an agent should follo
 published: 2026-12-08
 kind: Deciding
 view: now
+step: size
+order: 1
 ---
 
 Pick by what the reader has to do, not by how much you know.

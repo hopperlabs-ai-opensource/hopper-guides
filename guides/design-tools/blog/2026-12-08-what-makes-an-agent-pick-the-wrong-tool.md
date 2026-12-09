@@ -4,6 +4,8 @@ description: "A description that never says when, an input named for its type, a
 published: 2026-12-08
 kind: Fixing
 view: now
+step: describe
+order: 1
 ---
 
 Four things. The first two were on this site's own tools until 2026-12-07, when `check_tools` reported them.

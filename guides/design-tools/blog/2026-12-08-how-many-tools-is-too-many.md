@@ -4,6 +4,8 @@ description: "There is no hard limit. Offer as few as finish the requests people
 published: 2026-12-08
 kind: Deciding
 view: now
+step: few
+order: 1
 ---
 
 There is no hard limit. OpenAI suggests fewer than 20 tools available at the start of a turn, and calls that a soft suggestion. Anthropic's article on writing tools for agents says more tools do not always lead to better outcomes. Offer as few as finish the requests people make.

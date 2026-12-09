@@ -76,4 +76,4 @@ Give a product one public address that every agent can add, with tools that do t
 
 ## Steps
 
-Call `get_guide` with `id: add-a-connector` for the outline, then fetch each step only when you reach it (`hopper-guides://guides/add-a-connector/chapters/<step>`). Do not load every step at once.
+Call `get_guide` with `guide_id: add-a-connector` for the outline, then fetch each step only when you reach it (`hopper-guides://guides/add-a-connector/chapters/<step>`). Do not load every step at once.

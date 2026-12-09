@@ -4,6 +4,8 @@ description: "As tight as a mistake is costly: exact where there is one safe way
 published: 2026-12-08
 kind: Deciding
 view: now
+step: rails
+order: 1
 ---
 
 As tight as a mistake is costly. Where there is only one safe way forward, say exactly what to do. Where many paths lead to a good result, give direction and leave the rest to the agent. Anthropic's advice for skills says the same.

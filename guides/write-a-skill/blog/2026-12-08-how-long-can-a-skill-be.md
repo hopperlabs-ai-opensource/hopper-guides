@@ -4,6 +4,8 @@ description: "A description of at most 1024 characters, a body under 500 lines, 
 published: 2026-12-08
 kind: Deciding
 view: now
+step: body
+order: 1
 ---
 
 Three numbers. The description is at most 1024 characters. Keep the body of `SKILL.md` under 500 lines. The specification recommends a body under 5000 tokens.

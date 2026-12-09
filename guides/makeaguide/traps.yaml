@@ -64,3 +64,9 @@
   cause: The agent already knew the answer, so the test measures the agent, not the guide.
   remedy: Keep the test as a guard, and add one the agent gets wrong without the guide.
   step: prove
+- id: copied-results
+  title: A copied folder keeps another guide's results
+  symptom: A new folder's tests say passed, or its decisions folder holds files the check rejects, before anything was run.
+  cause: The folder was started as a copy of a published guide, and that guide's test results and decision files came with it.
+  remedy: Set every execution.status under tests/golden to not_run, keep only the decision files named for a decision step in your playbook, and set status to draft in guide.yaml.
+  step: prove

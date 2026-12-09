@@ -41,4 +41,4 @@ Make your product usable by AI agents, from its first tool to a tested plugin pe
 
 ## Steps
 
-Call `get_guide` with `id: build-for-agents` for the outline, then fetch each step only when you reach it (`hopper-guides://guides/build-for-agents/chapters/<step>`). Do not load every step at once.
+Call `get_guide` with `guide_id: build-for-agents` for the outline, then fetch each step only when you reach it (`hopper-guides://guides/build-for-agents/chapters/<step>`). Do not load every step at once.

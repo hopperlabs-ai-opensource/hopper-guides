@@ -4,6 +4,8 @@ description: "Not while it is public and only reads. Add sign-in before a tool c
 published: 2026-12-08
 kind: Deciding
 view: now
+step: host
+order: 1
 ---
 
 Not while it is public and only reads. Claude's apps offer "No sign-in" as a choice when you add a connector, and Codex connects to a server without it. Add sign-in before a tool changes something, or shows something that belongs to one person.

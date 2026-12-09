@@ -74,4 +74,4 @@ Find out which agent, set up which way, does your tasks right, and whether your 
 
 ## Steps
 
-Call `get_guide` with `id: test-agents` for the outline, then fetch each step only when you reach it (`hopper-guides://guides/test-agents/chapters/<step>`). Do not load every step at once.
+Call `get_guide` with `guide_id: test-agents` for the outline, then fetch each step only when you reach it (`hopper-guides://guides/test-agents/chapters/<step>`). Do not load every step at once.

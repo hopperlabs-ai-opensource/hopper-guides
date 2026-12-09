@@ -50,4 +50,4 @@ At the end: A skill folder whose SKILL.md has a name that matches the folder and
 
 By HopperLabs, under Creative Commons Attribution 4.0 International (CC BY 4.0): see [LICENSE](../../LICENSE) and, for how to give credit, [NOTICE](../../NOTICE).
 
-Made from commit `43f25089a3990db261bb57de4afda13e3b37f20f` of the guides; do not edit it here, the next edition replaces it.
+Made from commit `4c3d9a8243002c146cad3b1b52b1c7c3af47f17b` of the guides; do not edit it here, the next edition replaces it.

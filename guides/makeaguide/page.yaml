@@ -55,3 +55,5 @@ keep:
   - Claims with their dates, and rails with the checks that hold them
   - A count of which agents did the job right, with the guide and without it
 words: [guide, guide-folder, step, source, fingerprint, claim, rail, freedom, playbook, decision, trap, size, edition, clean-sheet, task, tool, test, check, connector, skill, plain-text-copy, agent]
+# Every other guide is a folder made by following this one: they are its examples.
+examples: {guides: all}

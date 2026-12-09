@@ -4,6 +4,8 @@ description: "Six causes, each with its symptom: an empty tool list, a local add
 published: 2026-12-08
 kind: Fixing
 view: now
+step: try
+order: 1
 ---
 
 Start from what you see. Each of these is a mistake this guide lists as a trap, with the step that fixes it.

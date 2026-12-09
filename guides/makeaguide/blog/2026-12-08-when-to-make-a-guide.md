@@ -4,6 +4,8 @@ description: "Four signs that a job you know how to do is worth a guide folder, 
 published: 2026-12-08
 kind: Deciding
 view: now
+step: job
+order: 1
 ---
 
 A guide takes work to make well and a little time every month to keep true. It earns that when four things hold.

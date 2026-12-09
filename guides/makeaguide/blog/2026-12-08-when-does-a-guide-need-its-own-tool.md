@@ -4,6 +4,8 @@ description: "Only when no tool the connector already has can do the task, and t
 published: 2026-12-08
 kind: Deciding
 view: now
+step: tasks
+order: 1
 ---
 
 Only when both of these are true: no tool the connector already has can do the task with the facts the task holds, and the tool's result can be checked. Otherwise reading the guide is enough. [Step 7](/steps/#tasks) keeps that choice as a decision file, `decisions/tasks.s0`.

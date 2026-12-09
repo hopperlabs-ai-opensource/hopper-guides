@@ -4,6 +4,8 @@ description: "Six cases where a guide is the wrong thing to make, and what to ma
 published: 2026-12-08
 kind: Deciding
 view: now
+step: job
+order: 2
 ---
 
 Most of what you know does not need a guide. Here is when to stop, and what to do instead.

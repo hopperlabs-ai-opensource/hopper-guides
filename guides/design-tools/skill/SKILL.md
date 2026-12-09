@@ -69,4 +69,4 @@ Give an agent a short list of tools that it picks correctly and fills in correct
 
 ## Steps
 
-Call `get_guide` with `id: design-tools` for the outline, then fetch each step only when you reach it (`hopper-guides://guides/design-tools/chapters/<step>`). Do not load every step at once.
+Call `get_guide` with `guide_id: design-tools` for the outline, then fetch each step only when you reach it (`hopper-guides://guides/design-tools/chapters/<step>`). Do not load every step at once.

@@ -73,4 +73,4 @@ Set up a business on H3C, with its plans, sign-in, billing, state, sites and con
 
 ## Steps
 
-Call `get_guide` with `id: build-an-h3c-business` for the outline, then fetch each step only when you reach it (`hopper-guides://guides/build-an-h3c-business/chapters/<step>`). Do not load every step at once.
+Call `get_guide` with `guide_id: build-an-h3c-business` for the outline, then fetch each step only when you reach it (`hopper-guides://guides/build-an-h3c-business/chapters/<step>`). Do not load every step at once.

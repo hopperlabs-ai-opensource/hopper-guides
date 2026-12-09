@@ -4,6 +4,8 @@ description: "Run the same test with the guide and without it, from a clean shee
 published: 2026-12-08
 kind: Proving
 view: now
+step: prove
+order: 1
 ---
 
 Run the same test twice, once with the guide and once without it, and compare. A high score on its own does not show the guide helped, because the agent might have done as well with nothing. In `evals.yaml` such a test is marked `baseline: true`. [Step 9](/steps/#prove) covers it.

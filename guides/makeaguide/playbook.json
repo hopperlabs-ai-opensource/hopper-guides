@@ -161,7 +161,8 @@
     "kind": "check-kind:human",
     "expected": "a result per test, agent and way, failures included"
    },
-   "traps": ["passes-without-guide"]
+   "traps": ["passes-without-guide",
+"copied-results"]
   }
  ],
  "traps": [],
