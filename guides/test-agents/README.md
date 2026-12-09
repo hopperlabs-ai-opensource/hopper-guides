@@ -50,4 +50,4 @@ At the end: Tests in people's words, run clean with and without the guide, a tra
 
 By HopperLabs, under Creative Commons Attribution 4.0 International (CC BY 4.0): see [LICENSE](../../LICENSE) and, for how to give credit, [NOTICE](../../NOTICE).
 
-Made from commit `4c3d9a8243002c146cad3b1b52b1c7c3af47f17b` of the guides; do not edit it here, the next edition replaces it.
+Made from commit `0b640b77b8c57e9c062f35c4d50401ac5d99d27c` of the guides; do not edit it here, the next edition replaces it.

@@ -72,7 +72,18 @@ The day you wrote it is not typed in.
 
 **`rails.yaml`** holds three lists, `always`, `never` and `free`, with at least one rail between them. Each rail is `{id, rule, why, check, steps}`. The check is `{kind, ref}`. The kind is `eval` with the id of a test in `evals.yaml`, `kit` with the name of a finding the check gives, `decision` with the path of a file in `decisions/`, or `sandbox` with the ref `sandbox`. `steps` lists chapter ids.
 
-**`playbook.json`** is the agent's copy of the steps.
+**`playbook.json`** is the agent's copy of the steps. It has fifteen top-level fields, and the check refuses a playbook that is missing any of them:
+
+- `schemaVersion`: `hopper.graphs-playbook.playbook.v1`.
+- `playbook`: the guide's id. `version`: `1.0.0` for a first draft. `supersedes`: `null` for a first draft.
+- `title`, `summary` and `authoredBy`: text.
+- `kind`: `playbook-kind:` and a lowercase name, such as `playbook-kind:procedure`.
+- `publishedAt`: a time such as `2026-12-08T00:00:00Z`. A draft needs one too; give it the day you wrote it.
+- `parameters`, `preconditions`, `notes` and `cites`: lists, which may be empty.
+- `steps`: at least one.
+- `traps`: the ids of the traps in `traps.yaml`, as plain strings such as `"restore-over-originals"`. The traps themselves stay in `traps.yaml`.
+
+Copy [this guide's own playbook](https://makeaguide.guides.hopperlabs.ai/folders/makeaguide/playbook.json) for the shape, then change every value. For the steps:
 
 - One step for each chapter, with the chapter's id as `step`, in the same order.
 - Each step has a `title`, a `kind` and an `instruction`. Add `verification` wherever there is a way to tell it worked.

@@ -13,3 +13,9 @@ One thing a person finishes, in one sentence, written as `job` in `guide.yaml`. 
 ## Who may read it, and on what terms?
 
 Write `visibility` (public, members or private) and `licence` in `guide.yaml`. This guide is public, under CC BY 4.0. Under that licence anyone may share and adapt it, even commercially, as long as they give credit.
+
+## How do I check the folder as I go?
+
+Send the text of every file to the `check_guide_folder` tool on this guide's connector. It answers with what is missing, file by file, and says "ready" when nothing is.
+
+It needs no account and no copy of our repository. The [Tools](https://makeaguide.guides.hopperlabs.ai/tools/) page has the request to copy, and [Which files does a guide folder hold?](https://makeaguide.guides.hopperlabs.ai/blog/which-files-does-a-guide-folder-hold/) lists every file and the values it accepts.

@@ -20,7 +20,7 @@ When the check has nothing to say. In this repository, run the command below; an
 bun run guide check makeaguide
 ```
 
-Before every build, the site writes each guide's plain-text copy, the list for agents, the connector's data and the skill from the folder, so none of them is written by hand. The plain-text copy sits at the page's address with `.md` added, as the llms.txt proposal suggests.
+Before every build, the site writes each guide's plain-text copy, the list for agents, the connector's data and the skill from the folder, so none of them is written by hand. The plain-text copy sits at the page's address with `.md` added, as the llms.txt proposal suggests; the front page's copy is `/index.md`.
 
 ## What is an edition?
 
